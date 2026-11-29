@@ -213,8 +213,8 @@ input[type=file]{width:100%;padding:10px;border:1px dashed var(--line2);border-r
 
 <main class="wrap">
   <section class="hero">
-    <h1>Your free Janam Kundli, then ask the Acharya</h1>
-    <p>Enter your birth details to see your sidereal (Lahiri) chart, Nakshatra, Panchang and running Dasha, all free. Then pick a plan to ask your questions. Your personal report is emailed to you as a PDF.</p>
+    <h1>Get your questions answered from your Janam Kundli</h1>
+    <p><b>Step 1:</b> enter your birth details to see your free Kundli, with Dasha, Mangal dosha and Sade Sati. <b>Step 2:</b> choose a plan and ask your questions. Your answers are emailed to you as a PDF.</p>
     <p class="hint">Already ordered? <a href="#report">Check my report</a></p>
   </section>
 
@@ -237,8 +237,8 @@ input[type=file]{width:100%;padding:10px;border:1px dashed var(--line2);border-r
           </div>
           <div class="f">
             <label for="pob">Place of birth *</label>
-            <input id="pob" autocomplete="off" placeholder="Start typing a city, e.g. Varanasi" required aria-autocomplete="list">
-            <div class="sugg" id="sugg" role="listbox"></div>
+            <div style="position:relative"><input id="pob" autocomplete="off" placeholder="Start typing a city, e.g. Varanasi" required aria-autocomplete="list">
+            <div class="sugg" id="sugg" role="listbox"></div></div>
             <div class="coord" id="coordLine"><span>Coordinates fill in automatically when you pick a place.</span></div>
             <div class="btns" style="margin-top:8px"><button type="button" class="linkb" id="geoBtn">Born where you are now? Use current location</button><button type="button" class="linkb" id="manBtn">Enter coordinates manually</button></div>
             <div id="manual" class="hide" style="margin-top:10px">
@@ -248,7 +248,7 @@ input[type=file]{width:100%;padding:10px;border:1px dashed var(--line2);border-r
             </div>
           </div>
           <div class="f"><label class="chk" style="color:var(--mut)"><input type="checkbox" id="remember"> Remember my details on this device</label></div>
-          <button class="btn pri full" type="submit" id="castBtn">Generate my free Kundli</button>
+          <button class="btn pri full" type="submit" id="castBtn">See my free Kundli &amp; ask questions</button>
         </form>
       </section>
 
@@ -272,6 +272,7 @@ input[type=file]{width:100%;padding:10px;border:1px dashed var(--line2);border-r
         <div class="sec"><h3>1. Birth chart details</h3>
         <div class="pillars" id="pillars"></div>
         <div class="flags" id="flags"></div>
+        <div class="status" id="askCta" style="margin:0 0 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span id="askTxt"></span><button class="btn pri sm" type="button" id="askBtn">Ask your questions</button></div>
         <div class="kwrap">
           <div>
             <div class="tabs" role="tablist"><button type="button" class="on" data-st="north">North Indian</button><button type="button" data-st="south">South Indian</button></div>
@@ -987,11 +988,13 @@ function sadeInfo(c) {
 }
 function paintFlags(c) {
   const m = c.manglik, sd = sadeInfo(c);
+  const more = ' Or ask anything else about career, marriage, money or health.'; $('askTxt').textContent = sd.active ? 'Sade Sati is active for you. Ask what to expect and how to handle it.' + more : m.is ? 'Mangal dosha shows in your chart. Ask what it means for you.' + more : 'Your chart is ready. Ask what you want to know about career, marriage, money or health.';
   const flag = (t, ok, label, txt) => `<div class="flag"><h4>${t}<span class="chip ${ok ? 'ok' : 'warn'}">${label}</span></h4><p>${txt}</p></div>`;
   $('flags').innerHTML =
     flag('Mangal dosha', !m.is, m.is ? 'Present' : 'Not present', m.is ? `Mars is in your ${ORD(m.house)} house. This is very common, and its effect is often balanced by other factors in the chart. It matters mainly when matching a marriage.` : `Mars is in your ${ORD(m.house)} house, so there is no Mangal dosha from your Lagna.`)
     + flag('Sade Sati', !sd.active, sd.active ? 'Active now' : 'Not active', sd.active ? `Saturn is in its ${sd.phase} phase over your Moon sign, from about ${esc(sd.from)} to about ${esc(sd.to)}. A testing but growth-giving period that rewards patience and steady work.` : `Saturn is not over your Moon sign now.${sd.next ? ` Your next Sade Sati begins around ${esc(sd.next)}.` : ''}${sd.dhaiya ? ` Saturn is in the ${ORD(sd.dhaiya)} house from your Moon (a Dhaiya period), a milder phase.` : ''}`);
 }
+document.addEventListener('click', e => { if (e.target.closest('#askBtn')) { const h = $('plans'); (h.closest('section') || h).scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 function renderChart() {
   const c = chart, b = birth, P = c.P;
   $('emptyCard').classList.add('hide'); $('chartCard').classList.remove('hide'); $('askCard').classList.remove('hide');
