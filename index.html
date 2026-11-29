@@ -177,8 +177,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);fon
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 #printArea{display:none}
-.view{display:none}body.mode-admin #viewAdmin,body.mode-track #viewTrack{display:block}
-body.mode-admin .hero,body.mode-admin .grid,body.mode-track .hero,body.mode-track .grid{display:none}
+.view{display:none}body.mode-admin #viewAdmin,body.mode-track #viewTrack,body.mode-fb #viewFeedback{display:block}
+body.mode-admin .hero,body.mode-admin .grid,body.mode-track .hero,body.mode-track .grid,body.mode-fb .hero,body.mode-fb .grid,body.mode-admin #testi,body.mode-track #testi,body.mode-fb #testi{display:none}
+.stars{display:flex;gap:6px;margin:8px 0 16px}.stars button{background:none;border:0;font-size:38px;line-height:1;color:#4a4636;cursor:pointer;padding:2px 4px;min-width:44px;min-height:44px}.stars button.on{color:#e8c158}
+.tcard{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.tcard .st{color:#e8c158;letter-spacing:2px;font-size:15px}.tcard p{margin:6px 0 8px;line-height:1.55}.tcard small{color:var(--mut)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fbi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
 .view{max-width:860px;margin:24px auto}
 .hint{font-size:14px;color:var(--mut);margin:10px 0 0}.hint a{color:var(--gold2)}
 .atabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.atabs button{border:1px solid var(--line);background:transparent;color:var(--mut);padding:8px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}.atabs button.on{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,55,.08)}
@@ -363,6 +367,24 @@ input[type=file]{width:100%;padding:10px;border:1px dashed var(--line2);border-r
     </div>
   </div>
 
+<section class="card hide wrap" id="testi" style="margin-top:16px"><h2>What customers say</h2><div class="tgrid" id="tList"></div></section>
+
+<section class="view wrap" id="viewFeedback">
+  <div class="card">
+    <div class="step">Feedback</div><h2 id="fbTitle">How was your report?</h2>
+    <p class="sub" id="fbSub">A minute of your time helps me improve the readings.</p>
+    <div id="fbForm">
+      <div class="stars" id="fbStars" role="radiogroup" aria-label="Rating"><button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button></div>
+      <div class="f"><label for="fbText">Your feedback (optional)</label><textarea id="fbText" rows="4" maxlength="600" placeholder="What was useful? What could be better?"></textarea></div>
+      <div class="f"><label for="fbName">Your name</label><input id="fbName" maxlength="40" placeholder="First name"></div>
+      <div class="f"><label class="chk"><input type="checkbox" id="fbOk"> You may show my feedback on the website, with my first name only</label></div>
+      <button class="btn pri full" type="button" id="fbSend">Send feedback</button>
+    </div>
+    <div id="fbDone" class="hide"><div class="status ok"><b>Thank you.</b><br>Your feedback has reached me.</div><p class="note" style="margin-top:12px"><a href="#" style="color:var(--gold2)">Back to the home page</a></p></div>
+    <p class="note" id="fbMsg"></p>
+  </div>
+</section>
+
 <section class="view wrap" id="viewTrack">
   <div class="card">
     <div class="step">Your report</div><h2>Check my report</h2>
@@ -388,7 +410,7 @@ input[type=file]{width:100%;padding:10px;border:1px dashed var(--line2);border-r
     <div id="aLogin"><p class="sub">Sign in with your admin Google account to review payments.</p><button class="btn pri" type="button" id="gSign">Sign in with Google</button><p class="note" id="aMsg"></p></div>
     <div id="aMain" class="hide">
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><span class="note" id="aWho"></span><span class="btns"><button class="btn sm" type="button" id="aRefresh">Refresh</button><button class="btn sm" type="button" id="aOut">Sign out</button><a class="btn sm" href="#">Home</a></span></div>
-      <div class="atabs" id="aTabs"><button class="on" data-t="review">Needs review <span id="nReview"></span></button><button data-t="work">In progress</button><button data-t="done">Done</button></div>
+      <div class="atabs" id="aTabs"><button class="on" data-t="review">Needs review <span id="nReview"></span></button><button data-t="work">In progress</button><button data-t="done">Done</button><button data-t="fb">Feedback <span id="nFb"></span></button></div>
       <div id="aList"></div>
     </div>
   </div>
@@ -1270,19 +1292,20 @@ $('aOut').addEventListener('click', () => firebase.auth().signOut());
 $('aRefresh').addEventListener('click', () => loadOrders());
 $('aTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; aTab = b.dataset.t; document.querySelectorAll('#aTabs button').forEach(x => x.classList.toggle('on', x === b)); paintOrders(); });
 async function loadOrders(quiet) {
-  try { const r = await api('adminList', {}, true); orders = r.orders; paintOrders(); }
+  try { const r = await api('adminList', {}, true); orders = r.orders; try { fbs = (await api('adminFeedbackList', {}, true)).items; } catch (e) {} paintOrders(); }
   catch (e) { if (/not an admin/.test(e.message)) { aShow('login', e.message + '. Sign in with an admin account.'); firebase.auth().signOut(); } else if (!quiet) toast(e.message); }
 }
 function ordHTML(o) {
   const [lab, cls] = SLAB[o.status] || [o.status, ''];
   const acts = o.status === 'pending' ? `<div class="btns" style="margin-top:12px"><button class="btn pri sm" data-act="ap1">Approve</button><button class="btn sm" data-act="rj1">Reject</button>${o.hasShot ? '<button class="btn sm" data-act="shot">View screenshot</button>' : ''}</div><div class="confirm hide" data-box="ap"><b>Is ₹${o.plan.price} credited${o.utr ? ` with UTR ${esc(o.utr)}` : ' (check the screenshot)'}?</b><div class="btns" style="margin-top:8px"><button class="btn pri sm" data-act="ap2">Yes, approve and generate</button></div></div><div class="confirm hide" data-box="rj"><div class="f"><label>Reason (emailed to the customer)</label><select class="rjr"><option>Payment not received</option><option>Amount does not match the plan</option><option>UTR is incorrect</option><option>Screenshot unclear</option></select></div><button class="btn sm" data-act="rj2" style="border-color:rgba(224,87,58,.6)">Reject order</button></div><img class="shot hide" alt="Payment screenshot">`
     : o.status === 'failed' ? `<div class="btns" style="margin-top:12px"><button class="btn pri sm" data-act="retry">Retry report</button></div>`
-    : o.status === 'ready' ? `<div class="btns" style="margin-top:12px"><button class="btn sm" data-act="resend">Resend email</button><button class="btn sm" data-act="regen1">Regenerate</button></div><div class="confirm hide" data-box="rg"><b>Write this report again?</b><br><small>It replaces the report, costs one more Claude call, and emails the customer the new version. Questions are only kept for 7 days after delivery.</small><div class="btns" style="margin-top:8px"><button class="btn pri sm" data-act="regen2">Yes, regenerate</button></div></div>` : '';
+    : o.status === 'ready' ? `<div class="btns" style="margin-top:12px"><button class="btn sm" data-act="resend">Resend email</button><button class="btn sm" data-act="fbl">Copy feedback link</button><button class="btn sm" data-act="regen1">Regenerate</button></div><div class="confirm hide" data-box="rg"><b>Write this report again?</b><br><small>It replaces the report, costs one more Claude call, and emails the customer the new version. Questions are only kept for 7 days after delivery.</small><div class="btns" style="margin-top:8px"><button class="btn pri sm" data-act="regen2">Yes, regenerate</button></div></div>` : '';
   return `<div class="ord" data-id="${esc(o.id)}"><div class="top"><div><div class="amt">₹${o.plan.price}</div><div class="note" style="margin:2px 0 0">${esc(o.plan.title)} · ${o.lang === 'hi' ? 'Hindi' : 'English'}</div></div><div style="text-align:right"><span class="badge ${cls}">${esc(lab)}</span><div class="note" style="margin:6px 0 0">${esc(o.id)}<br>${when(o.createdAt)}</div></div></div>
     <div class="meta"><b>${esc(o.name)}</b><br>${esc(o.email)}${o.phone ? ` · <a href="https://wa.me/${waNum(o.phone)}" target="_blank" rel="noopener" style="color:var(--gold2)">${esc(o.phone)}</a>` : ''}<br>${o.utr ? `UTR <b>${esc(o.utr)}</b> <button class="btn sm" data-act="copy" data-v="${esc(o.utr)}" style="padding:2px 8px">Copy</button>` : ''}${o.shotLater ? '<br><b style="color:#f19a86">Screenshot promised on WhatsApp</b>' : ''}${o.hasShot && !o.utr ? '<br>Payment screenshot attached' : ''}${o.approvedBy ? `<br>Approved by ${esc(o.approvedBy)}` : ''}${o.rejectedBy ? `<br>Rejected by ${esc(o.rejectedBy)}: ${esc(o.rejectReason || '')}` : ''}${o.error ? `<br><span style="color:#f19a86">${esc(o.error)}</span>` : ''}${o.tokensOut ? `<br><small>${esc(o.model || '')}${o.effort ? ' · effort ' + esc(o.effort) + ', thinking ' + esc(o.thinking || '') : ' · before settings were recorded'} · ${o.tokensIn} in / ${o.tokensOut} out tokens · cost ≈ ₹${((o.tokensIn * 2 + o.tokensOut * 10) / 1e6 * 93).toFixed(1)}</small>` : ''}${o.status === 'ready' && o.emailSent === false ? '<br><span style="color:#f19a86">Email could not be sent. Use Resend.</span>' : ''}</div>${acts}</div>`;
 }
 function paintOrders() {
   const n = orders.filter(TABS.review).length; $('nReview').textContent = n ? `(${n})` : '';
+  paintFb(); if (aTab === 'fb') return;
   const list = orders.filter(TABS[aTab]);
   $('aList').innerHTML = list.length ? list.map(ordHTML).join('') : `<p class="note">${aTab === 'review' ? 'Nothing waiting for review 🎉' : 'Nothing here.'}</p>`;
 }
@@ -1297,13 +1320,52 @@ $('aList').addEventListener('click', async e => {
   if (act === 'regen1') { card.querySelectorAll('[data-box]').forEach(x => x.classList.toggle('hide', x.dataset.box !== 'rg')); return; }
   if (act === 'regen2') return busy(async () => { await api('adminRegenerate', { id }, true); toast('Regenerating. The new report will be emailed when ready'); await loadOrders(); });
   if (act === 'retry') return busy(async () => { await api('adminRetry', { id }, true); toast('Retrying'); await loadOrders(); });
+  if (act === 'fbl') return busy(async () => { const r = await api('adminFeedbackLink', { id }, true); copyText(r.link); });
   if (act === 'resend') return busy(async () => { await api('adminResend', { id }, true); toast('Email sent again'); });
 });
+
+
+/* ---------------- feedback ---------------- */
+let fbKey = null, fbRating = 0, fbs = [];
+const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+function paintStars() { document.querySelectorAll('#fbStars button').forEach(b => b.classList.toggle('on', +b.dataset.v <= fbRating)); }
+$('fbStars').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fbRating = +b.dataset.v; paintStars(); });
+async function initFeedback() {
+  const m = /^#feedback\/([^/]+)\/(\d+)\/([0-9a-f]+)$/.exec(location.hash); $('fbMsg').textContent = '';
+  if (!m) { $('fbForm').classList.add('hide'); $('fbMsg').textContent = 'This feedback link is not valid.'; return; }
+  fbKey = { id: decodeURIComponent(m[1]), exp: m[2], sig: m[3] }; $('fbForm').classList.remove('hide'); $('fbDone').classList.add('hide');
+  try {
+    const r = await api('feedbackInfo', fbKey);
+    $('fbTitle').textContent = r.first ? `Namaste ${r.first}, how was your report?` : 'How was your report?';
+    $('fbName').value = (r.done && r.done.name) || r.first || ''; if (r.done) { fbRating = r.done.rating; $('fbText').value = r.done.comment || ''; paintStars(); $('fbSub').textContent = 'You already sent feedback. You can update it below.'; }
+  } catch (e) { $('fbForm').classList.add('hide'); $('fbMsg').textContent = e.message; }
+}
+$('fbSend').addEventListener('click', async () => {
+  if (!fbRating) return toast('Please choose a star rating');
+  $('fbSend').disabled = true;
+  try { await api('feedbackSubmit', { ...fbKey, rating: fbRating, comment: $('fbText').value, name: $('fbName').value, consent: $('fbOk').checked }); $('fbForm').classList.add('hide'); $('fbDone').classList.remove('hide'); $('fbMsg').textContent = ''; }
+  catch (e) { toast(e.message); } finally { $('fbSend').disabled = false; }
+});
+async function loadTestimonials() {
+  if (!CONFIG.API_URL) return;
+  try { const r = await api('testimonials'); if (r.items && r.items.length) { $('tList').innerHTML = r.items.map(t => `<div class="tcard"><div class="st" aria-label="${t.rating} out of 5">${stars(t.rating)}</div><p>${esc(t.comment)}</p><small>${esc(t.name)}${t.plan ? ' · ' + esc(t.plan.split(' · ')[0]) : ''}</small></div>`).join(''); $('testi').classList.remove('hide'); } } catch (e) {}
+}
+function paintFb() {
+  const need = fbs.filter(f => f.consent && !f.show).length; $('nFb').textContent = need ? `(${need})` : '';
+  if (aTab !== 'fb') return;
+  $('aList').innerHTML = fbs.length ? fbs.map(f => `<div class="fbi" data-fb="${esc(f.id)}"><div class="top" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="color:#e8c158;letter-spacing:2px">${stars(f.rating)}</b><span class="note" style="margin:0">${esc(f.name)} · ${esc(f.id)}${f.plan ? ' · ' + esc(f.plan.split(' · ')[0]) : ''}</span></div><p style="margin:8px 0">${f.comment ? esc(f.comment) : '<i>No comment</i>'}</p><div class="btns">${f.consent ? (f.show ? '<span class="note" style="margin:0">Showing on site</span><button class="btn sm" data-fbact="hide">Hide</button>' : '<button class="btn pri sm" data-fbact="show">Show on site</button>') : '<span class="note" style="margin:0">Customer did not allow display</span>'}</div></div>`).join('') : '<p class="note">No feedback yet.</p>';
+}
+$('aList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-fbact]'); if (!b) return; b.disabled = true;
+  try { await api('adminFeedbackShow', { id: b.closest('.fbi').dataset.fb, show: b.dataset.fbact === 'show' }, true); const r = await api('adminFeedbackList', {}, true); fbs = r.items; paintFb(); loadTestimonials(); } catch (err) { toast(err.message); b.disabled = false; }
+});
+loadTestimonials();
 
 /* ---------------- which screen: home, #report, #admin ---------------- */
 function route() {
   const h = location.hash;
-  document.body.classList.toggle('mode-admin', h === '#admin'); document.body.classList.toggle('mode-track', h === '#report');
+  document.body.classList.toggle('mode-admin', h === '#admin'); document.body.classList.toggle('mode-track', h === '#report'); document.body.classList.toggle('mode-fb', h.startsWith('#feedback/'));
+  if (h.startsWith('#feedback/')) { initFeedback(); window.scrollTo(0, 0); }
   if (h === '#admin') initAdmin();
   if (h === '#report') { try { const o = JSON.parse(sessionStorage.getItem('nd_ord') || 'null'); if (o && !$('tId').value) { $('tId').value = o.id; $('tEmail').value = o.email; } } catch (e) {} }
   if (h === '#admin' || h === '#report') window.scrollTo(0, 0);
