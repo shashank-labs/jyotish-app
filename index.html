@@ -410,7 +410,7 @@ input[type=file]{width:100%;padding:10px;border:1px dashed var(--line2);border-r
     <div id="aLogin"><p class="sub">Sign in with your admin Google account to review payments.</p><button class="btn pri" type="button" id="gSign">Sign in with Google</button><p class="note" id="aMsg"></p></div>
     <div id="aMain" class="hide">
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><span class="note" id="aWho"></span><span class="btns"><button class="btn sm" type="button" id="aRefresh">Refresh</button><button class="btn sm" type="button" id="aOut">Sign out</button><a class="btn sm" href="#">Home</a></span></div>
-      <div class="atabs" id="aTabs"><button class="on" data-t="review">Needs review <span id="nReview"></span></button><button data-t="work">In progress</button><button data-t="done">Done</button><button data-t="fb">Feedback <span id="nFb"></span></button></div>
+      <div class="atabs" id="aTabs"><button class="on" data-t="review">Needs review <span id="nReview"></span></button><button data-t="work">In progress</button><button data-t="done">Done</button><button data-t="fb">Feedback <span id="nFb"></span></button><button data-t="stats">Visitors</button></div>
       <div id="aList"></div>
     </div>
   </div>
@@ -1018,6 +1018,7 @@ function paintFlags(c) {
 }
 document.addEventListener('click', e => { if (e.target.closest('#askBtn')) { const h = $('plans'); (h.closest('section') || h).scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 function renderChart() {
+  track('chart');
   const c = chart, b = birth, P = c.P;
   $('emptyCard').classList.add('hide'); $('chartCard').classList.remove('hide'); $('askCard').classList.remove('hide');
   $('cName').textContent = `${b.name}`;
@@ -1077,7 +1078,7 @@ function renderQs() {
 }
 $('plans').addEventListener('click', e => {
   const b = e.target.closest('.plan'); if (!b) return;
-  plan = CONFIG.PLANS.find(p => p.id === b.dataset.id); renderPlans();
+  plan = CONFIG.PLANS.find(p => p.id === b.dataset.id); renderPlans(); track('plan');
   $('extraQ').innerHTML = Array.from({ length: CONFIG.ADDONS.maxExtraQ + 1 }, (_, i) => `<option value="${i}">${i ? '+' + i : 'None'}</option>`).join('');
   document.querySelectorAll('.aq').forEach(x => x.textContent = CONFIG.ADDONS.extraQ); document.querySelectorAll('.aqm').forEach(x => x.textContent = CONFIG.ADDONS.extraQMrp); document.querySelectorAll('.afm').forEach(x => x.textContent = CONFIG.ADDONS.forecastMrp); document.querySelectorAll('.af').forEach(x => x.textContent = CONFIG.ADDONS.forecast);
   const mu = plan.scope === 'muhurat';
@@ -1129,7 +1130,7 @@ $('proceed').addEventListener('click', async () => {
   $('upiId').textContent = CONFIG.UPI_ID; $('ordId').textContent = id; $('pEmail').value = email;
   try { const q = qrcode(0, 'M'); q.addData(upi); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
   catch (e) { $('qr').innerHTML = '<p style="color:#111;font-size:13px;margin:8px">QR unavailable. Pay to the UPI ID shown.</p>'; }
-  $('askCard').classList.add('hide'); $('payCard').classList.remove('hide'); $('payCard').scrollIntoView({ behavior: 'smooth' });
+  $('askCard').classList.add('hide'); $('payCard').classList.remove('hide'); $('payCard').scrollIntoView({ behavior: 'smooth' }); track('pay');
 });
 $('copyUpi').addEventListener('click', () => copyText(CONFIG.UPI_ID));
 $('saveQr').addEventListener('click', () => {   // PNG of the QR so customers on one phone can use "scan from gallery"
@@ -1149,6 +1150,13 @@ const api = async (op, data = {}, auth = false) => {
   if (!r.ok) throw new Error(j.error || `Server error ${r.status}`);
   return j;
 };
+/* ---------------- anonymous funnel counts (no personal data) ---------------- */
+const stepsSent = (() => { try { return new Set(JSON.parse(sessionStorage.getItem('nd_trk') || '[]')); } catch (e) { return new Set(); } })();
+function track(step) {
+  if (!CONFIG.API_URL || stepsSent.has(step) || /^#(admin|report|feedback)/.test(location.hash)) return;
+  stepsSent.add(step); try { sessionStorage.setItem('nd_trk', JSON.stringify([...stepsSent])); } catch (e) {}
+  try { fetch(CONFIG.API_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op: 'track', step }), keepalive: true }).catch(() => {}); } catch (e) {}
+}
 async function shrinkShot(file) {   // phone screenshots are several MB; send a ~150 KB JPEG instead
   const url = URL.createObjectURL(file);
   const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('That file could not be read as an image. Try a normal screenshot (JPG or PNG).')); i.src = url; });
@@ -1181,7 +1189,7 @@ $('submitOrder').addEventListener('click', async () => {
     const shot = file ? await shrinkShot(file) : '';
     const payload = { id: order.id, planId: order.plan.id, price: order.plan.price, extraQ: order.extraQ, forecast: order.forecast, muh: order.muh, email, lang: order.lang, birth, utr, shot };
     if (order.sealed) payload.sealed = order.sealed; else payload.qs = order.qs;
-    await api('create', payload);
+    await api('create', payload); track('order');
     order.email = email; order.utr = utr; order.hasShot = !!shot;
     try { sessionStorage.setItem('nd_ord', JSON.stringify({ id: order.id, email })); } catch (e) {}
     $('dName').textContent = birth.name.split(' ')[0]; $('dOrd').textContent = order.id; $('dPlan').textContent = `${order.plan.title} · ₹${order.plan.price} · ${order.lang === 'hi' ? 'हिन्दी' : 'English'}`;
@@ -1303,9 +1311,20 @@ function ordHTML(o) {
   return `<div class="ord" data-id="${esc(o.id)}"><div class="top"><div><div class="amt">₹${o.plan.price}</div><div class="note" style="margin:2px 0 0">${esc(o.plan.title)} · ${o.lang === 'hi' ? 'Hindi' : 'English'}</div></div><div style="text-align:right"><span class="badge ${cls}">${esc(lab)}</span><div class="note" style="margin:6px 0 0">${esc(o.id)}<br>${when(o.createdAt)}</div></div></div>
     <div class="meta"><b>${esc(o.name)}</b><br>${esc(o.email)}${o.phone ? ` · <a href="https://wa.me/${waNum(o.phone)}" target="_blank" rel="noopener" style="color:var(--gold2)">${esc(o.phone)}</a>` : ''}<br>${o.utr ? `UTR <b>${esc(o.utr)}</b> <button class="btn sm" data-act="copy" data-v="${esc(o.utr)}" style="padding:2px 8px">Copy</button>` : ''}${o.shotLater ? '<br><b style="color:#f19a86">Screenshot promised on WhatsApp</b>' : ''}${o.hasShot && !o.utr ? '<br>Payment screenshot attached' : ''}${o.approvedBy ? `<br>Approved by ${esc(o.approvedBy)}` : ''}${o.rejectedBy ? `<br>Rejected by ${esc(o.rejectedBy)}: ${esc(o.rejectReason || '')}` : ''}${o.error ? `<br><span style="color:#f19a86">${esc(o.error)}</span>` : ''}${o.tokensOut ? `<br><small>${esc(o.model || '')}${o.effort ? ' · effort ' + esc(o.effort) + ', thinking ' + esc(o.thinking || '') : ' · before settings were recorded'} · ${o.tokensIn} in / ${o.tokensOut} out tokens · cost ≈ ₹${((o.tokensIn * 2 + o.tokensOut * 10) / 1e6 * 93).toFixed(1)}</small>` : ''}${o.status === 'ready' && o.emailSent === false ? '<br><span style="color:#f19a86">Email could not be sent. Use Resend.</span>' : ''}</div>${acts}</div>`;
 }
+
+let stat = null;
+async function paintStats() {
+  if (!stat) $('aList').innerHTML = '<p class="note">Loading…</p>';
+  try { stat = await api('adminStats', {}, true); } catch (e) { if (!stat) { $('aList').innerHTML = `<p class="note">${esc(e.message)}</p>`; return; } }
+  if (aTab !== 'stats') return;
+  const L = { visit: 'Opened the site', chart: 'Cast a free chart', plan: 'Picked a plan', pay: 'Reached payment', order: 'Submitted payment' };
+  const sum = n => { const from = new Date(Date.parse(stat.today) - (n - 1) * 864e5).toISOString().slice(0, 10); const t = {}; stat.steps.forEach(k => t[k] = 0); stat.days.filter(d => d.day >= from).forEach(d => stat.steps.forEach(k => t[k] += d[k])); return t; };
+  const box = (title, t) => { const top = Math.max(t.visit, 1); return `<div class="fbi"><b>${title}</b><table style="width:100%;margin-top:8px;border-collapse:collapse;font-size:14px">${stat.steps.map((k, i) => { const prev = i ? t[stat.steps[i - 1]] : 0, pc = i && prev ? Math.round(t[k] / prev * 100) + '%' : ''; return `<tr><td style="padding:5px 0">${L[k]}</td><td style="text-align:right;font-weight:700">${t[k]}</td><td style="text-align:right;color:var(--mut);width:56px">${pc}</td></tr><tr><td colspan="3"><div style="height:6px;border-radius:4px;background:var(--gold);opacity:.75;width:${Math.round(t[k] / top * 100)}%"></div></td></tr>`; }).join('')}</table></div>`; };
+  $('aList').innerHTML = box('Today', sum(1)) + box('Last 7 days', sum(7)) + box('Last 30 days', sum(30)) + '<p class="note">Anonymous counts, one per step per visit. The % is how many moved on from the step above. Visitors with ad blockers may not be counted.</p>';
+}
 function paintOrders() {
   const n = orders.filter(TABS.review).length; $('nReview').textContent = n ? `(${n})` : '';
-  paintFb(); if (aTab === 'fb') return;
+  paintFb(); if (aTab === 'fb') return; if (aTab === 'stats') return paintStats();
   const list = orders.filter(TABS[aTab]);
   $('aList').innerHTML = list.length ? list.map(ordHTML).join('') : `<p class="note">${aTab === 'review' ? 'Nothing waiting for review 🎉' : 'Nothing here.'}</p>`;
 }
@@ -1370,7 +1389,7 @@ function route() {
   if (h === '#report') { try { const o = JSON.parse(sessionStorage.getItem('nd_ord') || 'null'); if (o && !$('tId').value) { $('tId').value = o.id; $('tEmail').value = o.email; } } catch (e) {} }
   if (h === '#admin' || h === '#report') window.scrollTo(0, 0);
 }
-window.addEventListener('hashchange', route); route();
+window.addEventListener('hashchange', route); route(); track('visit');
 
 $('remember').addEventListener('change', () => { if (!$('remember').checked) forget('jy_last', 'jy_contact'); });
 $('clearAll').addEventListener('click', () => {
