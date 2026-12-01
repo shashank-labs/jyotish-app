@@ -135,6 +135,12 @@ td.n{white-space:nowrap}
 .addons s{color:var(--mut)}
 .addons .sv{display:flex;justify-content:space-between;color:#8fd6a0;font-size:13px;margin-top:4px}
 .ovtabs{margin:0 0 6px}.prose ul{padding-left:20px}
+.proof{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px}
+.pnum{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(90deg,#ff8a1f,#ffd77a);color:#2a1405}
+.pbody{flex:1;min-width:0}.rec{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(127,194,155,.16);color:#8fd6a0;border:1px solid rgba(127,194,155,.45);margin-left:4px;white-space:nowrap}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.orsep{display:flex;align-items:center;gap:10px;margin:10px 0;color:var(--mut);font-size:13px}.orsep::before,.orsep::after{content:"";flex:1;height:1px;background:var(--line)}
+.help{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.03)}.help summary{cursor:pointer;font-weight:700;color:var(--gold2)}.help ol{padding-left:18px;line-height:1.7;margin:10px 0}
 .flags{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:0 0 16px}
 .flag{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .flag h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
@@ -419,14 +425,34 @@ td .gch{font-size:12.5px}
         </div>
         <div class="sec">
           <h3>After paying</h3>
-          <p class="note" style="margin:0 0 12px">Give the UTR <b style="color:var(--gold2)">or</b> upload the payment screenshot. Either one is enough.</p>
-          <div class="row r2">
-            <div class="f"><label for="utr">UPI transaction ID / UTR</label><input id="utr" inputmode="numeric" placeholder="12-digit UTR"></div>
-            <div class="f"><label for="pEmail">Email for the report *</label><input id="pEmail" type="email" placeholder="you@email.com"></div>
+          <p class="note" style="margin:0 0 12px">Send us <b style="color:var(--gold2)">one</b> of these, so we can match your payment.</p>
+          <div class="proof">
+            <div class="pnum">1</div>
+            <div class="pbody"><b>Upload the payment screenshot</b> <span class="rec">Recommended</span>
+              <p class="note" style="margin:4px 0 10px">The "Payment successful" screen from GPay, PhonePe, Paytm or your bank app.</p>
+              <label class="btn pri full upl" for="shotFile">📷 Choose screenshot</label><input id="shotFile" type="file" accept="image/*" class="vh">
+              <img class="shot hide" id="shotPrev" alt="Screenshot preview"><p class="note hide" id="shotName" style="margin:6px 0 0"></p>
+            </div>
           </div>
-          <div class="f"><label for="shotFile">Payment screenshot (not needed if you gave the UTR)</label><input id="shotFile" type="file" accept="image/*"><img class="shot hide" id="shotPrev" alt="Screenshot preview"></div>
+          <div class="orsep"><span>or</span></div>
+          <div class="proof">
+            <div class="pnum">2</div>
+            <div class="pbody"><b>Type the UTR number</b>
+              <p class="note" style="margin:4px 0 10px">A 12-digit number. In your UPI app, open this payment in History; it may be called UTR, UPI Ref No. or Transaction ID.</p>
+              <input id="utr" inputmode="numeric" placeholder="e.g. 412345678901">
+            </div>
+          </div>
+          <div class="f" style="margin-top:14px"><label for="pEmail">Email for the report *</label><input id="pEmail" type="email" placeholder="you@email.com"></div>
           <div class="btns"><button class="btn pri" type="button" id="submitOrder">Submit for review</button><button class="btn sm" type="button" id="backPlans">Change plan</button></div>
           <p class="note">We verify the payment, then prepare your report and email it to you. The report also stays on this site for 7 days.</p>
+          <details class="help" id="payHelp"><summary>Paid, but not sure what to do?</summary>
+            <ol>
+              <li>Open your UPI app and find this payment in <b>History</b>. Take a screenshot of it.</li>
+              <li>Come back to this page and tap <b>Choose screenshot</b> above, then <b>Submit for review</b>.</li>
+              <li>If this page was closed or something does not work, contact us with your order ID <b class="ordIdT" style="color:var(--gold2)"></b> and the screenshot. Your payment is safe; we will sort it out.</li>
+            </ol>
+            <div class="btns" id="helpBtns"></div>
+          </details>
         </div>
       </section>
 
@@ -508,6 +534,8 @@ td .gch{font-size:12.5px}
    ================================================================ */
 const CONFIG = {
   BUSINESS_NAME: 'Nakshatra Darpan',
+  SUPPORT_EMAIL: 'nakshatradarpan1008@gmail.com',   // shown in "Paid but not sure what to do?"
+  WHATSAPP: '',                            // optional: WhatsApp number with country code, e.g. '919876543210'. Empty = no WhatsApp button
   // UPI ID and payee name are set in the Lambda (UPI_ID, UPI_NAME), not here
   SEAL_KEY: 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxQ1OM0Yaqv4ywGm4WabVE/mSZM2AoR1JXZ9OdXAoPc9KwmTB5IlHeL831rpq4hdIAWP6eEhBJyAlEqh8y7P5xNLQv8zfdNbkOIKuRmYeFU8yb7B/XURFgGcNk3Ihhrqx9aCRIVJIsYEEDgTgvE2+HGf7xcQkXO6K4o1GgjzqFtnv4pmwDiU6mCo/Tn1p8buFgqiscnxaWmLuaMPVz9+Ptz9sztdkgi4/ITWFs82npqpprrk87J5rQwdAhwrjf/X+8tARVEqwGepAkL3ECcIzuDg4fTWHwdCsY41zfj6b4zzhKLADH7iyDOHMDyqGZdXWxndRVHS6A1Sp19tY9062rwIDAQAB',                           // public key (from Report Studio → Secret questions). Empty = questions are stored unsealed
   API_URL: 'https://ah7optwnoldi2c3rns66hk4l7q0hypyt.lambda-url.ap-south-1.on.aws/',                            // Function URL of the Lambda (see DEPLOY.md), e.g. https://xxxx.lambda-url.ap-south-1.on.aws/
@@ -1244,7 +1272,10 @@ $('proceed').addEventListener('click', async () => {
   try { await loadPay(); } catch (e) { return toast(e.message || 'Could not load payment details. Check your internet and try again.'); }
   const upi = `upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.PAYEE_NAME)}&am=${order.plan.price.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Jyotish ' + id)}`;
   $('payAmt').textContent = `₹${order.plan.price}`; $('payPlan').textContent = order.plan.title;
-  $('upiId').textContent = CONFIG.UPI_ID; $('ordId').textContent = id; $('pEmail').value = email;
+  $('upiId').textContent = CONFIG.UPI_ID; $('ordId').textContent = id; document.querySelectorAll('.ordIdT').forEach(e => e.textContent = id);
+  { const msg = `Hello, I paid ₹${order.plan.price} for order ${id} (${order.plan.title}) but could not finish on the website. My email: ${email}. I am attaching the payment screenshot.`;
+    $('helpBtns').innerHTML = (CONFIG.WHATSAPP ? `<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(CONFIG.WHATSAPP)}?text=${encodeURIComponent(msg)}">WhatsApp us</a>` : '')
+      + (CONFIG.SUPPORT_EMAIL ? `<a class="btn sm" href="mailto:${CONFIG.SUPPORT_EMAIL}?subject=${encodeURIComponent('Payment for order ' + id)}&body=${encodeURIComponent(msg)}">Email us</a><span class="note" style="margin:0">${esc(CONFIG.SUPPORT_EMAIL)}</span>` : ''); } $('pEmail').value = email;
   try { const q = qrcode(0, 'M'); q.addData(upi); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
   catch (e) { $('qr').innerHTML = '<p style="color:#111;font-size:13px;margin:8px">QR unavailable. Pay to the UPI ID shown.</p>'; }
   $('askCard').classList.add('hide'); $('payCard').classList.remove('hide'); $('payCard').scrollIntoView({ behavior: 'smooth' }); track('pay');
@@ -1293,12 +1324,12 @@ const loadPay = () => payCfg || (payCfg = api('config').then(c => { if (!c.upiId
 if (CONFIG.API_URL) loadPay().catch(() => {});
 $('shotFile').addEventListener('change', () => {
   const f = $('shotFile').files[0], img = $('shotPrev');
-  if (!f) return img.classList.add('hide');
-  img.src = URL.createObjectURL(f); img.classList.remove('hide');
+  if (!f) { $('shotName').classList.add('hide'); return img.classList.add('hide'); }
+  img.src = URL.createObjectURL(f); img.classList.remove('hide'); $('shotName').textContent = '✓ Screenshot added. Now tap Submit for review.'; $('shotName').classList.remove('hide'); document.querySelector('.upl').textContent = '📷 Change screenshot';
 });
 $('submitOrder').addEventListener('click', async () => {
   const utr = $('utr').value.trim().replace(/\s+/g, ''), email = $('pEmail').value.trim(), file = $('shotFile').files[0];
-  if (!utr && !file) return toast('Enter the UTR, or upload the payment screenshot'), $('utr').focus();
+  if (!utr && !file) { $('payHelp').open = true; return toast('Please upload the payment screenshot, or type the UTR'); }
   if (utr && !/^[A-Za-z0-9]{6,24}$/.test(utr)) return toast('That UTR looks wrong. It is usually 12 digits'), $('utr').focus();
   if (!emailOk(email)) return toast('Enter a valid email'), $('pEmail').focus();
   const btn = $('submitOrder'), label = btn.textContent; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Submitting…';
