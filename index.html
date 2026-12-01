@@ -208,18 +208,96 @@ input[type=file]{width:100%;padding:10px;border:1px dashed var(--line2);border-r
   #printArea h2{page-break-after:avoid}#printArea h3{page-break-after:avoid}
   #printArea svg *{stroke:#6b4e00}#printArea svg text{fill:#111;stroke:none}
 }
+/* ---- vibrant kundli theme (Dec 2026) ---- */
+:root{--bg:#120a26;--panel:#1b1236;--panel2:#150d2b;--line:rgba(245,190,80,.28);--line2:rgba(245,190,80,.55);--gold:#f5b942;--gold2:#ffd77a;--ink:#fbf4e6;--mut:#c4b8d8;--saffron:#ff8a1f;--vermilion:#e8462f}
+body{background:
+ radial-gradient(900px 520px at 85% -5%,rgba(255,138,31,.22),transparent 60%),
+ radial-gradient(700px 500px at -10% 30%,rgba(140,60,200,.25),transparent 60%),
+ radial-gradient(900px 600px at 50% 110%,rgba(180,40,70,.22),transparent 60%),
+ radial-gradient(1.4px 1.4px at 20px 30px,#fff8,transparent 2px),
+ radial-gradient(1px 1px at 120px 80px,#fff6,transparent 2px),
+ radial-gradient(1.2px 1.2px at 200px 150px,#ffd77a99,transparent 2px),
+ radial-gradient(1px 1px at 60px 190px,#fff5,transparent 2px),
+ #120a26 !important;background-size:auto,auto,auto,240px 240px,240px 240px,240px 240px,240px 240px,auto !important}
+header{background:linear-gradient(90deg,rgba(40,14,60,.92),rgba(70,20,40,.9))!important;border-bottom:1px solid var(--line2)!important;box-shadow:0 2px 18px rgba(255,138,31,.15)}
+.hero{position:relative;overflow:hidden;padding:30px 0 24px!important}
+.hero h1{background:linear-gradient(90deg,#ffe3a1,#ffb347 45%,#ff7a3d);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;z-index:1}
+.hero p{position:relative;z-index:1;color:#e2d6f0!important}
+.zw{position:absolute;right:-110px;top:-70px;width:280px;height:280px;opacity:.22;z-index:0;pointer-events:none}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.trust span{font-size:12.5px;padding:5px 11px;border-radius:99px;background:rgba(255,183,71,.12);border:1px solid rgba(255,183,71,.4);color:#ffd99a}
+.card{background:linear-gradient(165deg,rgba(46,26,84,.96),rgba(24,14,46,.97))!important;border:1px solid var(--line2)!important;box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,215,122,.18)!important;position:relative}
+.card::before{content:"";position:absolute;left:24px;right:24px;top:-1px;height:2px;background:linear-gradient(90deg,transparent,#ffb347,#ff7a3d,#ffb347,transparent);border-radius:2px}
+.step{color:#ffb347!important;letter-spacing:.04em;text-transform:uppercase;font-size:12px!important}
+.sec>h3{display:flex;align-items:center;gap:10px}
+.sec>h3::before{content:"✦";color:#ff9a3c;font-size:16px}
+.sec>h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,183,71,.6),transparent)}
+.btn.pri{background:linear-gradient(90deg,#ff8a1f,#ffb347 50%,#ffd77a)!important;box-shadow:0 8px 26px rgba(255,138,31,.38)!important;color:#2a1405!important}
+input,select,textarea{background:rgba(18,10,38,.85)!important;border-color:rgba(245,190,80,.35)!important}
+.pill{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(255,138,31,.16),rgba(120,50,170,.18))!important;border:1px solid rgba(255,183,71,.45)!important}
+.pill .gl{position:absolute;right:8px;bottom:-6px;font-size:58px;line-height:1;color:rgba(255,215,122,.18);font-family:"Noto Sans Symbols 2","Segoe UI Symbol",serif}
+.pill b{color:#ffd77a!important}
+.flag{background:linear-gradient(150deg,rgba(255,255,255,.04),rgba(255,138,31,.08))!important;border-color:rgba(255,183,71,.4)!important}
+.flag .chip.warn{background:rgba(232,70,47,.18)!important;color:#ffb199!important;border-color:rgba(232,70,47,.6)!important}
+#kundli svg{filter:drop-shadow(0 0 14px rgba(255,170,60,.35))}
+.gch{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:700;font-size:13px;color:#1b1030}
+.prose ul{list-style:none;padding-left:0}.prose li{background:rgba(255,255,255,.035);border:1px solid rgba(255,183,71,.25);border-radius:12px;padding:10px 12px;margin:8px 0}
+.prose h3{display:flex;align-items:center;gap:8px}.prose h3::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff9a3c;box-shadow:0 0 8px #ff9a3c}
+.ovtabs button.on{background:linear-gradient(90deg,#ff8a1f,#ffb347)!important;color:#2a1405!important}
+
+#kundli{background:radial-gradient(circle at 50% 50%,rgba(255,138,31,.14),rgba(30,16,60,.6) 70%);border-radius:14px;padding:6px}
+
+.zw text{font-family:"Noto Sans Symbols 2","DejaVu Sans",serif}
+/* --- combined: glass cards, field icons, emblem, glowing kundli --- */
+body{background:
+ radial-gradient(600px 380px at 90% 8%,rgba(255,80,120,.20),transparent 60%),
+ radial-gradient(700px 500px at -10% 35%,rgba(120,70,220,.28),transparent 60%),
+ radial-gradient(800px 600px at 60% 105%,rgba(255,120,40,.18),transparent 60%),
+ radial-gradient(1.4px 1.4px at 20px 30px,#fff9,transparent 2px),radial-gradient(1px 1px at 120px 80px,#fff7,transparent 2px),
+ radial-gradient(1.2px 1.2px at 200px 150px,#ffd77aaa,transparent 2px),radial-gradient(1px 1px at 60px 190px,#fff6,transparent 2px),
+ #0e0b2a !important;background-size:auto,auto,auto,240px 240px,240px 240px,240px 240px,240px 240px,auto !important;background-attachment:fixed!important}
+header{background:rgba(22,16,52,.72)!important;backdrop-filter:blur(14px);border:1px solid rgba(245,190,80,.35)!important;border-radius:18px;margin:8px 10px 0;top:8px!important}
+.brand{font-family:"Cinzel","Cormorant Garamond",serif!important;letter-spacing:.06em;text-transform:uppercase;font-size:18px!important;line-height:1.05}
+.brand .emb{width:40px!important;height:40px!important;flex:none;filter:drop-shadow(0 0 8px rgba(255,190,80,.55))}
+.hours{background:rgba(255,183,71,.10);border:1px solid rgba(255,183,71,.45);border-radius:99px;padding:5px 11px;color:#ffe0a6!important;font-size:12px!important}
+.card{background:linear-gradient(165deg,rgba(52,40,110,.55),rgba(24,18,60,.62))!important;backdrop-filter:blur(12px);border:1px solid rgba(245,190,80,.45)!important;border-radius:22px!important}
+input,select{border:1.5px solid rgba(245,190,80,.55)!important;border-radius:14px!important;background-color:rgba(14,10,40,.7)!important}
+#nm,#dob,#tob,#pob{padding-left:42px!important;background-repeat:no-repeat!important;background-position:13px 50%!important;background-size:19px 19px!important}
+#nm{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb347' stroke-width='2'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E")!important}
+#dob{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb347' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E")!important}
+#tob{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb347' stroke-width='2'%3E%3Ccircle cx='12' cy='13' r='8'/%3E%3Cpath d='M12 9v4l3 2M5 3L2 6M19 3l3 3'/%3E%3C/svg%3E")!important}
+#pob{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb347' stroke-width='2'%3E%3Cpath d='M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E")!important}
+.pick .ph{left:42px!important;font-size:14px!important}
+.btn.pri{border-radius:14px!important;font-size:16px!important}
+#kundli{background:none!important;padding:0!important}
+#kundli svg{border-radius:16px;filter:drop-shadow(0 0 18px rgba(255,170,60,.45))!important}
+.ovsec{position:relative}.ovsec>h3{padding-right:118px}
+.ovsec .ovtabs{position:absolute;right:0;top:-2px;margin:0!important}
+.ovtabs{border-radius:99px!important;overflow:hidden}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;margin-top:10px}
+.legend2 span{display:inline-flex;align-items:center;gap:5px;color:#e6dcf5}.legend2 i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+.brand span{line-height:1.05}
+input[type=date],input[type=time]{position:relative}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;opacity:0;cursor:pointer}
+.kleg2{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;margin:8px 0 0}.kleg2 span{display:inline-flex;align-items:center;gap:5px;color:#e6dcf5}.kleg2 i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.gch{display:inline-block;padding:1px 9px;border-radius:99px;font-weight:700;font-size:13px;color:#1b1030;margin-right:4px}
+td .gch{font-size:12.5px}
+
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
-  <div class="brand"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="8" y="8" width="48" height="48"/><path d="M8 8l48 48M56 8L8 56M32 8l24 24-24 24L8 32z"/></svg><span id="bizName">Nakshatra <b>Darpan</b></span></div>
+  <div class="brand"><svg class="emb" viewBox="0 0 64 64" fill="none" stroke="#ffc35a" stroke-width="1.6" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="24" stroke-dasharray="2 3"/><rect x="18" y="18" width="28" height="28"/><path d="M18 18l28 28M46 18L18 46M32 18l14 14-14 14-14-14z"/><circle cx="32" cy="4" r="1.6" fill="#ffc35a"/><circle cx="60" cy="32" r="1.6" fill="#ffc35a"/><circle cx="32" cy="60" r="1.6" fill="#ffc35a"/><circle cx="4" cy="32" r="1.6" fill="#ffc35a"/></svg><span id="bizName">Nakshatra <b>Darpan</b></span></div>
   <div class="hours"><span class="dot" id="hDot"></span><span id="hText">—</span></div>
 </div></header>
 
 <main class="wrap">
   <section class="hero">
+    <svg class="zw" viewBox="0 0 200 200" fill="none" stroke="#ffb347" stroke-width="1" aria-hidden="true"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="40"/><line x1="140.0" y1="100.0" x2="196.0" y2="100.0"/><text x="180.2" y="126.3" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♈&#xFE0E;</text><line x1="134.6" y1="120.0" x2="183.1" y2="148.0"/><text x="158.8" y="163.6" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♉&#xFE0E;</text><line x1="120.0" y1="134.6" x2="148.0" y2="183.1"/><text x="121.6" y="185.1" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♊&#xFE0E;</text><line x1="100.0" y1="140.0" x2="100.0" y2="196.0"/><text x="78.7" y="185.2" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♋&#xFE0E;</text><line x1="80.0" y1="134.6" x2="52.0" y2="183.1"/><text x="41.4" y="163.8" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♌&#xFE0E;</text><line x1="65.4" y1="120.0" x2="16.9" y2="148.0"/><text x="19.9" y="126.6" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♍&#xFE0E;</text><line x1="60.0" y1="100.0" x2="4.0" y2="100.0"/><text x="19.8" y="83.7" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♎&#xFE0E;</text><line x1="65.4" y1="80.0" x2="16.9" y2="52.0"/><text x="41.2" y="46.4" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♏&#xFE0E;</text><line x1="80.0" y1="65.4" x2="52.0" y2="16.9"/><text x="78.4" y="24.9" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♐&#xFE0E;</text><line x1="100.0" y1="60.0" x2="100.0" y2="4.0"/><text x="121.3" y="24.8" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♑&#xFE0E;</text><line x1="120.0" y1="65.4" x2="148.0" y2="16.9"/><text x="158.6" y="46.2" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♒&#xFE0E;</text><line x1="134.6" y1="80.0" x2="183.1" y2="52.0"/><text x="180.1" y="83.4" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♓&#xFE0E;</text><rect x="72" y="72" width="56" height="56" transform="rotate(45 100 100)"/></svg>
     <h1>Get your questions answered from your Janam Kundli</h1>
     <p><b>Step 1:</b> enter your birth details to see your free Kundli, with Dasha, Mangal dosha and Sade Sati. <b>Step 2:</b> choose a plan and ask your questions. Your answers are emailed to you as a PDF.</p>
+    <div class="trust"><span>✦ Vedic · Lahiri ayanamsa</span><span>✦ Free Kundli in seconds</span><span>✦ Answers by email, English or हिंदी</span></div>
     <p class="hint">Already ordered? <a href="#report">Check my report</a></p>
   </section>
 
@@ -232,14 +310,12 @@ input[type=file]{width:100%;padding:10px;border:1px dashed var(--line2);border-r
         <p class="sub">Accurate time and place give an accurate Lagna.</p>
         <form id="birthForm" novalidate>
           <div class="f"><label for="nm">Full name *</label><input id="nm" autocomplete="name" placeholder="e.g. Aarav Sharma" required></div>
-          <div class="row r2">
-            <div class="f"><label for="gd">Gender *</label><select id="gd"><option>Male</option><option>Female</option><option>Other</option></select></div>
-            <div class="f"><label for="dob">Date of birth *</label><div class="pick"><input id="dob" type="date" required min="1900-01-01" max="2100-12-31"><span class="ph">Tap to choose date</span></div></div>
+          <div class="f"><label for="gd">Gender *</label><select id="gd"><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="row">
+            <div class="f"><label for="dob">Date of birth *</label><div class="pick"><input id="dob" type="date" required min="1900-01-01" max="2100-12-31"><span class="ph">Choose date</span></div></div>
+            <div class="f"><label for="tob">Time of birth *</label><div class="pick"><input id="tob" type="time" required><span class="ph">Choose time</span></div></div>
           </div>
-          <div class="f">
-            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><label for="tob" style="margin:0">Time of birth *</label><label class="chk"><input type="checkbox" id="tobU"> Time not known</label></div>
-            <div class="pick"><input id="tob" type="time" required><span class="ph">Tap to choose time</span></div>
-          </div>
+          <div class="f" style="margin-top:-4px"><label class="chk"><input type="checkbox" id="tobU"> Time not known</label></div>
           <div class="f">
             <label for="pob">Place of birth *</label>
             <div style="position:relative"><input id="pob" autocomplete="off" placeholder="Start typing a city, e.g. Varanasi" required aria-autocomplete="list">
@@ -285,7 +361,7 @@ input[type=file]{width:100%;padding:10px;border:1px dashed var(--line2);border-r
           </div>
           <div><h3 style="font-size:18px">Panchang at birth</h3><div class="kv" id="panchang"></div></div>
         </div></div>
-        <div class="sec"><h3>2. What your chart says about you</h3><div class="prose" id="overview"></div></div>
+        <div class="sec ovsec"><h3>2. What your chart says about you</h3><div class="prose" id="overview"></div></div>
         <div class="sec"><h3>3. Graha positions</h3><div class="scroll"><table id="ptab"></table></div></div>
         <div class="sec"><h3>4. 12 Bhavas</h3><div class="scroll"><table id="htab"></table></div></div>
         <div class="sec"><h3>5. Lifetime Vimshottari Mahadasha</h3><div id="dashaNow" class="status"></div><div class="scroll"><table id="mtab"></table></div></div>
@@ -880,7 +956,7 @@ function paintHours() {
   $('hText').parentElement.title = `Replies ${CONFIG.HOURS.label}`;
 }
 document.querySelectorAll('.hrsLbl').forEach(e => e.textContent = CONFIG.HOURS.label);
-$('bizName').innerHTML = esc(CONFIG.BUSINESS_NAME).replace(/(\S+)$/, '<b>$1</b>');
+$('bizName').innerHTML = esc(CONFIG.BUSINESS_NAME).replace(/\s+(\S+)$/, '<br><b>$1</b>');
 $('bizFoot').textContent = CONFIG.BUSINESS_NAME;
 paintHours(); setInterval(paintHours, 60000);
 
@@ -954,31 +1030,35 @@ const NH = [ // polygon, label point, sign-number point
   ['200,400 100,300 200,200 300,300', [200, 272], [200, 220]], ['200,400 300,300 400,400', [300, 352], [300, 316]], ['400,400 300,300 400,200', [370, 300], [314, 300]],
   ['400,200 300,300 200,200 300,100', [300, 172], [218, 200]], ['400,200 300,100 400,0', [370, 100], [314, 100]], ['400,0 300,100 200,0', [300, 28], [300, 86]]
 ];
-const kLegend = st => `<p class="note kleg">${st === 'north' ? 'How to read: numbers are rashis (1 Mesha … 12 Meena). The top diamond is always the 1st house (Lagna); count anticlockwise, so the bottom diamond is the 7th house.' : 'How to read: rashis are fixed in each box; the red mark is the Lagna (1st house). Count houses clockwise from it.'}</p>`;
+const kLegend = st => `<div class="kleg2">${Object.entries(ACOL).map(([a, col]) => `<span><i style="background:${col}"></i>${a} ${Object.keys(GCOL)[Object.values(ACOL).indexOf(col)]}</span>`).join('')}</div><p class="note kleg">${st === 'north' ? 'How to read: numbers are rashis (1 Mesha … 12 Meena). The top diamond is always the 1st house (Lagna); count anticlockwise, so the bottom diamond is the 7th house.' : 'How to read: rashis are fixed in each box; the red mark is the Lagna (1st house). Count houses clockwise from it.'}</p>`;
 function plabel(p) { return `${p.abbr}${p.retro && p.name !== 'Rahu' && p.name !== 'Ketu' ? 'ᴿ' : ''} ${Math.floor(p.lon % 30)}°`; }
+const GCOL = { Sun: '#ffb347', Moon: '#f0f0ff', Mars: '#ff6b5a', Mercury: '#7fe0a0', Jupiter: '#ffd84d', Venus: '#ff9fd0', Saturn: '#8fb4ff', Rahu: '#c3a6ff', Ketu: '#e0a877' };
+const ACOL = { Su: GCOL.Sun, Mo: GCOL.Moon, Ma: GCOL.Mars, Me: GCOL.Mercury, Ju: GCOL.Jupiter, Ve: GCOL.Venus, Sa: GCOL.Saturn, Ra: GCOL.Rahu, Ke: GCOL.Ketu };
+const tcol = t => t.startsWith('Asc') ? '#ff8a5c' : (ACOL[t.slice(0, 2)] || '#f1d57a');
+const KDEFS = '<defs><radialGradient id="kg" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#3a2470"/><stop offset="1" stop-color="#140c33"/></radialGradient></defs>';
 function kundliSVG(c, st) {
   const ls = c.asc.sign, byHouse = Array.from({ length: 12 }, () => []);
   c.planets.forEach(p => byHouse[p.house - 1].push(plabel(p)));
   let s = `<svg class="kundli" viewBox="-4 -4 408 408" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Birth chart" font-family="Plus Jakarta Sans, sans-serif">`;
   if (st === 'north') {
-    s += `<rect x="0" y="0" width="400" height="400" fill="#0f1422" stroke="#d4af37" stroke-width="1.6"/>`;
+    s += `${KDEFS}<rect x="0" y="0" width="400" height="400" rx="10" fill="url(#kg)" stroke="#ffc35a" stroke-width="3"/>`;
     NH.forEach(([pts, [lx, ly], [nx, ny]], h) => {
-      s += `<polygon points="${pts}" fill="${h === 0 ? 'rgba(212,175,55,.10)' : 'none'}" stroke="#d4af37" stroke-width="1.2"/>`;
+      s += `<polygon points="${pts}" fill="${h === 0 ? 'rgba(255,140,40,.16)' : 'none'}" stroke="#ffc35a" stroke-width="1.2"/>`;
       s += `<text x="${nx}" y="${ny + 4}" text-anchor="middle" font-size="12" fill="#a8a399">${(ls + h) % 12 + 1}</text>`;
       const items = h === 0 ? ['Asc ' + Math.floor(c.asc.lon % 30) + '°'].concat(byHouse[0]) : byHouse[h];
-      const small = [1, 2, 4, 5, 7, 8, 10, 11].includes(h), fs = small ? 11 : 12.5, lh = fs + 3;
+      const small = [1, 2, 4, 5, 7, 8, 10, 11].includes(h), fs = small ? 13 : 15, lh = fs + 3;
       const y0 = ly - (items.length - 1) * lh / 2 + (small && (h === 1 || h === 11) ? (items.length - 1) * lh / 2 : 0) - (small && (h === 5 || h === 7) ? (items.length - 1) * lh / 2 : 0);
-      items.forEach((t, i) => s += `<text x="${lx}" y="${y0 + i * lh}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${t.startsWith('Asc') ? '#e0573a' : '#f1d57a'}">${esc(t)}</text>`);
+      items.forEach((t, i) => s += `<text x="${lx}" y="${y0 + i * lh}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${tcol(t)}">${esc(t)}</text>`);
     });
   } else {
     const pos = [[1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [3, 3], [2, 3], [1, 3], [0, 3], [0, 2], [0, 1], [0, 0]]; // Aries..Pisces
-    s += `<rect x="0" y="0" width="400" height="400" fill="#0f1422" stroke="#d4af37" stroke-width="1.6"/>`;
+    s += `${KDEFS}<rect x="0" y="0" width="400" height="400" rx="10" fill="url(#kg)" stroke="#ffc35a" stroke-width="3"/>`;
     pos.forEach(([cx, cy], sign) => {
       const x = cx * 100, y = cy * 100, h = (sign - ls + 12) % 12, items = (sign === ls ? ['Asc ' + Math.floor(c.asc.lon % 30) + '°'] : []).concat(byHouse[h]);
-      s += `<rect x="${x}" y="${y}" width="100" height="100" fill="${sign === ls ? 'rgba(212,175,55,.10)' : 'none'}" stroke="#d4af37" stroke-width="1.2"/>`;
+      s += `<rect x="${x}" y="${y}" width="100" height="100" fill="${sign === ls ? 'rgba(255,140,40,.16)' : 'none'}" stroke="#ffc35a" stroke-width="1.2"/>`;
       if (sign === ls) s += `<line x1="${x}" y1="${y + 18}" x2="${x + 18}" y2="${y}" stroke="#e0573a" stroke-width="1.4"/>`;
       s += `<text x="${x + 94}" y="${y + 15}" text-anchor="end" font-size="11" fill="#a8a399">${AS.SHORT[sign]}</text>`;
-      items.forEach((t, i) => s += `<text x="${x + 50}" y="${y + 36 + i * 15}" text-anchor="middle" font-size="12" font-weight="600" fill="${t.startsWith('Asc') ? '#e0573a' : '#f1d57a'}">${esc(t)}</text>`);
+      items.forEach((t, i) => s += `<text x="${x + 50}" y="${y + 36 + i * 15}" text-anchor="middle" font-size="13" font-weight="700" fill="${tcol(t)}">${esc(t)}</text>`);
     });
     s += `<text x="200" y="192" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="26" font-weight="700" fill="#f1d57a">Rashi</text><text x="200" y="216" text-anchor="middle" font-size="12" fill="#a8a399">D1 · Lahiri</text>`;
   }
@@ -1022,7 +1102,7 @@ function chartOverview(c) {
   out.push(noTime ? `<p class="note">${X('needTime')}</p>` : `<p><b>${esc(hi ? `${sgn(c.asc.sign)} लग्न` : `${sgn(c.asc.sign)} Lagna`)}</b>: ${T(OV.lagna[c.asc.sign])}</p>`);
   out.push(`<h3>${U('mind')}</h3><p><b>${esc(hi ? `चंद्र ${sgn(P.Moon.sign)} में` : `Moon in ${sgn(P.Moon.sign)}`)}</b>: ${T(OV.moon[P.Moon.sign])}</p>`);
   out.push(`<h3>${U('strengths')}</h3>${noTime ? `<p class="note">${X('fromMoon')}</p>` : ''}<ul>` + pickStrengths(c, noTime).map(({ p, h }) =>
-    `<li><b>${esc(hi ? `${pl(p.name)} ${HI_ORD[h - 1]} भाव में` : `${p.name} in your ${ORD(h)} house`)}</b>: ${T(OV.pih[p.name][h - 1])}</li>`).join('') + `</ul><p class="note">${U('hookStrengths')}</p>`);
+    `<li><span class="gch" style="background:${GCOL[p.name]}">${esc(pl(p.name))}</span> <b>${esc(hi ? `${HI_ORD[h - 1]} भाव में` : `in your ${ORD(h)} house`)}</b>: ${T(OV.pih[p.name][h - 1])}</li>`).join('') + `</ul><p class="note">${U('hookStrengths')}</p>`);
   if (c.md) {
     const end = new Date(c.md.end).toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { month: 'long', year: 'numeric' });
     out.push(`<h3>${U('period')}</h3><p><b>${esc(hi ? `${pl(c.md.lord)} महादशा, ${end} ${OVX.till[1]}` : `${c.md.lord} Mahadasha, till ${end}`)}</b>: ${T(OV.dasha[c.md.lord])}</p><p class="note">${U('hookPeriod')}</p>`);
@@ -1060,15 +1140,15 @@ function renderChart() {
   $('emptyCard').classList.add('hide'); $('chartCard').classList.remove('hide'); $('askCard').classList.remove('hide');
   $('cName').textContent = `${b.name}`;
   $('cMeta').textContent = `${b.gender} · ${new Date(b.dob + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} · ${b.tobUnknown ? 'time not known' : t12(b.tob)} · ${b.placeLabel} (${b.tz || offStr(c.offsetMin)})`;
-  const pill = (k, v, s) => `<div class="pill"><span>${k}</span><b>${esc(v)}</b><small>${esc(s)}</small></div>`;
-  $('pillars').innerHTML = pill('Lagna', SN[c.asc.sign], `${SE[c.asc.sign]} ${c.asc.deg}`) + pill('Chandra Rashi', SN[P.Moon.sign], `${SE[P.Moon.sign]} ${P.Moon.deg}`)
-    + pill('Janma Nakshatra', P.Moon.nak.name, `Pada ${P.Moon.nak.pada} · lord ${P.Moon.nak.lord}`) + pill('Surya Rashi', SN[P.Sun.sign], `${SE[P.Sun.sign]} ${P.Sun.deg}` + (AS.signOf((P.Sun.lon + c.ayanamsa) % 360) !== P.Sun.sign ? ` · Western: ${SE[AS.signOf((P.Sun.lon + c.ayanamsa) % 360)]}` : ''));
+  const RG = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'], pill = (k, v, s, g) => `<div class="pill"><span>${k}</span><b>${esc(v)}</b><small>${esc(s)}</small>${g === undefined ? '' : `<span class="gl" aria-hidden="true">${RG[g]}&#xFE0E;</span>`}</div>`;
+  $('pillars').innerHTML = pill('Lagna', SN[c.asc.sign], `${SE[c.asc.sign]} ${c.asc.deg}`, c.asc.sign) + pill('Chandra Rashi', SN[P.Moon.sign], `${SE[P.Moon.sign]} ${P.Moon.deg}`, P.Moon.sign)
+    + pill('Janma Nakshatra', P.Moon.nak.name, `Pada ${P.Moon.nak.pada} · lord ${P.Moon.nak.lord}`) + pill('Surya Rashi', SN[P.Sun.sign], `${SE[P.Sun.sign]} ${P.Sun.deg}` + (AS.signOf((P.Sun.lon + c.ayanamsa) % 360) !== P.Sun.sign ? ` · Western: ${SE[AS.signOf((P.Sun.lon + c.ayanamsa) % 360)]}` : ''), P.Sun.sign);
   $('fullPrice').textContent = CONFIG.PLANS.find(p => p.id === 'full').price; paintFlags(c);
   $('kundli').innerHTML = kundliSVG(c, style) + kLegend(style);
   const kv = a => a.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
   $('panchang').innerHTML = kv([['Vara', c.panchang.vara], ['Tithi', c.panchang.tithi], ['Nakshatra', c.panchang.nakshatra], ['Yoga', c.panchang.yoga], ['Lagna lord', c.lagnaLord], ['Rashi lord', c.moonLord], ['Ayanamsa', c.ayanamsa.toFixed(2) + '° Lahiri']]);
   $('ptab').innerHTML = `<thead><tr><th>Graha</th><th>Rashi</th><th>Degree</th><th>Nakshatra</th><th>House</th></tr></thead><tbody>` + c.planets.map(p =>
-    `<tr><td class="n"><b>${p.name}</b>${p.retro && p.name !== 'Rahu' && p.name !== 'Ketu' ? '<span class="tag r">R</span>' : ''}</td><td>${SN[p.sign]}${p.dignity ? `<span class="tag">${p.dignity}</span>` : ''}</td><td class="n">${p.deg}</td><td>${p.nak.name} ${p.nak.pada}</td><td class="n">${p.house}</td></tr>`).join('') + '</tbody>';
+    `<tr><td class="n"><span class="gch" style="background:${GCOL[p.name]}">${p.name}</span>${p.retro && p.name !== 'Rahu' && p.name !== 'Ketu' ? '<span class="tag r">R</span>' : ''}</td><td>${SN[p.sign]}${p.dignity ? `<span class="tag">${p.dignity}</span>` : ''}</td><td class="n">${p.deg}</td><td>${p.nak.name} ${p.nak.pada}</td><td class="n">${p.house}</td></tr>`).join('') + '</tbody>';
   const row = a => `<tr>${a.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`;
   $('htab').innerHTML = `<thead><tr><th>House</th><th>Area</th><th>Rashi</th><th>Lord in</th><th>Planets</th></tr></thead><tbody>` + houses(c).map(x => row([`${x.h} ${x.nm}`, x.area.split(', ').slice(0, 2).join(', '), SN[x.sign], `${x.lord} → ${x.lordHouse}`, x.occ.join(', ') || '—'])).join('') + '</tbody>';
   $('dashaNow').innerHTML = c.md ? `Running now: <b style="color:var(--gold2)">${c.md.lord} Mahadasha</b> → <b style="color:var(--gold2)">${c.ad.lord} Antardasha</b>, till ${fmtDate(c.ad.end)}.` : 'Dasha period outside computed range.';
