@@ -856,8 +856,8 @@ const LENGTH = {
   full: 'LENGTH: Keep the whole report to about 4,000–4,500 words. Each of the 12 areas of life gets about 120–150 words; each Mahadasha in the lifetime outlook about 60–80 words; each question about 300 words. Be specific; do not repeat chart facts already listed.'
 };
 const FORECAST = {
-  en: `ADD-ON SECTION (the client bought this; it overrides any "only these sections" rule above). After the Answers section${'' } add one more section headed exactly "## 2027 Year Forecast" (about 450–550 words, plain friendly language): a one-paragraph theme of the year; then **Jan–Mar**, **Apr–Jun**, **Jul–Sep**, **Oct–Dec** (2–3 sentences each: what to expect and what to do in career, money, relationships and health, using dasha/antardasha changes and the dated sign changes in the data); then **Best months to act** and **Months to take extra care** with reasons; then 3 practical tips. Use only dates present in the chart data; never invent exact dates.`,
-  hi: `ADD-ON SECTION (ग्राहक ने यह खरीदा है; यह ऊपर के "केवल ये अनुभाग" नियम से ऊपर है). उत्तरों के बाद ठीक इसी शीर्षक से एक और अनुभाग जोड़ें: "## 2027 का वार्षिक फल" (लगभग 450–550 शब्द, सरल आत्मीय भाषा): वर्ष का एक अनुच्छेद में सार; फिर **जनवरी–मार्च**, **अप्रैल–जून**, **जुलाई–सितंबर**, **अक्टूबर–दिसंबर** (प्रत्येक के 2–3 वाक्य: करियर, धन, रिश्ते और स्वास्थ्य में क्या अपेक्षित है और क्या करें, दशा/अंतर्दशा परिवर्तन और डेटा में दिए गोचर परिवर्तनों के आधार पर); फिर **कार्य के लिए श्रेष्ठ महीने** और **अधिक सावधानी के महीने** कारण सहित; फिर 3 व्यावहारिक सुझाव। केवल चार्ट डेटा में दी गई तिथियाँ प्रयोग करें, सटीक तिथियाँ गढ़ें नहीं।`
+  en: `ADD-ON SECTION (the client bought this; it overrides any "only these sections" rule above). After the Answers section (and after the compatibility section, if there is one) add one more section headed exactly "## 2027 Year Forecast" (about 450–550 words, plain friendly language): a one-paragraph theme of the year; then **Jan–Mar**, **Apr–Jun**, **Jul–Sep**, **Oct–Dec** (2–3 sentences each: what to expect and what to do in career, money, relationships and health, using dasha/antardasha changes and the dated sign changes in the data); then **Best months to act** and **Months to take extra care** with reasons; then 3 practical tips. Use only dates present in the chart data; never invent exact dates.`,
+  hi: `ADD-ON SECTION (ग्राहक ने यह खरीदा है; यह ऊपर के "केवल ये अनुभाग" नियम से ऊपर है). उत्तरों के बाद (और अनुकूलता अनुभाग हो तो उसके बाद) ठीक इसी शीर्षक से एक और अनुभाग जोड़ें: "## 2027 का वार्षिक फल" (लगभग 450–550 शब्द, सरल आत्मीय भाषा): वर्ष का एक अनुच्छेद में सार; फिर **जनवरी–मार्च**, **अप्रैल–जून**, **जुलाई–सितंबर**, **अक्टूबर–दिसंबर** (प्रत्येक के 2–3 वाक्य: करियर, धन, रिश्ते और स्वास्थ्य में क्या अपेक्षित है और क्या करें, दशा/अंतर्दशा परिवर्तन और डेटा में दिए गोचर परिवर्तनों के आधार पर); फिर **कार्य के लिए श्रेष्ठ महीने** और **अधिक सावधानी के महीने** कारण सहित; फिर 3 व्यावहारिक सुझाव। केवल चार्ट डेटा में दी गई तिथियाँ प्रयोग करें, सटीक तिथियाँ गढ़ें नहीं।`
 };
 const MAX_TOKENS = { questions: { en: 5000, hi: 10000 }, full: { en: 12000, hi: 24000 } };   // hard caps, well above the targets
 
@@ -960,6 +960,25 @@ const FRIEND = { Sun: ['Moon', 'Mars', 'Jupiter'], Moon: ['Sun', 'Mercury'], Mar
 const FOE = { Sun: ['Venus', 'Saturn'], Moon: [], Mars: ['Mercury'], Mercury: ['Moon'], Jupiter: ['Mercury', 'Venus'], Venus: ['Sun', 'Moon'], Saturn: ['Sun', 'Moon', 'Mars'] };
 const rel = (a, b) => a === b || FRIEND[a].includes(b) ? 1 : FOE[a].includes(b) ? -1 : 0;
 const moonOf = c => ({ sign: c.P.Moon.sign, nak: c.P.Moon.nak.i != null ? c.P.Moon.nak.i : AS.NAK.indexOf(c.P.Moon.nak.name), pada: c.P.Moon.nak.pada, deg: c.P.Moon.lon % 30 });
+// Marriage-timing windows: Antardashas in the next 10 years whose lord (or Mahadasha lord) signifies marriage in that chart
+function marriageSig(c, b) {
+  const h7 = (c.asc.sign + 6) % 12, set = new Set([AS.LORD[h7], 'Venus', ...c.planets.filter(p => p.house === 7).map(p => p.name)]);
+  if (b && b.gender === 'Female') set.add('Jupiter');
+  return [...set];
+}
+function marriageWindows(c, b) {
+  const sig = marriageSig(c, b), now = Date.now(), end = now + 10 * AS.YEAR, out = [];
+  for (const md of c.vim.list) for (const ad of md.subs) {
+    if (ad.end < now || ad.start > end) continue;
+    if (sig.includes(ad.lord) || (sig.includes(md.lord) && ['Venus', 'Jupiter', 'Moon', 'Mercury'].includes(ad.lord))) out.push({ md: md.lord, ad: ad.lord, start: Math.max(ad.start, now), end: Math.min(ad.end, end) });
+  }
+  return { sig, list: out };
+}
+function sharedWindows(wa, wb) {
+  const out = [];
+  for (const a of wa.list) for (const b of wb.list) { const s = Math.max(a.start, b.start), e = Math.min(a.end, b.end); if (e - s > 45 * 864e5) out.push({ start: s, end: e, a, b }); }
+  return out.sort((x, y) => x.start - y.start);
+}
 // Groom/bride follow the traditional order: the male partner is the groom. If both or neither are male, the person who ordered is taken as the groom.
 function match(cG, bG, cB, bB) {
   const g = moonOf(cG), b = moonOf(cB), K = [];
@@ -982,7 +1001,11 @@ function match(cG, bG, cB, bB) {
   add('Nadi', 'Health and children', same && !cancel ? 0 : 8, 8, `Groom ${NADI_N[ng]}, bride ${NADI_N[nb]}${same ? (cancel ? ' (same Nadi, but a recognised exception applies)' : ' (Nadi dosha)') : ''}`);
   const total = K.reduce((a, k) => a + k.score, 0), mg = mangal(cG, bG), mb = mangal(cB, bB);
   const verdict = total >= 28 ? 'Excellent' : total >= 21 ? 'Good' : total >= 18 ? 'Acceptable (the usual minimum)' : 'Below the usual minimum of 18';
-  return { kootas: K, total, verdict, mangalG: mg, mangalB: mb, groom: g, bride: b, unsure: !!(bG.tobUnknown || bB.tobUnknown) };
+  const wG = marriageWindows(cG, bG), wB = marriageWindows(cB, bB), shared = sharedWindows(wG, wB);
+  const bad = K.filter(k => (k.name === 'Nadi' || k.name === 'Bhakoot') && k.score === 0).map(k => k.name);
+  let pts = total >= 24 ? 2 : total >= 18 ? 1 : -1; pts -= bad.length; if (mg.is !== mb.is) pts -= 1; if (shared.some(x => x.start < Date.now() + 5 * AS.YEAR)) pts += 1;
+  const leaning = pts >= 2 ? 'Favourable' : pts >= 0 ? 'Mixed' : 'Challenging';
+  return { kootas: K, total, verdict, mangalG: mg, mangalB: mb, groom: g, bride: b, unsure: !!(bG.tobUnknown || bB.tobUnknown), wG, wB, shared, leaning, bad };
 }
 const MATCH_SYS = `You are an experienced, compassionate Vedic astrologer who gives marriage-compatibility guidance (Kundli Milan).
 Rules:
@@ -997,26 +1020,31 @@ Rules:
 - Never predict death, lifespan or illness, and no medical, legal or financial instructions.
 - Format in Markdown with exactly these sections in this order:
 ## Compatibility at a glance
-(Score out of 36 and the verdict in 2–3 plain sentences; the 2 strongest points and the 2 points needing care; birth-time caution if given.)
+(Open with one bold line exactly like "**Marriage support: Favourable**" using the computed OVERALL MARRIAGE SUPPORT. Then in plain words: does the pair have good support for marriage together, and the SHARED MARRIAGE WINDOWS (the months when both charts favour marriage at the same time; these are the strongest pointers that they may come together). If there are none, say so honestly. Then the score out of 36, the 2 strongest points and the 2 needing care; birth-time caution if given.)
 ## Guna Milan, point by point
 (One ### heading per Koota: "### Varna: 1 of 1" etc. 2–3 plain sentences each: what it means in married life and why this score.)
 ## Mangal dosha
 (Both partners; whether it is balanced, and what that means. If one has it and the other does not, explain the usual understanding and cautions gently.)
 ## Marriage promise in each chart
-(One short ### for each person: 7th house, its lord, Venus/Jupiter, and the Dasha running now; what it suggests about marriage and timing windows.)
+(One short ### for each person: 7th house, its lord, Venus/Jupiter, and the Dasha running now; what it suggests about marriage. Then a ### "When both charts agree" listing the SHARED MARRIAGE WINDOWS with what each person's period means.)
 ## Your question
-(Restate the client's question and answer it directly and honestly, using the above. Say plainly what the stars can and cannot tell.)
+(Restate the client's question. Answer it directly in the first sentence with the leaning, e.g. "The charts give good support to this marriage, most strongly between <shared window>", then the reasons. Give a clear astrological leaning like an experienced pandit would, but never a guarantee: never write "you will marry" or "you will not marry". One sentence that the final outcome also depends on both people and their families.)
 ## Suggestions
 (3–5 practical, kind suggestions, including simple remedies.)
 LENGTH: about 1,400–1,800 words.`;
 const mdLine = x => x.from === 'Lagna' ? `${x.is ? 'Mangal dosha present' : 'No Mangal dosha'} (Mars in house ${x.house} from Lagna)` : `${x.is ? 'Mangal dosha present' : 'No Mangal dosha'} (Mars in house ${x.house} from the Moon sign; birth time unknown)`;
-const matchText = m => `ASHTAKOOTA GUNA MILAN (computed): TOTAL ${m.total} / 36, ${m.verdict}
+const wl = w => w.list.map(x => `${x.md}/${x.ad} ${my(x.start)} – ${my(x.end)}`).join('; ') || 'none in the next 10 years';
+const matchText = m => `OVERALL MARRIAGE SUPPORT (computed from Guna total, Nadi/Bhakoot doshas, Mangal balance and shared timing): ${m.leaning.toUpperCase()}${m.bad.length ? ` (dosha in ${m.bad.join(' and ')})` : ''}
+SHARED MARRIAGE WINDOWS (both people in a marriage-supporting Dasha at the same time; next 10 years): ${m.shared.length ? m.shared.map(x => `${my(x.start)} – ${my(x.end)} (groom ${x.a.md}/${x.a.ad}, bride ${x.b.md}/${x.b.ad})`).join('; ') : 'NONE: their marriage periods do not overlap in the next 10 years'}
+Groom's marriage periods (significators ${m.wG.sig.join(', ')}): ${wl(m.wG)}
+Bride's marriage periods (significators ${m.wB.sig.join(', ')}): ${wl(m.wB)}
+ASHTAKOOTA GUNA MILAN (computed): TOTAL ${m.total} / 36, ${m.verdict}
 ${m.kootas.map(k => `- ${k.name} (${k.area}): ${k.score} / ${k.max}. ${k.note}`).join('\n')}
 MANGAL DOSHA: groom ${mdLine(m.mangalG)}; bride ${mdLine(m.mangalB)}
 ${m.unsure ? 'BIRTH TIME NOT KNOWN for at least one partner: the Moon sign and nakshatra (used for the scores) are usually reliable but can shift if the Moon is near a sign boundary; houses and Lagna are approximate. Say this briefly.\n' : ''}`;
 const COMPAT = {
-  en: (nm) => `ADD-ON SECTION (the client added a compatibility check with ${nm}; it overrides any "only these sections" rule above). After the Answers section add one more section headed exactly "## Compatibility with ${nm}" (about 500–600 words, plain friendly language): the Guna Milan total out of 36 and what it means; the 2 strongest and 2 weakest kootas in everyday terms; Mangal dosha for both; each person's 7th house/Venus (and Jupiter for women) and the Dasha timing for marriage with date windows from the data only; a balanced closing that says honestly what the stars can and cannot tell. Also use this data in the answers whenever a question is about this person. Never say the couple must or must not marry, never call a match doomed, and note once that character, values and family support matter as much. The other person is an adult; be respectful of them.`,
-  hi: (nm) => `ADD-ON SECTION (ग्राहक ने ${nm} के साथ अनुकूलता जाँच जोड़ी है; यह ऊपर के "केवल ये अनुभाग" नियम से ऊपर है). उत्तरों के बाद ठीक इसी शीर्षक से एक और अनुभाग जोड़ें: "## ${nm} के साथ अनुकूलता" (लगभग 500–600 शब्द, सरल आत्मीय भाषा): 36 में से गुण मिलान का कुल अंक और उसका अर्थ; दो सबसे मज़बूत और दो सबसे कमज़ोर कूट रोज़मर्रा की भाषा में; दोनों का मंगल दोष; दोनों का सप्तम भाव/शुक्र (और स्त्री के लिए गुरु) तथा विवाह के लिए दशा-समय (केवल डेटा की तिथियाँ); अंत में संतुलित बात कि ग्रह क्या बता सकते हैं और क्या नहीं। प्रश्न इस व्यक्ति के बारे में हों तो उत्तरों में भी यही डेटा प्रयोग करें। कभी न कहें कि विवाह करना ही चाहिए या नहीं करना चाहिए; किसी जोड़ी को असफल न बताएँ; एक बार कहें कि स्वभाव, मूल्य और परिवार का साथ भी उतना ही मायने रखते हैं। दूसरा व्यक्ति वयस्क है, उसका सम्मान रखें।`
+  en: (nm) => `ADD-ON SECTION (the client added a compatibility check with ${nm}; it overrides any "only these sections" rule above). Place it IMMEDIATELY after the Answers section, before every other section that follows it (2027 forecast, Upayas/remedies, closing blessing): one section headed exactly "## Compatibility with ${nm}" (about 500–600 words, plain friendly language): start with one bold line exactly like "**Marriage support: Favourable**" (from OVERALL MARRIAGE SUPPORT) and one sentence naming the SHARED MARRIAGE WINDOWS (when both charts favour marriage together; say honestly if there are none); then the Guna Milan total out of 36 and what it means; the 2 strongest and 2 weakest kootas in everyday terms; Mangal dosha for both; each person's 7th house/Venus (and Jupiter for women) and the Dasha timing for marriage with date windows from the data only; a balanced closing that says honestly what the stars can and cannot tell. When a question asks whether the client will marry this person, answer it in its first sentence with this leaning and the shared windows, like an experienced pandit would, but never as a guarantee. Never say the couple must or must not marry, never call a match doomed, and note once that character, values and family support matter as much. The other person is an adult; be respectful of them.`,
+  hi: (nm) => `ADD-ON SECTION (ग्राहक ने ${nm} के साथ अनुकूलता जाँच जोड़ी है; यह ऊपर के "केवल ये अनुभाग" नियम से ऊपर है). इसे उत्तरों वाले अनुभाग के ठीक बाद रखें, उसके बाद आने वाले हर अनुभाग (2027 का फल, उपाय, आशीर्वाद) से पहले, ठीक इसी शीर्षक से: "## ${nm} के साथ अनुकूलता" (लगभग 500–600 शब्द, सरल आत्मीय भाषा): पहली पंक्ति बोल्ड में ठीक इस तरह: "**विवाह का समर्थन: अनुकूल**" (OVERALL MARRIAGE SUPPORT के अनुसार: Favourable = अनुकूल, Mixed = मिश्रित, Challenging = चुनौतीपूर्ण), फिर एक वाक्य में साझा विवाह-समय (SHARED MARRIAGE WINDOWS: जब दोनों की दशा एक साथ विवाह के अनुकूल हो; न हो तो ईमानदारी से कहें); फिर 36 में से गुण मिलान का कुल अंक और उसका अर्थ; दो सबसे मज़बूत और दो सबसे कमज़ोर कूट रोज़मर्रा की भाषा में; दोनों का मंगल दोष; दोनों का सप्तम भाव/शुक्र (और स्त्री के लिए गुरु) तथा विवाह के लिए दशा-समय (केवल डेटा की तिथियाँ); अंत में संतुलित बात कि ग्रह क्या बता सकते हैं और क्या नहीं। यदि प्रश्न यह है कि क्या क्लाइंट का विवाह इसी व्यक्ति से होगा, तो उत्तर के पहले वाक्य में यही झुकाव और साझा समय बताएँ, जैसे अनुभवी पंडित बताते हैं, पर कभी गारंटी नहीं। कभी न कहें कि विवाह करना ही चाहिए या नहीं करना चाहिए; किसी जोड़ी को असफल न बताएँ; एक बार कहें कि स्वभाव, मूल्य और परिवार का साथ भी उतना ही मायने रखते हैं। दूसरा व्यक्ति वयस्क है, उसका सम्मान रखें।`
 };
 function buildMatchPrompt(cG, bG, cB, bB, lang, qs, clientIsGroom) {
   const m = match(cG, bG, cB, bB), L = lang;
@@ -1054,6 +1082,13 @@ ${notes ? `\nASTROLOGER'S NOTES (follow these): ${notes}` : ''}
 Write only the report in Markdown, starting with "${OPEN[scope][lang]}".`;
   return { sys, prompt, maxTokens: MAX_TOKENS[scope][lang] + (fc ? (lang === 'hi' ? 6000 : 2500) : 0) + (pt ? (lang === 'hi' ? 6000 : 2500) : 0) };
 }
+// Keep the compatibility section right after the Answers section, whatever order the model wrote
+function placeCompat(md) {
+  const parts = String(md).split(/(?=^## )/m), isC = t => /^## (?:\d+\.\s*)?(Compatibility with|.+के साथ अनुकूलता)/.test(t), isA = t => /^## (?:\d+\.\s*)?(Answers to your questions|आपके प्रश्नों के उत्तर)/.test(t);
+  const ci = parts.findIndex(isC); if (ci < 0) return String(md);
+  const [c] = parts.splice(ci, 1), ai = parts.findIndex(isA); if (ai < 0) { parts.splice(ci, 0, c); return String(md); }
+  parts.splice(ai + 1, 0, c.endsWith('\n') ? c : c + '\n\n'); return parts.join('');
+}
 // Number the report's own headings so they continue after the four chart sections (5, 6, ...); the closing blessing stays unnumbered
 function renumber(md, scope, start = 5) {
   if (scope === 'muhurat' || scope === 'match') return String(md);
@@ -1061,7 +1096,7 @@ function renumber(md, scope, start = 5) {
   return String(md).replace(/^## (.+)$/gm, (m, t) => { const had = /^\d+\.\s+/.test(t); if (scope === 'full' && !had && !/^(2027|2027 )/.test(t) && !/2027/.test(t) && !/^Compatibility with|अनुकूलता$/.test(t)) return m; return `## ${n++}. ${t.replace(/^\d+\.\s+/, '')}`; });
 }
 const matchSides = (cClient, bClient, cPart, bPart) => bClient.gender === 'Female' ? { cG: cPart, bG: bPart, cB: cClient, bB: bClient, clientIsGroom: false } : { cG: cClient, bG: bClient, cB: cPart, bB: bPart, clientIsGroom: true };
-return { matchSides, match, buildMatchPrompt, mangal, MUHURAT_EVENTS, muhuratTable, buildMuhuratPrompt, sunTimes, renumber, fmtDate, t12, offStr, SN, SE, chartSummary, BHAVA, ASPECTS, houses, lifeDashas, chartForAI, my, ORD, SYS, FORMATS, LANG, TASK, buildPrompt };
+return { placeCompat, matchSides, match, buildMatchPrompt, mangal, MUHURAT_EVENTS, muhuratTable, buildMuhuratPrompt, sunTimes, renumber, fmtDate, t12, offStr, SN, SE, chartSummary, BHAVA, ASPECTS, houses, lifeDashas, chartForAI, my, ORD, SYS, FORMATS, LANG, TASK, buildPrompt };
 };
 if (typeof module !== 'undefined') module.exports = CORE;
 
@@ -1513,10 +1548,10 @@ $('newAsk').addEventListener('click', () => { $('doneCard').classList.add('hide'
 
 /* ---------------- report view (customer) ---------------- */
 const md2html = md => { const s = String(md).replace(/</g, '&lt;'); return window.marked ? marked.parse(s) : '<p>' + s.replace(/\n/g, '<br>') + '</p>'; };
-function matchTable(c, b, pb) { const S = matchSides(c, b, castBirth(pb), pb), m = match(S.cG, S.bG, S.cB, S.bB); return `<h2>5. Compatibility with ${esc(pb.name)}</h2><p>${esc(pb.name)} · ${esc(pb.dob)} · ${esc(pb.placeLabel)}</p><h3>Guna Milan: ${m.total} out of 36 · ${esc(m.verdict)}</h3><div class="scroll"><table><thead><tr><th>Koota</th><th>Area</th><th>Score</th><th>Details</th></tr></thead><tbody>${m.kootas.map(k => `<tr><td>${esc(k.name)}</td><td>${esc(k.area)}</td><td class="n">${k.score} / ${k.max}</td><td>${esc(k.note)}</td></tr>`).join('')}</tbody></table></div>`; }
+function matchTable(c, b, pb) { const S = matchSides(c, b, castBirth(pb), pb), m = match(S.cG, S.bG, S.cB, S.bB); return `<h2>5. Compatibility with ${esc(pb.name)}</h2><p>${esc(pb.name)} · ${esc(pb.dob)} · ${esc(pb.placeLabel)}</p><p><b>Marriage support: ${esc(m.leaning)}</b> · Shared marriage windows: ${m.shared.length ? m.shared.map(x => esc(my(x.start) + ' – ' + my(x.end))).join(', ') : 'none in the next 10 years'}</p><h3>Guna Milan: ${m.total} out of 36 · ${esc(m.verdict)}</h3><div class="scroll"><table><thead><tr><th>Koota</th><th>Area</th><th>Score</th><th>Details</th></tr></thead><tbody>${m.kootas.map(k => `<tr><td>${esc(k.name)}</td><td>${esc(k.area)}</td><td class="n">${k.score} / ${k.max}</td><td>${esc(k.note)}</td></tr>`).join('')}</tbody></table></div>`; }
 function chartDetailsHTML(c, b, scope, pb) {
   if (scope === 'match' && pb) { const S = matchSides(c, b, castBirth(pb), pb), m = match(S.cG, S.bG, S.cB, S.bB), d = x => x.is ? `Present (Mars in house ${x.house}${x.from === 'Lagna' ? '' : ' from Moon sign'})` : `Not present${x.from === 'Lagna' ? '' : ' (checked from Moon sign)'}`, ln = (x, ch) => `${esc(x.name)} · ${esc(x.dob)} · ${esc(x.placeLabel)} · Chandra Rashi ${esc(AS.SIGNS[ch.P.Moon.sign])} · ${esc(ch.P.Moon.nak.name)} pada ${ch.P.Moon.nak.pada}`;
-    return `<h2>Compatibility (Kundli Milan)</h2><p>Groom: ${ln(S.bG, S.cG)}<br>Bride: ${ln(S.bB, S.cB)}</p><h3>Guna Milan score: ${m.total} out of 36 · ${esc(m.verdict)}</h3><div class="scroll"><table><thead><tr><th>Koota</th><th>Area</th><th>Score</th><th>Details</th></tr></thead><tbody>${m.kootas.map(k => `<tr><td>${esc(k.name)}</td><td>${esc(k.area)}</td><td class="n">${k.score} / ${k.max}</td><td>${esc(k.note)}</td></tr>`).join('')}</tbody></table></div><p>Mangal dosha: groom ${esc(d(m.mangalG))}; bride ${esc(d(m.mangalB))}.${m.unsure ? ' Birth time was not known for at least one person, so house-based points are approximate.' : ''}</p>`; }
+    return `<h2>Compatibility (Kundli Milan)</h2><p>Groom: ${ln(S.bG, S.cG)}<br>Bride: ${ln(S.bB, S.cB)}</p><p><b>Marriage support: ${esc(m.leaning)}</b> · Shared marriage windows: ${m.shared.length ? m.shared.map(x => esc(my(x.start) + ' – ' + my(x.end))).join(', ') : 'none in the next 10 years'}</p><h3>Guna Milan score: ${m.total} out of 36 · ${esc(m.verdict)}</h3><div class="scroll"><table><thead><tr><th>Koota</th><th>Area</th><th>Score</th><th>Details</th></tr></thead><tbody>${m.kootas.map(k => `<tr><td>${esc(k.name)}</td><td>${esc(k.area)}</td><td class="n">${k.score} / ${k.max}</td><td>${esc(k.note)}</td></tr>`).join('')}</tbody></table></div><p>Mangal dosha: groom ${esc(d(m.mangalG))}; bride ${esc(d(m.mangalB))}.${m.unsure ? ' Birth time was not known for at least one person, so house-based points are approximate.' : ''}</p>`; }
   if (scope === 'muhurat') return `<h2>Your Muhurat</h2><p>${esc(b.name)} · Janma Nakshatra ${esc(c.P.Moon.nak.name)} pada ${c.P.Moon.nak.pada} · Chandra Rashi ${esc(AS.SIGNS[c.P.Moon.sign])}</p>`;
   const P = c.P, row = a => `<tr>${a.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`;
   const kv = a => `<div class="kv">${a.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
