@@ -469,6 +469,10 @@ body.mode-admin #wz,body.mode-track #wz,body.mode-fb #wz{display:none}
 #wz .lsw.pulse{box-shadow:0 0 0 3px #ffc35a;transition:box-shadow .3s}
 #wz .mode.pulse{box-shadow:0 0 0 3px #ffc35a}
 
+body.wz-in #testi{display:none!important}
+#wz .screen[data-s=ask]{min-height:0}
+#wz .screen[data-s=ask] .spacer{min-height:8px;flex:0}
+
 </style>
 </head>
 <body>
@@ -636,6 +640,7 @@ body.mode-admin #wz,body.mode-track #wz,body.mode-fb #wz{display:none}
     </div>
     <div class="flag spam" style="margin-bottom:12px"><h4 data-i="spamH"></h4><p id="spamTx"></p></div>
     <h2 style="font-size:1.35rem;margin-top:6px" data-i="glance"></h2>
+    <div class="card peek hide" id="doneX"></div>
     <div class="facts" id="doneFacts"></div>
     <div class="flags" id="doneFlags"></div>
     <div class="card ov" id="doneOv"></div>
@@ -1755,6 +1760,7 @@ const TX = {
   pName: ['Their name', 'उनका नाम'], pTobU: ['Time not known', 'समय ज्ञात नहीं'], goPartner: ['See what the charts show', 'देखें कुंडलियाँ क्या कहती हैं'],
   peekSub: ['Calculated just now from the planets at your birth.', 'आपके जन्म के समय के ग्रहों से अभी गणना की गई।'],
   peekMore: ['Your full answer goes much deeper: house lords, aspects, Dasha timing and remedies, written for your exact question.', 'आपका पूरा उत्तर और गहराई में जाता है: भावेश, दृष्टि, दशा का समय और उपाय, आपके प्रश्न के अनुसार।'],
+  peekMoreM: ['Your full match report explains all 8 kootas in plain words, Mangal dosha for both, each chart\'s marriage timing, and answers your question.', 'आपकी पूरी मिलान रिपोर्ट में सभी 8 कूट सरल भाषा में, दोनों का मंगल दोष, दोनों कुंडलियों में विवाह का समय, और आपके प्रश्न का उत्तर होगा।'],
   goPeek: ['Get my full answer', 'मेरा पूरा उत्तर पाएं'],
   planH: ['Choose your plan', 'अपना प्लान चुनें'], yourQs: ['Your questions', 'आपके प्रश्न'], addons: ['Add-ons', 'अतिरिक्त सेवाएँ'], total: ['Total', 'कुल'],
   ansLang: ['Language of your answers', 'उत्तरों की भाषा'], goPlan: ['Continue to payment', 'भुगतान के लिए आगे बढ़ें'],
@@ -1889,7 +1895,7 @@ function sendLead(step) {
 }
 
 const ORDER = ['ask', 'name', 'birth', 'place', 'partner', 'peek', 'plan', 'pay', 'proof', 'done'];
-const flow = () => ORDER.filter(s => s !== 'partner' || S.topic === 'partner');
+const flow = () => ORDER.filter(s => (s !== 'partner' || S.topic === 'partner') && (s !== 'peek' || S.topic !== 'muhurat'));
 let cur = 'ask';
 function show(s, push = true) {
   document.querySelectorAll('#wz .screen').forEach(x => x.classList.toggle('on', x.dataset.s === s));
@@ -1901,6 +1907,7 @@ function show(s, push = true) {
   const nm = S.name && S.name.split(' ')[0]; $('notYou').classList.toggle('hide', !nm || ['done', 'name', 'ask'].includes(s));
   if (nm) $('notYou').innerHTML = `${esc(t('notYou', { n: nm }))} <a href="#" id="fresh" style="color:var(--gold2)">${t('fresh')}</a>`;
   if (s !== cur) { window.scrollTo(0, 0); $('toast').classList.remove('show'); }
+  document.body.classList.toggle('wz-in', s !== 'ask');
   cur = s;
   if (push) history.pushState({ wz: s }, '');
   if (s === 'peek') { renderPeek(); track('chart'); sendLead('chart'); }
@@ -2090,8 +2097,10 @@ document.addEventListener('click', e => {
 function castMe() { return castBirth(me()); }
 function renderPeek() {
   const b = me(), c = castMe(), T = TOPICS.find(x => x.id === S.topic) || TOPICS.find(x => x.id === 'other'), H = hi();
-  $('facts').innerHTML = factsHTML(c, b); $('flags').innerHTML = flagsHTML(c, b);
-  $('ov').innerHTML = ovHTML(c, b, $('ov'));
+  const pm = S.topic === 'partner';
+  ['facts', 'flags', 'ov'].forEach(id => $(id).classList.toggle('hide', pm));
+  document.querySelector('#wz [data-i="peekMore"]').innerHTML = t(pm ? 'peekMoreM' : 'peekMore');
+  if (!pm) { $('facts').innerHTML = factsHTML(c, b); $('flags').innerHTML = flagsHTML(c, b); $('ov').innerHTML = ovHTML(c, b, $('ov')); }
   const base = b.tobUnknown ? c.P.Moon.sign : c.asc.sign, hs = (base + T.h - 1) % 12, lord = AS.LORD[hs];
   const lordH = (c.P[lord].sign - base + 12) % 12 + 1, inH = c.planets.filter(p => (p.sign - base + 12) % 12 + 1 === T.h).map(p => p.name);
   const active = c.md ? [...new Set([c.md.lord, c.ad.lord])].filter(x => x === lord || inH.includes(x) || (T.h === 7 && x === 'Venus') || (T.h === 10 && x === 'Saturn') || (T.h === 5 && x === 'Jupiter') || (T.h === 2 && x === 'Jupiter')) : [];
@@ -2104,10 +2113,19 @@ function renderPeek() {
   <p>Astrologers read your <b>${ordN(T.h)} house</b>, the house of ${AREA[T.h][0]}${b.tobUnknown ? ' (counted from your Moon sign, since the birth time is not known)' : ''}. In your chart it falls in <b>${signN(hs)}</b>, ruled by <b>${lord}</b>, which sits in your ${ordN(lordH)} house${strong ? ' and is strong there' : ''}.${inH.length ? ` ${inH.join(' and ')} ${inH.length > 1 ? 'are' : 'is'} placed in this house too.` : ''}</p>`
       + (active.length ? `<p>✨ <b>${active.join(' and ')}</b> ${active.length > 1 ? 'are' : 'is'} directly linked to this area, so your question touches what is active in your chart right now.</p>` : `<p>The next period linked to this area is worth knowing; your full answer gives the dates.</p>`);
   if (S.topic === 'partner' && S.partner.place) {
+    $('peekH').textContent = H ? `आप और ${S.partner.name}` : `You and ${S.partner.name}`;
+    html = matchCard(c, b);
+  } else $('peekH').textContent = H ? `${S.name.split(' ')[0]}, आपकी कुंडली यह बताती है` : `${S.name.split(' ')[0]}, here's what your chart shows`;
+  $('peek').classList.toggle('hide', ['other', 'muhurat'].includes(T.id) && S.topic !== 'partner');
+  $('peek').innerHTML = html;
+}
+function matchCard(c, b) {
+  const H = hi();
+  {
     const p = them(), pc = castBirth(p), sd = matchSides(c, b, pc, p), m = match(sd.cG, sd.bG, sd.cB, sd.bB), pn = esc(S.partner.name);
     const lean = H ? { Favourable: 'अनुकूल', Mixed: 'मिश्रित', Challenging: 'चुनौतीपूर्ण' }[m.leaning] : m.leaning;
-    $('peekH').textContent = H ? `आप और ${S.partner.name}` : `You and ${S.partner.name}`;
-    html = H
+    const who = (n, ch) => `${esc(n)}: ${signN(ch.P.Moon.sign)} · ${esc(ch.P.Moon.nak.name)}`;
+    return (H
       ? `<div class="k">❤️ ${pn} के साथ आपका मिलान</div><p style="font-size:1.6rem;font-weight:800;color:var(--gold2);margin-top:6px">${m.total} / 36 <span style="font-size:1rem;color:var(--mut);font-weight:500">गुण मिलान</span></p>
     <p>विवाह के लिए कुल समर्थन: <b>${lean}</b>${m.bad.length ? ` (${m.bad.join(' और ')} पर ध्यान देना होगा)` : ''}।</p>
     <p>${m.shared.length ? `आप दोनों की कुंडली लगभग <b>${myL(m.shared[0].start)} – ${myL(m.shared[0].end)}</b> में एक साथ विवाह के अनुकूल है।` : 'अगले 10 वर्षों में आप दोनों के विवाह-काल एक साथ नहीं पड़ते; पूरे उत्तर में इसका अर्थ बताया जाएगा।'}</p>
@@ -2115,10 +2133,9 @@ function renderPeek() {
       : `<div class="k">❤️ Your match with ${pn}</div><p style="font-size:1.6rem;font-weight:800;color:var(--gold2);margin-top:6px">${m.total} / 36 <span style="font-size:1rem;color:var(--mut);font-weight:500">Guna Milan</span></p>
     <p>Overall marriage support: <b>${lean}</b>${m.bad.length ? ` (${m.bad.join(' and ')} needs attention)` : ''}.</p>
     <p>${m.shared.length ? `Both of your charts favour marriage at the same time around <b>${myL(m.shared[0].start)} – ${myL(m.shared[0].end)}</b>.` : "Your marriage periods don't overlap in the next 10 years; your full answer explains what that means."}</p>
-    <p>Mangal dosha: you ${mangal(c, b).is ? 'have it' : "don't"}, ${pn} ${mangal(pc, p).is ? 'has it' : "doesn't"}.</p>`;
-  } else $('peekH').textContent = H ? `${S.name.split(' ')[0]}, आपकी कुंडली यह बताती है` : `${S.name.split(' ')[0]}, here's what your chart shows`;
-  $('peek').classList.toggle('hide', ['other', 'muhurat'].includes(T.id) && S.topic !== 'partner');
-  $('peek').innerHTML = html;
+    <p>Mangal dosha: you ${mangal(c, b).is ? 'have it' : "don't"}, ${pn} ${mangal(pc, p).is ? 'has it' : "doesn't"}.</p>`)
+      + `<p class="note" style="margin-top:8px">${H ? 'चंद्र राशि · नक्षत्र' : 'Moon sign · birth star'}<br>${who(S.name, c)}<br>${who(S.partner.name, pc)}</p>`;
+  }
 }
 $('goPeek').onclick = next;
 
@@ -2255,9 +2272,24 @@ $('goSubmit').onclick = async () => {
     $('doneSub').innerHTML = `${hi() ? 'ऑर्डर' : 'Order'} <b>${esc(id)}</b> · ${esc(payFor())} · ₹${payload.price}`;
     $('doneEm').textContent = hi() ? `${S.email} पर` : `to ${S.email}`;
     $('spamTx').innerHTML = t('spam', { e: esc(S.email) });
-    $('doneFacts').innerHTML = factsHTML(c, b); $('doneFlags').innerHTML = flagsHTML(c, b, false);
-    $('doneOv').innerHTML = ovHTML(c, b, $('doneOv'));
-    try { $('doneChart').innerHTML = chartDetailsHTML(c, b, 'questions'); } catch (e) { console.error(e); }
+    const own = !['partner', 'muhurat'].includes(S.topic);
+    ['doneFacts', 'doneFlags', 'doneOv'].forEach(id => $(id).classList.toggle('hide', !own)); document.querySelector('#wz details.fullk').classList.toggle('hide', !own);
+    const gl = document.querySelector('#wz [data-i="glance"]');
+    if (own) {
+      gl.innerHTML = t('glance');
+      $('doneFacts').innerHTML = factsHTML(c, b); $('doneFlags').innerHTML = flagsHTML(c, b, false);
+      $('doneOv').innerHTML = ovHTML(c, b, $('doneOv'));
+      try { $('doneChart').innerHTML = chartDetailsHTML(c, b, 'questions'); } catch (e) { console.error(e); }
+      $('doneX').classList.add('hide');
+    } else if (S.topic === 'partner') {
+      gl.innerHTML = hi() ? `आप और ${esc(S.partner.name)}` : `You and ${esc(S.partner.name)}`;
+      $('doneX').innerHTML = matchCard(c, b); $('doneX').classList.remove('hide');
+    } else {
+      gl.innerHTML = hi() ? 'आपका मुहूर्त अनुरोध' : 'Your muhurat request';
+      const f = d => new Date(d + 'T00:00:00').toLocaleDateString(hi() ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+      $('doneX').innerHTML = `<div class="k">🪔 ${esc(MEV[S.muh.event][L])}</div><p>${hi() ? 'तिथियाँ' : 'Dates'}: <b>${f(S.muh.from)} – ${f(S.muh.to)}</b><br>${hi() ? 'शहर' : 'City'}: <b>${esc(S.muh.city)}</b></p><p class="note">${hi() ? 'इस अवधि में आपकी कुंडली के अनुसार सबसे शुभ तिथियाँ और समय आपको ईमेल किए जाएंगे।' : 'The most auspicious dates and times in this window, matched to your chart, will be emailed to you.'}</p>`;
+      $('doneX').classList.remove('hide');
+    }
     placed = true; try { localStorage.removeItem('nd_flow'); } catch (e) {}
     next();
   } catch (e) { toast(e.message || t('tSubmitFail')); }
