@@ -230,6 +230,10 @@ header{background:linear-gradient(90deg,rgba(40,14,60,.92),rgba(70,20,40,.9))!im
 .hero{position:relative;overflow:hidden;padding:30px 0 24px!important}
 .hero h1{background:linear-gradient(90deg,#ffe3a1,#ffb347 45%,#ff7a3d);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;z-index:1}
 .hero p{position:relative;z-index:1;color:#e2d6f0!important}
+.cta{display:flex;flex-direction:column;gap:8px;margin:16px 0 4px;position:relative;z-index:1}
+.cta .go{display:block;width:100%;border:0;cursor:pointer;text-align:center;padding:16px 18px;border-radius:16px;font:700 1.08rem/1.2 inherit;font-family:inherit;color:#1a1033;background:linear-gradient(90deg,#ffe3a1,#ffb347 55%,#ff8a3d);box-shadow:0 8px 24px rgba(255,160,60,.35)}
+.cta .go:active{transform:scale(.98)}
+.cta small{color:#cbbbe6;text-align:center}
 .zw{position:absolute;right:-110px;top:-70px;width:280px;height:280px;opacity:.22;z-index:0;pointer-events:none}
 .trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
 .trust span{font-size:12.5px;padding:5px 11px;border-radius:99px;background:rgba(255,183,71,.12);border:1px solid rgba(255,183,71,.4);color:#ffd99a}
@@ -291,6 +295,180 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .gch{display:inline-block;padding:1px 9px;border-radius:99px;font-weight:700;font-size:13px;color:#1b1030;margin-right:4px}
 td .gch{font-size:12.5px}
 
+
+/* ===== step-by-step order flow ===== */
+#wz{--card:#1b1440;--card2:#241b52;--txt:var(--ink);--org:#ff8a3d;--ok:#5fd39a;--r:18px;max-width:520px;margin:0 auto;padding:6px 0 30px;min-height:70vh;display:flex;flex-direction:column}
+#wz .wtop{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
+#wz .wtop .back{background:none;border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+#wz[lang=hi]{font-family:"Tiro Devanagari Hindi","Plus Jakarta Sans",system-ui,sans-serif}
+#wz .screen{min-height:62vh}
+#wz .full{margin-top:14px}
+#wz details.fullk{margin-top:12px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card)}
+#wz details.fullk summary{cursor:pointer;color:var(--gold2);font-weight:700}
+#wz .manual{margin-top:10px}
+#wz .prog{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:2px 0 4px}
+#wz .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--org));border-radius:9px;transition:width .35s}
+#wz .stepn{font-size:.78rem;color:var(--mut);margin-bottom:14px;letter-spacing:.04em}
+#wz .screen{display:none;flex:1;flex-direction:column;animation:wzin .32s ease}
+#wz .screen.on{display:flex}
+@keyframes wzin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+#wz h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;line-height:1.1;font-weight:700;background:linear-gradient(90deg,var(--gold2),var(--gold) 50%,var(--org));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+#wz h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.65rem;line-height:1.15;margin-bottom:6px}
+#wz .sub{color:var(--mut);margin-bottom:16px}
+#wz .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+#wz .chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--txt);font:inherit;text-align:left;cursor:pointer;display:flex;gap:8px;align-items:center}
+#wz .chip.on{background:linear-gradient(135deg,#3b2a12,#2a1b4f);border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,195,90,.25)}
+#wz .chip span{font-size:1.25rem}
+#wz label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 6px}
+#wz input,#wz select,#wz textarea{width:100%;background:#120c2c;border:1px solid var(--line);border-radius:14px;color:var(--txt);font:inherit;padding:13px 14px;outline:none}
+#wz input:focus,#wz select:focus,#wz textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,195,90,.18)}
+#wz textarea{min-height:96px;resize:vertical}
+#wz .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#wz .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#wz .seg button{padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit;cursor:pointer}
+#wz .seg button.on{border-color:var(--gold);background:#3b2a12;color:var(--gold2)}
+#wz .chk{display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--gold2);font-size:.95rem}
+#wz .chk input{width:22px;height:22px;accent-color:var(--gold)}
+#wz .sugg{background:#160f36;border:1px solid var(--line);border-radius:14px;margin-top:6px;overflow:hidden}
+#wz .sugg button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:var(--txt);font:inherit;padding:11px 14px;cursor:pointer}
+#wz .sugg button small{color:var(--mut)}
+#wz .picked{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(95,211,154,.1);border:1px solid rgba(95,211,154,.35);color:#bdf3d6;font-size:.9rem;display:none}
+#wz .spacer{flex:1;min-height:18px}
+#wz .go{width:100%;border:0;border-radius:16px;padding:16px;font:700 1.05rem/1.2 inherit;font-family:inherit;color:#1a1033;background:linear-gradient(90deg,var(--gold2),var(--gold) 55%,var(--org));box-shadow:0 8px 24px rgba(255,160,60,.3);cursor:pointer;margin-top:16px}
+#wz .go:disabled{opacity:.45;box-shadow:none;cursor:default}
+#wz .link{background:none;border:0;color:var(--gold2);font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0}
+#wz .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+#wz .peek .k{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+#wz .peek p{margin-top:6px}
+#wz .peek b{color:var(--gold2)}
+#wz .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+#wz .fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+#wz .fact small{display:block;color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+#wz .fact b{font-size:.98rem}
+#wz .plan{position:relative;display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 46px;margin-bottom:10px;cursor:pointer}
+#wz .plan input{position:absolute;left:14px;top:17px;width:20px;height:20px;accent-color:var(--gold)}
+#wz .plan.on{border-color:var(--gold);background:linear-gradient(135deg,#3b2a12,#241b52)}
+#wz .plan{color:var(--txt);font-size:1rem;margin:0 0 10px}
+#wz .plan .t{font-weight:700;color:var(--txt)}
+#wz .plan .p{float:right;text-align:right}
+#wz .plan .p s{color:var(--mut);font-size:.8rem;display:block}
+#wz .plan .p b{color:var(--gold2);font-size:1.15rem}
+#wz .plan .d{color:var(--mut);font-size:.86rem;margin-top:3px;clear:both}
+#wz .tag{display:inline-block;font-size:.68rem;background:var(--org);color:#1a1033;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;font-weight:700}
+#wz .rec{font-size:.8rem;color:var(--ok);margin:-2px 0 10px}
+#wz .qr{width:190px;height:190px;margin:6px auto 10px;border-radius:16px;background:#fff;display:grid;place-items:center;color:#333;font-size:.8rem;text-align:center;padding:14px}
+#wz .amt{text-align:center;font-size:2rem;font-weight:800;color:var(--gold2)}
+#wz .center{text-align:center}
+#wz .upi{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 4px}
+#wz .upi span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem}
+#wz .drop{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;cursor:pointer;color:var(--mut)}
+#wz .drop.has{border-style:solid;border-color:var(--ok);color:#bdf3d6}
+#wz .drop img{max-width:100%;max-height:180px;border-radius:10px;margin-top:8px}
+#wz .or{text-align:center;color:var(--mut);margin:12px 0 0;font-size:.85rem}
+#wz .done-ic{width:64px;height:64px;border-radius:50%;margin:4px auto 10px;display:grid;place-items:center;font-size:2rem;background:rgba(95,211,154,.15);border:1px solid rgba(95,211,154,.5)}
+#wz .tl{list-style:none;padding:0}
+#wz .tl li{display:flex;gap:10px;padding:6px 0;color:var(--mut)}
+#wz .tl li b{color:var(--txt)}
+#wz .qlist{display:flex;flex-direction:column;gap:8px}
+#wz .qlist .q{position:relative}
+#wz .qlist .rm{position:absolute;right:8px;top:8px;background:none;border:0;color:var(--mut);font-size:1.1rem;cursor:pointer}
+#wz .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.8rem;margin:2px 4px 2px 0;color:var(--gold2)}
+#wz .hide{display:none!important}
+#wz .langs{display:grid;gap:12px;margin-top:8px}
+#wz .langs button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(160deg,var(--card2),var(--card));border:1.5px solid var(--line);border-radius:18px;padding:18px;color:var(--txt);font:inherit;cursor:pointer}
+#wz .langs button b{font-size:1.35rem;display:block}
+#wz .langs button small{color:var(--mut)}
+#wz .langs button .lg{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#3b2a12;color:var(--gold2);font-weight:800;font-size:1.2rem;flex:none}
+#wz .langs button:active,#wz .langs button:hover{border-color:var(--gold)}
+#wz .lsw{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#wz .lsw button{background:none;border:0;color:var(--mut);font:inherit;font-size:.8rem;padding:5px 10px;cursor:pointer}
+#wz .lsw button.on{background:var(--gold);color:#1a1033;font-weight:700}
+#wz .qrbox{background:#fff;border-radius:18px;padding:12px;margin:8px auto 8px;width:236px}
+#wz .qrbox img{display:block;width:212px;height:auto}
+#wz .save{display:block;margin:4px auto 0;background:var(--card2);border:1.5px solid var(--gold);color:var(--gold2);border-radius:14px;padding:12px 18px;font:700 1rem inherit;font-family:inherit;cursor:pointer}
+#wz .hint{color:var(--mut);font-size:.82rem;text-align:center;margin-top:6px}
+#wz[lang=hi]{font-family:"Tiro Devanagari Hindi","Plus Jakarta Sans",system-ui,sans-serif}
+#wz[lang=hi] h1,#wz[lang=hi] h2{font-family:"Tiro Devanagari Hindi",Georgia,serif;line-height:1.3}
+#wz .qtag{font-size:.72rem;font-weight:700;color:var(--ok);margin:2px 0 4px}
+#wz .qtag.x{color:var(--org)}
+#wz .xq{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#3b2a12,#241b52);border:1.5px solid var(--gold);border-radius:16px;padding:14px;margin:0 0 10px}
+#wz .xq .tx{flex:1}
+#wz .xq .tx b{display:block;font-size:1rem}
+#wz .xq .tx small{color:var(--mut);font-size:.8rem}
+#wz .stp{display:flex;align-items:center;border:1px solid var(--gold);border-radius:999px;overflow:hidden;flex:none}
+#wz .stp button{width:42px;height:42px;border:0;background:none;color:var(--gold2);font-size:1.4rem;font-weight:700;cursor:pointer}
+#wz .stp button.plus{background:var(--gold);color:#1a1033}
+#wz .stp button:disabled{opacity:.35;cursor:default}
+#wz .stp span{min-width:26px;text-align:center;font-weight:800}
+#wz .guide{background:rgba(255,195,90,.08);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:.92rem}
+#wz .guide b{color:var(--gold2)}
+#wz .guide .gl{display:flex;justify-content:space-between;gap:8px;padding:3px 0;color:var(--mut)}
+#wz .guide .gl.on{color:var(--txt);font-weight:700}
+#wz .guide .gl.on span:first-child::before{content:"✓ ";color:var(--ok)}
+#wz .flags{display:grid;gap:10px;margin-bottom:12px}
+#wz .flag{border-radius:16px;padding:14px;border:1.5px solid;position:relative}
+#wz .flag.warn{background:linear-gradient(135deg,rgba(255,110,70,.2),rgba(255,160,60,.08));border-color:#ff8a5c}
+#wz .flag.ok{background:linear-gradient(135deg,rgba(95,211,154,.16),rgba(95,211,154,.05));border-color:rgba(95,211,154,.6)}
+#wz .flag h4{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:1.05rem}
+#wz .flag .st{font-size:.8rem;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}
+#wz .flag.warn .st{background:#ff8a5c;color:#2a0f05}
+#wz .flag.ok .st{background:var(--ok);color:#06281a}
+#wz .flag p{font-size:.9rem;color:#e6dbf7;margin-top:6px}
+#wz .flag .ask{display:inline-block;margin-top:6px;color:var(--gold2);font-size:.85rem;font-weight:700}
+#wz .ov h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.2rem;color:var(--gold2);margin:14px 0 4px}
+#wz .ov h3:first-of-type{margin-top:4px}
+#wz .ov p,#wz .ov li{font-size:.93rem;color:#e6dbf7}
+#wz .ov ul{padding-left:18px;margin-top:4px}
+#wz .ov li{margin:6px 0}
+#wz .ov .note{color:var(--mut);font-size:.82rem;margin-top:8px}
+#wz .ov .gch{display:inline-block;border-radius:999px;padding:0 8px;color:#1a1033;font-size:.78rem;font-weight:800}
+#wz .ovtabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;float:right}
+#wz .ovtabs button{background:none;border:0;color:var(--mut);font:inherit;font-size:.8rem;padding:5px 12px;cursor:pointer}
+#wz .ovtabs button.on{background:var(--gold);color:#1a1033;font-weight:700}
+#wz .ao{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px;color:var(--txt);font-size:.95rem}
+#wz .ao small{color:var(--mut);font-size:.8rem;display:block}
+#wz .ao input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+#wz .ao select{width:auto;padding:8px 10px}
+#wz .ao.auto{border-color:var(--ok)}
+#wz .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding:12px 14px;border-radius:14px;background:#120c2c;border:1px solid var(--gold)}
+#wz .tot b{font-size:1.4rem;color:var(--gold2)}
+#wz .sec{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:18px 0 8px}#wz .sugg{display:block;position:static;max-height:none;background:#160f36}
+#wz .flag.warn{background:linear-gradient(135deg,rgba(255,110,70,.2),rgba(255,160,60,.08))!important;border-color:#ff8a5c!important}
+#wz .flag.ok{background:linear-gradient(135deg,rgba(95,211,154,.16),rgba(95,211,154,.05))!important;border-color:rgba(95,211,154,.6)!important}
+#wz .flag.spam{background:linear-gradient(135deg,rgba(255,195,90,.18),rgba(255,195,90,.05))!important;border-color:var(--gold)!important}
+#wz .flag h4{margin:0}
+#wz .plan{text-align:left;width:auto}
+#wz .ov .tabs{float:right}
+#wz .prose table{font-size:13px}
+body.mode-admin #wz,body.mode-track #wz,body.mode-fb #wz{display:none}
+
+#wz .tryq{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#wz .tryq .tl0{font-size:.8rem;color:var(--mut);align-self:center}
+#wz .tryq button{background:rgba(255,195,90,.08);border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:7px 12px;font:inherit;font-size:.86rem;cursor:pointer}
+#wz .or2{display:flex;align-items:center;gap:10px;margin:18px 0 10px;color:var(--mut);font-size:.82rem}
+#wz .or2::before,#wz .or2::after{content:"";flex:1;height:1px;background:var(--line)}
+#wz .mode{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;color:var(--txt);font:inherit;cursor:pointer}
+#wz .mode .mi{font-size:1.4rem}#wz .mode .mt{flex:1}#wz .mode .mt b{display:block;font-size:1rem}#wz .mode .mt small{color:var(--mut);font-size:.82rem}
+#wz .mode .mc{color:var(--gold2);font-size:1.4rem}
+#wz .mode.on{border-color:var(--gold);background:linear-gradient(135deg,#3b2a12,#241b52);box-shadow:0 0 0 2px rgba(255,195,90,.25)}
+#wz .mode.on .mc{font-size:1rem}
+#wz .mban{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(135deg,#3b2a12,#241b52);border:1px solid var(--gold);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:.92rem}
+#wz .mban button{background:none;border:0;color:var(--gold2);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.lpop{position:fixed;inset:0;z-index:60;background:rgba(8,5,22,.72);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px}
+.lpop .lbox{width:100%;max-width:400px;background:linear-gradient(160deg,#241b52,#1b1440);border:1px solid rgba(255,195,90,.4);border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lpop h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.6rem;line-height:1.2;margin:0 0 14px;color:#ffe3a1;text-align:center}
+.lpop h2 span{font-family:"Tiro Devanagari Hindi",serif}
+.lpop .langs{display:grid;gap:12px}
+.lpop .langs button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#1b1440;border:1.5px solid rgba(255,195,90,.3);border-radius:16px;padding:14px;color:#f4ecff;font:inherit;cursor:pointer}
+.lpop .langs button:hover{border-color:#ffc35a}
+.lpop .langs b{font-size:1.25rem;display:block}.lpop .langs small{color:#bfb0dc}
+.lpop .lg{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#3b2a12;color:#ffe3a1;font-weight:800;font-size:1.15rem;flex:none}
+.ltip{position:fixed;z-index:61;max-width:260px;background:#ffc35a;color:#1a1033;border-radius:14px;padding:10px 12px;font-size:.9rem;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.ltip::before{content:"";position:absolute;top:-7px;right:var(--ax,24px);border:7px solid transparent;border-top:0;border-bottom-color:#ffc35a}
+.ltip button{margin-left:6px;background:#1a1033;color:#ffe3a1;border:0;border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+#wz .lsw.pulse{box-shadow:0 0 0 3px #ffc35a;transition:box-shadow .3s}
+#wz .mode.pulse{box-shadow:0 0 0 3px #ffc35a}
+
 </style>
 </head>
 <body>
@@ -300,190 +478,182 @@ td .gch{font-size:12.5px}
 </div></header>
 
 <main class="wrap">
-  <section class="hero">
-    <svg class="zw" viewBox="0 0 200 200" fill="none" stroke="#ffb347" stroke-width="1" aria-hidden="true"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="40"/><line x1="140.0" y1="100.0" x2="196.0" y2="100.0"/><text x="180.2" y="126.3" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♈&#xFE0E;</text><line x1="134.6" y1="120.0" x2="183.1" y2="148.0"/><text x="158.8" y="163.6" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♉&#xFE0E;</text><line x1="120.0" y1="134.6" x2="148.0" y2="183.1"/><text x="121.6" y="185.1" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♊&#xFE0E;</text><line x1="100.0" y1="140.0" x2="100.0" y2="196.0"/><text x="78.7" y="185.2" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♋&#xFE0E;</text><line x1="80.0" y1="134.6" x2="52.0" y2="183.1"/><text x="41.4" y="163.8" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♌&#xFE0E;</text><line x1="65.4" y1="120.0" x2="16.9" y2="148.0"/><text x="19.9" y="126.6" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♍&#xFE0E;</text><line x1="60.0" y1="100.0" x2="4.0" y2="100.0"/><text x="19.8" y="83.7" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♎&#xFE0E;</text><line x1="65.4" y1="80.0" x2="16.9" y2="52.0"/><text x="41.2" y="46.4" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♏&#xFE0E;</text><line x1="80.0" y1="65.4" x2="52.0" y2="16.9"/><text x="78.4" y="24.9" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♐&#xFE0E;</text><line x1="100.0" y1="60.0" x2="100.0" y2="4.0"/><text x="121.3" y="24.8" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♑&#xFE0E;</text><line x1="120.0" y1="65.4" x2="148.0" y2="16.9"/><text x="158.6" y="46.2" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♒&#xFE0E;</text><line x1="134.6" y1="80.0" x2="183.1" y2="52.0"/><text x="180.1" y="83.4" fill="#ffd77a" stroke="none" font-size="14" text-anchor="middle">♓&#xFE0E;</text><rect x="72" y="72" width="56" height="56" transform="rotate(45 100 100)"/></svg>
-    <h1>Get your questions answered from your Janam Kundli</h1>
-    <p><b>Step 1:</b> enter your birth details to see your free Kundli, with Dasha, Mangal dosha and Sade Sati. <b>Step 2:</b> choose a plan and ask your questions. Your answers are emailed to you as a PDF.</p>
-    <div class="trust"><span>✦ Vedic · Lahiri ayanamsa</span><span>✦ Free Kundli in seconds</span><span>✦ Answers by email, English or हिंदी</span></div>
-    <p class="hint">Already ordered? <a href="#report">Check my report</a></p>
+<div id="wz">
+  <div class="wtop"><button class="back hide" id="back" type="button" data-i="back"></button><div class="lsw" id="lsw"><button type="button" data-l="en">EN</button><button type="button" data-l="hi">हिं</button></div></div>
+  <div id="progWrap" class="hide"><div class="prog"><i id="prog"></i></div><div class="stepn" id="stepn"></div><div id="notYou" class="hide" style="font-size:.82rem;margin:-8px 0 12px;color:var(--mut)"></div></div>
+
+  <section class="screen on" data-s="ask">
+    <h1 id="askH"></h1>
+    <p class="sub" id="askSub"></p>
+    <button type="button" class="link hide" id="mOff" style="margin:-6px 0 10px;padding:0"></button>
+    <div id="qArea">
+      <div class="qlist" id="qlist"></div>
+      <div class="tryq" id="tryQ"></div>
+      <button class="link" type="button" id="addQ" data-i="addQ"></button>
+    </div>
+    <div class="or2"><span data-i="or"></span></div>
+    <button type="button" class="mode" id="modeMatch" data-m="partner"><span class="mi">❤️</span><span class="mt"><b data-i="mMatch"></b><small data-i="mMatchS"></small></span><span class="mc">›</span></button>
+    <button type="button" class="mode" id="modeMuh" data-m="muhurat"><span class="mi">🪔</span><span class="mt"><b data-i="mMuh"></b><small data-i="mMuhS"></small></span><span class="mc">›</span></button>
+    <div class="spacer"></div>
+    <button class="go" type="button" id="goAsk" data-i="cont"></button>
+    <p class="center" style="margin-top:10px;font-size:.86rem;color:var(--mut)"><span data-i="already"></span> <a href="#report" style="color:var(--gold2)" data-i="checkMy"></a></p>
   </section>
 
-  <div class="grid">
-    <!-- LEFT: birth form -->
-    <div class="sticky">
-      <section class="card" id="formCard">
-        <div class="step">Step 1 · Birth details</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Janam details</h2><button class="btn sm" type="button" id="clearAll">Clear</button></div>
-        <p class="sub">Accurate time and place give an accurate Lagna.</p>
-        <form id="birthForm" novalidate>
-          <div class="f"><label for="nm">Full name *</label><input id="nm" autocomplete="name" placeholder="e.g. Aarav Sharma" required></div>
-          <div class="f"><label for="gd">Gender *</label><select id="gd"><option>Male</option><option>Female</option><option>Other</option></select></div>
-          <div class="row">
-            <div class="f"><label for="dob">Date of birth *</label><div class="pick"><input id="dob" type="date" required min="1900-01-01" max="2100-12-31"><span class="ph">Choose date</span></div></div>
-            <div class="f"><label for="tob">Time of birth *</label><div class="pick"><input id="tob" type="time" required><span class="ph">Choose time</span></div></div>
-          </div>
-          <div class="f" style="margin-top:-4px"><label class="chk"><input type="checkbox" id="tobU"> Time not known</label></div>
-          <div class="f">
-            <label for="pob">Place of birth *</label>
-            <div style="position:relative"><input id="pob" autocomplete="off" placeholder="Start typing a city, e.g. Varanasi" required aria-autocomplete="list">
-            <div class="sugg" id="sugg" role="listbox"></div></div>
-            <div class="coord" id="coordLine"><span>Coordinates fill in automatically when you pick a place.</span></div>
-            <div class="btns" style="margin-top:8px"><button type="button" class="linkb" id="geoBtn">Born where you are now? Use current location</button><button type="button" class="linkb" id="manBtn">Enter coordinates manually</button></div>
-            <div id="manual" class="hide" style="margin-top:10px">
-              <div class="row"><div class="f"><label for="mLat">Latitude (N +)</label><input id="mLat" inputmode="decimal" placeholder="25.32"></div><div class="f"><label for="mLon">Longitude (E +)</label><input id="mLon" inputmode="decimal" placeholder="82.97"></div></div>
-              <div class="f"><label for="mOff">Time zone (UTC offset, hours)</label><input id="mOff" inputmode="decimal" placeholder="5.5" value="5.5"></div>
-              <button type="button" class="btn sm" id="manApply">Use these coordinates</button>
-            </div>
-          </div>
-          <div class="f"><label class="chk" style="color:var(--mut)"><input type="checkbox" id="remember"> Remember my details on this device</label></div>
-          <button class="btn pri full" type="submit" id="castBtn">See my free Kundli &amp; ask questions</button>
-        </form>
-      </section>
+  <section class="screen" data-s="name">
+    <h2 data-i="nameH"></h2>
+    <p class="sub" data-i="nameSub"></p>
+    <label for="nm" data-i="fullName"></label>
+    <input id="nm" autocomplete="name" data-tp="nmPh">
+    <label data-i="gender"></label>
+    <div class="seg" id="gender"><button type="button" data-v="Male" data-i="male"></button><button type="button" data-v="Female" data-i="female"></button><button type="button" data-v="Other" data-i="other"></button></div>
+    <label for="em" data-i="email"></label>
+    <input id="em" type="email" autocomplete="email" placeholder="you@gmail.com">
+    <p style="color:var(--mut);font-size:.82rem;margin-top:6px" data-i="emailNote"></p>
+    <div class="spacer"></div>
+    <button class="go" type="button" id="goName" data-i="cont"></button>
+  </section>
 
+  <section class="screen" data-s="birth">
+    <h2 data-i="birthH"></h2>
+    <p class="sub" data-i="birthSub"></p>
+    <div class="row">
+      <div><label for="dob" data-i="dob"></label><input id="dob" type="date" min="1920-01-01"></div>
+      <div><label for="tob" data-i="tob"></label><input id="tob" type="time"></div>
     </div>
+    <label class="chk"><input type="checkbox" id="tobU"> <span data-i="tobU"></span></label>
+    <div class="spacer"></div>
+    <button class="go" type="button" id="goBirth" data-i="cont"></button>
+  </section>
 
-    <!-- RIGHT -->
-    <div>
-      <section class="card" id="emptyCard">
-        <div class="step">Step 2 · Your chart</div>
-        <h2>Your patrika appears here</h2>
-        <svg class="kundli" viewBox="0 0 400 400" style="max-width:300px;margin-top:16px;opacity:.5" fill="none" stroke="#d4af37" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2" width="396" height="396"/><path d="M2 2L398 398M398 2L2 398M200 2L398 200L200 398L2 200Z"/></svg>
-        <p class="note" style="text-align:center">Lagna · Rashi · Nakshatra · Panchang · Vimshottari Dasha · Shani transit</p>
-      </section>
+  <section class="screen" data-s="place">
+    <h2 data-i="placeH"></h2>
+    <p class="sub" data-i="placeSub"></p>
+    <label for="pob" data-i="pob"></label>
+    <input id="pob" autocomplete="off" data-tp="pobPh">
+    <div class="sugg hide" id="sugg"></div>
+    <div class="picked" id="picked"></div>
+    <p class="hint" style="text-align:left;margin-top:8px" data-i="village"></p>
+    <div class="spacer"></div>
+    <button class="go" type="button" id="goPlace" data-i="goPlace"></button>
+  </section>
 
-      <section class="card hide" id="chartCard">
-        <div class="step">Step 2 · Your free chart</div>
-        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start">
-          <div><h2 id="cName">—</h2><p class="sub" id="cMeta" style="margin-bottom:0"></p></div>
-          <button class="btn sm" type="button" id="copyChart">Copy summary</button>
-        </div>
-        <div class="sec"><h3>1. Birth chart details</h3>
-        <div class="pillars" id="pillars"></div>
-        <div class="flags" id="flags"></div>
-        <div class="status" id="askCta" style="margin:0 0 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span id="askTxt"></span><button class="btn pri sm" type="button" id="askBtn">Ask your questions</button></div>
-        <div class="kwrap">
-          <div>
-            <div class="tabs" role="tablist"><button type="button" class="on" data-st="north">North Indian</button><button type="button" data-st="south">South Indian</button></div>
-            <div id="kundli"></div>
-          </div>
-          <div><h3 style="font-size:18px">Panchang at birth</h3><div class="kv" id="panchang"></div></div>
-        </div></div>
-        <div class="sec ovsec"><h3>2. What your chart says about you</h3><div class="prose" id="overview"></div></div>
-        <div class="sec"><h3>3. Graha positions</h3><div class="scroll"><table id="ptab"></table></div></div>
-        <div class="sec"><h3>4. 12 Bhavas</h3><div class="scroll"><table id="htab"></table></div></div>
-        <div class="sec"><h3>5. Lifetime Vimshottari Mahadasha</h3><div id="dashaNow" class="status"></div><div class="scroll"><table id="mtab"></table></div></div>
-        <div class="sec"><h3>6. Answers to your questions</h3>
-          <p class="note" style="margin-top:0">Ask the Acharya below. Your answers come with this full chart, by email.</p>
-          <div class="status locked"><b style="color:var(--gold2)">Detailed life report · ₹<span id="fullPrice"></span></b><br>Everything above, plus: analysis of all 12 areas of life · lifetime outlook Dasha by Dasha · current Dasha and transits · what Sade Sati and Mangal dosha mean for you · personal remedies (Upayas).</div>
-        </div>
-        <p class="note" id="tobNote"></p>
-      </section>
+  <section class="screen" data-s="partner">
+    <h2 data-i="partnerH"></h2>
+    <p class="sub" data-i="partnerSub"></p>
+    <label for="pNm" data-i="pName"></label><input id="pNm">
+    <label data-i="pGender"></label>
+    <div class="seg" id="pGender"><button type="button" data-v="Male" data-i="male"></button><button type="button" data-v="Female" data-i="female"></button><button type="button" data-v="Other" data-i="other"></button></div>
+    <div class="row">
+      <div><label for="pDob" data-i="dob"></label><input id="pDob" type="date"></div>
+      <div><label for="pTob" data-i="tob"></label><input id="pTob" type="time"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="pTobU"> <span data-i="pTobU"></span></label>
+    <label for="pPob" data-i="pob"></label>
+    <input id="pPob" autocomplete="off" data-tp="pobPh">
+    <div class="sugg hide" id="pSugg"></div>
+    <div class="picked" id="pPicked"></div>
+    <p class="hint" style="text-align:left;margin-top:8px" data-i="village"></p>
+    <div class="spacer"></div>
+    <button class="go" type="button" id="goPartner" data-i="goPartner"></button>
+  </section>
 
-      <section class="card hide" id="askCard">
-        <div class="step">Step 3 · Ask the Acharya</div>
-        <h2>Choose a consultation plan</h2>
-        <p class="sub">Each answer is prepared personally from your chart. After your payment is verified (during <span class="hrsLbl"></span>), the report is emailed to you as a PDF.</p>
-        <p class="note" style="margin:0 0 10px">A personal consultation with an astrologer usually costs ₹500–1,500. Here you get answers from your own chart for a fraction of that.</p>
-        <div class="plans" id="plans"></div>
-        <div class="addons hide" id="addons">
-          <h4>Add to your order (optional)</h4>
-          <label class="ao"><span>Extra questions<br><small class="note"><s>₹<span class="aqm"></span></s> ₹<span class="aq"></span> each</small></span><select id="extraQ"></select></label>
-          <label class="ao"><span><b>2027 Year Forecast</b><br><small class="note">Quarter-by-quarter guide for career, money, relationships and health · <s>₹<span class="afm"></span></s> ₹<span class="af"></span></small></span><input type="checkbox" id="fcast" style="width:22px;height:22px"></label>
-          <label class="ao"><span><b>Ask about a specific person</b> (marriage or relationship)<br><small class="note">Add their birth details and get a 36-point Guna Milan match with them. Included free.</small></span><input type="checkbox" id="wantMatch" style="width:22px;height:22px"></label>
-          <div class="tot"><span>Total</span><span id="totAmt"></span></div>
-          <div class="sv"><span>You save</span><span id="totSave"></span></div>
-        </div>
-        <div class="addons hide" id="muhBox">
-          <h4>Tell us about your event</h4>
-          <div class="f"><label for="mEvent">Event *</label><select id="mEvent"><option value="marriage">Marriage (Vivah)</option><option value="griha">Griha Pravesh (house-warming)</option><option value="vehicle">Buying a vehicle</option><option value="property">Buying or registering property</option><option value="business">Starting a business or shop</option><option value="naming">Naming ceremony (Namkaran)</option><option value="travel">Starting a journey</option><option value="job">Joining a job / signing an agreement</option><option value="other">General puja / other</option></select></div>
-          <div class="row r2"><div class="f"><label for="mFrom">Earliest date *</label><input id="mFrom" type="date"></div><div class="f"><label for="mTo">Latest date *</label><input id="mTo" type="date"></div></div>
-          <p class="note" style="margin:0 0 10px">Choose a window of up to 45 days, from today to about a year ahead.</p>
-          <div class="f"><label for="mCity">City of the event *</label><input id="mCity" placeholder="e.g. Lucknow" maxlength="80"></div>
-          <div class="f"><label for="mNote">Anything we should know? (optional)</label><textarea id="mNote" rows="2" maxlength="600" placeholder="e.g. Prefer mornings, weekends only"></textarea></div>
-        </div>
-        <div class="addons hide" id="matchBox">
-          <h4>The other person's birth details</h4>
-          <p class="note" style="margin:0 0 10px">Your own details are already filled in. Both of you must be 18 or older. The match uses the Moon sign and birth star of each person.</p>
-          <div class="f"><label for="pNm">Their full name *</label><input id="pNm" maxlength="80" autocomplete="off" placeholder="e.g. Priya Sharma"></div>
-          <div class="f"><label for="pGd">Their gender *</label><select id="pGd"><option>Female</option><option>Male</option><option>Other</option></select></div>
-          <div class="row">
-            <div class="f"><label for="pDob">Date of birth *</label><div class="pick"><input id="pDob" type="date" min="1900-01-01" max="2100-12-31"><span class="ph">Choose date</span></div></div>
-            <div class="f"><label for="pTob">Time of birth *</label><div class="pick"><input id="pTob" type="time"><span class="ph">Choose time</span></div></div>
-          </div>
-          <div class="f" style="margin-top:-4px"><label class="chk"><input type="checkbox" id="pTobU"> Time not known</label></div>
-          <div class="f"><label for="pPob">Place of birth *</label><div style="position:relative"><input id="pPob" autocomplete="off" placeholder="Start typing a city, then pick it from the list" aria-autocomplete="list"><div class="sugg" id="pSugg" role="listbox"></div></div><div class="coord" id="pCoord"><span>Pick a place from the list to fix its coordinates.</span></div></div>
-          <p class="note" style="margin:0 0 6px">Then ask about them in your question below, for example “Will my marriage with this person work out, and when?”</p>
-        </div>
-        <div id="qBox"></div>
-        <p class="status hide" id="sealNote" style="font-size:14px">Your questions are sealed before they leave your phone. Reviewers cannot read them; they are opened only to write your report.</p>
-        <div class="f"><label for="cLang">Report language *</label><select id="cLang"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option></select></div>
-        <div class="f"><label for="cEmail">Your email *</label><input id="cEmail" type="email" autocomplete="email" placeholder="you@email.com"><p class="note" style="margin:6px 0 0">Your report and order updates are sent to this email. Please check it carefully.</p></div>
-        <button class="btn pri full" type="button" id="proceed">Proceed to pay</button>
-      </section>
+  <section class="screen" data-s="peek">
+    <h2 id="peekH"></h2>
+    <p class="sub" data-i="peekSub"></p>
+    <div class="facts" id="facts"></div>
+    <div class="flags" id="flags"></div>
+    <div class="card peek" id="peek"></div>
+    <div class="card ov" id="ov"></div>
+    <p style="color:var(--mut);font-size:.9rem" data-i="peekMore"></p>
+    <div class="spacer"></div>
+    <button class="go" type="button" id="goPeek" data-i="goPeek"></button>
+  </section>
 
-      <section class="card hide" id="payCard">
-        <div class="step">Step 4 · Pay by UPI</div>
-        <h2>Complete your payment</h2>
-        <div class="pay" style="margin-top:14px">
-          <div><div class="qr" id="qr"></div><p class="note" style="text-align:center">Scan with any UPI app</p><button class="btn sm full" type="button" id="saveQr">Save QR to phone</button></div>
-          <div>
-            <div class="amt" id="payAmt">₹0</div>
-            <p class="note" id="payPlan" style="margin-top:4px"></p>
-            <div class="upi">UPI ID <code id="upiId"></code><button class="btn sm" type="button" id="copyUpi">Copy</button></div>
-            <ol class="note" style="margin:6px 0 0;padding-left:18px;line-height:1.8">
-              <li>Tap <b>Copy</b> next to the UPI ID.</li>
-              <li>Open GPay, PhonePe, Paytm or your bank app → <b>Pay to UPI ID</b>, paste it and pay the amount shown.</li>
-              <li>Or scan the QR from another phone, or tap <b>Save QR to phone</b> and use <b>Scan from gallery</b>.</li>
-            </ol>
-            <p class="note">Order ID <b id="ordId" style="color:var(--gold2)"></b>. Add it in the payment note if your app allows.</p>
-          </div>
-        </div>
-        <div class="sec">
-          <h3>After paying</h3>
-          <p class="note" style="margin:0 0 12px">Send us <b style="color:var(--gold2)">one</b> of these, so we can match your payment.</p>
-          <div class="proof">
-            <div class="pnum">1</div>
-            <div class="pbody"><b>Upload the payment screenshot</b> <span class="rec">Recommended</span>
-              <p class="note" style="margin:4px 0 10px">The "Payment successful" screen from GPay, PhonePe, Paytm or your bank app.</p>
-              <label class="btn pri full upl" for="shotFile">📷 Choose screenshot</label><input id="shotFile" type="file" accept="image/*" class="vh">
-              <img class="shot hide" id="shotPrev" alt="Screenshot preview"><p class="note hide" id="shotName" style="margin:6px 0 0"></p>
-            </div>
-          </div>
-          <div class="orsep"><span>or</span></div>
-          <div class="proof">
-            <div class="pnum">2</div>
-            <div class="pbody"><b>Type the UTR number</b>
-              <p class="note" style="margin:4px 0 10px">A 12-digit number. In your UPI app, open this payment in History; it may be called UTR, UPI Ref No. or Transaction ID.</p>
-              <input id="utr" inputmode="numeric" placeholder="e.g. 412345678901">
-            </div>
-          </div>
-          <div class="f" style="margin-top:14px"><label for="pEmail">Email for the report *</label><input id="pEmail" type="email" placeholder="you@email.com"></div>
-          <div class="btns"><button class="btn pri" type="button" id="submitOrder">Submit for review</button><button class="btn sm" type="button" id="backPlans">Change plan</button></div>
-          <p class="note">We verify the payment, then prepare your report and email it to you. The report also stays on this site for 7 days.</p>
-          <details class="help" id="payHelp"><summary>Paid, but not sure what to do?</summary>
-            <ol>
-              <li>Open your UPI app and find this payment in <b>History</b>. Take a screenshot of it.</li>
-              <li>Come back to this page and tap <b>Choose screenshot</b> above, then <b>Submit for review</b>.</li>
-              <li>If this page was closed or something does not work, contact us with your order ID <b class="ordIdT" style="color:var(--gold2)"></b> and the screenshot. Your payment is safe; we will sort it out.</li>
-            </ol>
-            <div class="btns" id="helpBtns"></div>
-          </details>
-        </div>
-      </section>
+  <section class="screen" data-s="plan">
+    <h2 data-i="planH"></h2>
+    <div class="rec" id="rec"></div>
+    <div id="plans"></div>
+    <div id="qWrap"><div class="sec" data-i="yourQs"></div>
+    <div class="qlist" id="pqs"></div></div>
+    <div id="muhF" class="hide">
+      <div class="sec" data-i="muhH"></div>
+      <label for="mEvent" data-i="mEvent"></label><select id="mEvent"></select>
+      <div class="row"><div><label for="mFrom" data-i="mFrom"></label><input id="mFrom" type="date"></div><div><label for="mTo" data-i="mTo"></label><input id="mTo" type="date"></div></div>
+      <p class="hint" style="text-align:left" data-i="mWin"></p>
+      <label for="mCity" data-i="mCity"></label><input id="mCity" maxlength="80" data-tp="mCityPh">
+      <label for="mNote" data-i="mNote"></label><textarea id="mNote" rows="2" maxlength="600"></textarea>
+    </div>
+    <div id="aoWrap"><div class="sec" data-i="addons"></div>
+    <div id="addons"></div></div>
+    <div class="tot"><span><span data-i="total"></span><small id="totBrk" style="display:block;color:var(--mut);font-size:.78rem;font-weight:400"></small></span><b id="tot">₹0</b></div>
+    <label data-i="ansLang"></label>
+    <div class="seg" id="lang" style="grid-template-columns:1fr 1fr"><button type="button" data-v="en">English</button><button type="button" data-v="hi">हिंदी</button></div>
+    <div class="spacer"></div>
+    <button class="go" type="button" id="goPlan" data-i="goPlan"></button>
+  </section>
 
-      <section class="card hide" id="doneCard">
-        <div class="step">Step 5 · Submitted</div>
-        <div class="done">
-          <h2>Dhanyavaad, <span id="dName"></span></h2>
-          <p class="sub">Order <b id="dOrd" style="color:var(--gold2)"></b> · <span id="dPlan"></span></p>
-        </div>
-        <div class="status" id="dHours"></div>
-        <p class="note" id="dNote"></p>
-        <div class="status hide" id="dSpam"><b style="color:var(--gold2)">📩 Can't find our email?</b><br>Check your <b>Spam</b> or <b>Promotions</b> folder for mail from <b id="dFrom">Nakshatra Darpan (nakshatradarpan1008@gmail.com)</b>. If it is there, open it and tap <b>Report not spam</b> (or <b>Move to Inbox</b>) so our next emails, including your report, reach your inbox.</div>
-        <div class="btns" style="margin-top:12px"><a class="btn pri" id="dTrack" href="#report">Check my report</a><button class="btn sm" type="button" id="newAsk">Ask more</button></div>
-      </section>
+  <section class="screen" data-s="pay">
+    <h2 class="center" data-i="payH"></h2>
+    <div class="amt" id="payAmt">₹71</div>
+    <p class="center sub" style="margin-bottom:4px" id="payFor"></p>
+    <div class="qrbox"><img id="qrImg" alt="UPI QR code"></div>
+    <button class="save" type="button" id="saveQr" data-i="saveQR"></button>
+    <p class="hint" data-i="saveHint"></p>
+    <p class="center" style="font-size:.9rem;margin-top:8px"><span data-i="upiId"></span> <code id="upiId" style="color:var(--gold2)"></code> <button type="button" class="link" id="copyUpi" data-i="copy"></button></p>
+    <div class="upi"><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>BHIM</span></div>
+    <p class="center" style="color:var(--mut);font-size:.9rem;margin-top:8px"><span data-i="payHelp"></span> <b style="color:var(--gold2)" id="payAmt2"></b></p>
+    <div class="spacer"></div>
+    <button class="go" type="button" id="goPay" data-i="goPay"></button>
+  </section>
+
+  <section class="screen" data-s="proof">
+    <h2 data-i="proofH"></h2>
+    <p class="sub" data-i="proofSub"></p>
+    <div class="drop" id="drop">📷 <b data-i="drop"></b><br><small data-i="fromGal"></small></div>
+    <input type="file" id="shot" accept="image/*" class="hide">
+    <p class="or" data-i="orUtr"></p>
+    <input id="utr" inputmode="numeric" maxlength="12" placeholder="412345678901" style="margin-top:8px">
+    <p class="or" data-i="or"></p>
+    <label class="ao" style="margin-top:8px"><span><b data-i="noProof"></b><small data-i="noProofSub"></small></span><input type="checkbox" id="noProof"></label>
+    <div id="payerBox" class="hide"><label for="payer" data-i="payer"></label><input id="payer" data-tp="payerPh"></div>
+    <div class="spacer"></div>
+    <button class="go" type="button" id="goSubmit" data-i="goSubmit"></button>
+    <p class="center" style="margin-top:10px;font-size:.85rem;color:var(--mut)"><span data-i="stuck"></span> <a href="#" id="helpLink" style="color:var(--gold2)" data-i="help"></a></p>
+    <div class="card hide" id="helpBox" style="margin-top:8px"><p data-i="helpTx"></p><div class="btns" id="helpBtns" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"></div></div>
+  </section>
+
+  <section class="screen" data-s="done">
+    <div class="done-ic">✓</div>
+    <h2 class="center" data-i="doneH"></h2>
+    <p class="center sub" id="doneSub"></p>
+    <div class="card">
+      <div class="peek"><div class="k" data-i="nextH"></div></div>
+      <ul class="tl" style="margin-top:6px">
+        <li>①<span data-i="n1"></span></li>
+        <li>②<span data-i="n2"></span></li>
+        <li>③<span><span data-i="n3"></span> <span id="doneEm"></span></span></li>
+      </ul>
+    </div>
+    <div class="flag spam" style="margin-bottom:12px"><h4 data-i="spamH"></h4><p id="spamTx"></p></div>
+    <h2 style="font-size:1.35rem;margin-top:6px" data-i="glance"></h2>
+    <div class="facts" id="doneFacts"></div>
+    <div class="flags" id="doneFlags"></div>
+    <div class="card ov" id="doneOv"></div>
+    <details class="fullk"><summary data-i="fullK"></summary><div class="prose" id="doneChart" style="margin-top:10px"></div></details>
+    <a class="go" href="#report" id="toReport" style="text-align:center;text-decoration:none" data-i="checkRep"></a>
+    <button class="go" type="button" id="restart" style="background:var(--card2);color:var(--gold2);box-shadow:none;border:1px solid var(--gold)" data-i="restartLive"></button>
+  </section>
+</div>
+<div class="lpop hide" id="langPop" role="dialog" aria-modal="true" aria-labelledby="lpT">
+  <div class="lbox">
+    <h2 id="lpT">Choose your language<br><span>अपनी भाषा चुनें</span></h2>
+    <div class="langs">
+      <button type="button" data-pick="hi"><span class="lg">अ</span><span><b>हिंदी</b><small>हिंदी में आगे बढ़ें</small></span></button>
+      <button type="button" data-pick="en"><span class="lg">A</span><span><b>English</b><small>Continue in English</small></span></button>
     </div>
   </div>
+</div>
+<div class="ltip hide" id="langTip" role="status"><span id="ltTx"></span> <button type="button" id="ltOk"></button></div>
 
 <section class="card hide wrap" id="testi" style="margin-top:16px"><h2>What customers say</h2><div class="tgrid" id="tList"></div></section>
 
@@ -528,7 +698,7 @@ td .gch{font-size:12.5px}
     <div id="aLogin"><p class="sub">Sign in with your admin Google account to review payments.</p><button class="btn pri" type="button" id="gSign">Sign in with Google</button><p class="note" id="aMsg"></p></div>
     <div id="aMain" class="hide">
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><span class="note" id="aWho"></span><span class="btns"><button class="btn sm" type="button" id="aRefresh">Refresh</button><button class="btn sm" type="button" id="aOut">Sign out</button><a class="btn sm" href="#">Home</a></span></div>
-      <div class="atabs" id="aTabs"><button class="on" data-t="review">Needs review <span id="nReview"></span></button><button data-t="work">In progress</button><button data-t="done">Done</button><button data-t="fb">Feedback <span id="nFb"></span></button><button data-t="stats">Visitors</button></div>
+      <div class="atabs" id="aTabs"><button class="on" data-t="review">Needs review <span id="nReview"></span></button><button data-t="work">In progress</button><button data-t="done">Done</button><button data-t="fb">Feedback <span id="nFb"></span></button><button data-t="stats">Visitors</button><button data-t="leads">Didn't finish <span id="nLeads"></span></button><button data-t="new">+ New order</button></div>
       <div id="aList"></div>
     </div>
   </div>
@@ -537,7 +707,7 @@ td .gch{font-size:12.5px}
 
 <footer><div class="wrap">
   <p>Charts are computed in your browser with the Lahiri ayanamsa, whole-sign houses and mean Rahu. Jyotish guidance is for reflection and spiritual insight. It is not a substitute for medical, legal or financial advice.</p>
-  <p><span id="bizFoot"></span> · Replies <span class="hrsLbl"></span></p>
+  <p><span id="bizFoot"></span></p>
 </div></footer>
 
 <div class="toast" id="toast"></div>
@@ -556,7 +726,7 @@ const CONFIG = {
   API_URL: 'https://ah7optwnoldi2c3rns66hk4l7q0hypyt.lambda-url.ap-south-1.on.aws/',                            // Function URL of the Lambda (see DEPLOY.md), e.g. https://xxxx.lambda-url.ap-south-1.on.aws/
   FIREBASE: { apiKey: 'AIzaSyCwJX7kDN0-BaM5R79NzaOAalRpDyT-20w', authDomain: 'playrollit.firebaseapp.com', projectId: 'playrollit' },   // used only for admin Google sign-in
   HOURS: { open: 10, close: 18, label: '10 AM – 6 PM IST' },
-  ADDONS: { extraQ: 21, extraQMrp: 101, maxExtraQ: 3, forecast: 101, forecastMrp: 351 },   // keep in step with ADDONS in the Lambda
+  ADDONS: { extraQ: 21, extraQMrp: 101, maxExtraQ: 2, forecast: 101, forecastMrp: 351 },   // keep in step with ADDONS in the Lambda
   PLANS: [
     { id: 'q1', title: 'Chart analysis + 1 question', questions: 1, price: 31, mrp: 151, scope: 'questions', note: 'Your full chart analysis (planets, houses, Dasha, overview) + 1 detailed answer' },
     { id: 'q3', title: 'Chart analysis + 3 questions', questions: 3, price: 71, mrp: 251, scope: 'questions', tag: 'Most popular', note: 'Your full chart analysis (planets, houses, Dasha, overview) + 3 detailed answers' },
@@ -1127,108 +1297,13 @@ function paintHours() {
   const s = hoursState();
   $('hDot').classList.toggle('on', s.open);
   const hh = h => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
-  $('hText').textContent = s.open ? `Open till ${hh(CONFIG.HOURS.close)}` : `Opens ${hh(CONFIG.HOURS.open)}`;
+  $('hText').textContent = s.open ? 'Replying now' : 'Order anytime';
   $('hText').parentElement.title = `Replies ${CONFIG.HOURS.label}`;
 }
 document.querySelectorAll('.hrsLbl').forEach(e => e.textContent = CONFIG.HOURS.label);
 $('bizName').innerHTML = esc(CONFIG.BUSINESS_NAME).replace(/\s+(\S+)$/, '<br><b>$1</b>');
 $('bizFoot').textContent = CONFIG.BUSINESS_NAME;
 paintHours(); setInterval(paintHours, 60000);
-
-/* ---------------- place search ---------------- */
-let place = null, sugTimer, sugItems = [];
-function setPlace(p) {
-  place = p;
-  $('pob').value = p.label || `${p.name}, ${p.region}`;
-  const lat = `${Math.abs(p.lat).toFixed(2)}°${p.lat >= 0 ? 'N' : 'S'}`, lon = `${Math.abs(p.lon).toFixed(2)}°${p.lon >= 0 ? 'E' : 'W'}`;
-  $('coordLine').innerHTML = `<span>Lat <b>${lat}</b></span><span>Lon <b>${lon}</b></span><span>Zone <b>${esc(p.tz || offStr(p.offsetMin))}</b></span>`;
-  $('sugg').style.display = 'none';
-}
-function renderSugg() {
-  const box = $('sugg');
-  if (!sugItems.length) { box.style.display = 'none'; return; }
-  box.innerHTML = sugItems.map((c, i) => `<button type="button" role="option" data-i="${i}">${esc(c.name)} <small>${esc(c.region)}</small></button>`).join('');
-  box.style.display = 'block';
-}
-$('sugg').addEventListener('mousedown', e => e.preventDefault());
-$('sugg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPlace(sugItems[+b.dataset.i]); });
-$('pob').addEventListener('input', () => {
-  place = null; $('coordLine').innerHTML = '<span>Pick a place from the list to fix its coordinates.</span>';
-  const q = $('pob').value.trim().toLowerCase().split(',')[0];
-  if (q.length < 2) { sugItems = []; renderSugg(); return; }
-  sugItems = CITIES.filter(c => c.name.toLowerCase().includes(q)).sort((a, b) => a.name.toLowerCase().indexOf(q) - b.name.toLowerCase().indexOf(q)).slice(0, 7);
-  renderSugg();
-  clearTimeout(sugTimer);
-  sugTimer = setTimeout(async () => {   // worldwide search when the page is hosted on the open web
-    try {
-      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 5000);
-      const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&name=${encodeURIComponent(q)}`, { signal: ctl.signal });
-      const j = await r.json();
-      const extra = (j.results || []).map(x => ({ name: x.name, region: [x.admin2, x.admin1, x.country].filter(Boolean).join(', '), lat: x.latitude, lon: x.longitude, tz: x.timezone }))
-        .filter(x => x.tz && !sugItems.some(s => Math.abs(s.lat - x.lat) < .05 && Math.abs(s.lon - x.lon) < .05));
-      if ($('pob').value.trim().toLowerCase().split(',')[0] === q) { sugItems = sugItems.concat(extra).slice(0, 10); renderSugg(); }
-    } catch (e) { /* offline list only */ }
-  }, 350);
-});
-$('pob').addEventListener('blur', () => setTimeout(() => { $('sugg').style.display = 'none'; }, 150));
-$('pob').addEventListener('keydown', e => { if (e.key === 'Enter' && sugItems.length && $('sugg').style.display === 'block') { e.preventDefault(); setPlace(sugItems[0]); } });
-
-
-/* ---------------- partner place search (Compatibility plan) ---------------- */
-let pPlace = null, pTimer, pItems = [];
-function setPPlace(p) {
-  pPlace = p; $('pPob').value = p.label || `${p.name}, ${p.region}`;
-  const lat = `${Math.abs(p.lat).toFixed(2)}°${p.lat >= 0 ? 'N' : 'S'}`, lon = `${Math.abs(p.lon).toFixed(2)}°${p.lon >= 0 ? 'E' : 'W'}`;
-  $('pCoord').innerHTML = `<span>Lat <b>${lat}</b></span><span>Lon <b>${lon}</b></span><span>Zone <b>${esc(p.tz || offStr(p.offsetMin))}</b></span>`; $('pSugg').style.display = 'none';
-}
-function renderPSugg() {
-  const box = $('pSugg'); if (!pItems.length) { box.style.display = 'none'; return; }
-  box.innerHTML = pItems.map((c, i) => `<button type="button" role="option" data-i="${i}">${esc(c.name)} <small>${esc(c.region)}</small></button>`).join(''); box.style.display = 'block';
-}
-$('pSugg').addEventListener('mousedown', e => e.preventDefault());
-$('pSugg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPPlace(pItems[+b.dataset.i]); });
-$('pPob').addEventListener('input', () => {
-  pPlace = null; $('pCoord').innerHTML = '<span>Pick a place from the list to fix its coordinates.</span>';
-  const q = $('pPob').value.trim().toLowerCase().split(',')[0];
-  if (q.length < 2) { pItems = []; renderPSugg(); return; }
-  pItems = CITIES.filter(c => c.name.toLowerCase().includes(q)).sort((a, b) => a.name.toLowerCase().indexOf(q) - b.name.toLowerCase().indexOf(q)).slice(0, 7); renderPSugg();
-  clearTimeout(pTimer);
-  pTimer = setTimeout(async () => {
-    try {
-      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 5000);
-      const j = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&name=${encodeURIComponent(q)}`, { signal: ctl.signal })).json();
-      const extra = (j.results || []).map(x => ({ name: x.name, region: [x.admin2, x.admin1, x.country].filter(Boolean).join(', '), lat: x.latitude, lon: x.longitude, tz: x.timezone })).filter(x => x.tz && !pItems.some(s => Math.abs(s.lat - x.lat) < .05 && Math.abs(s.lon - x.lon) < .05));
-      if ($('pPob').value.trim().toLowerCase().split(',')[0] === q) { pItems = pItems.concat(extra).slice(0, 10); renderPSugg(); }
-    } catch (e) { /* offline list only */ }
-  }, 350);
-});
-$('pPob').addEventListener('blur', () => setTimeout(() => { $('pSugg').style.display = 'none'; }, 150));
-$('pTobU').addEventListener('change', () => { $('pTob').disabled = $('pTobU').checked; if ($('pTobU').checked) $('pTob').value = '12:00'; syncPh(); });
-['pDob', 'pTob'].forEach(id => ['input', 'change', 'blur'].forEach(ev => $(id).addEventListener(ev, () => syncPh())));
-
-$('geoBtn').addEventListener('click', () => {
-  if (!navigator.geolocation) return toast('Location is not available in this browser');
-  toast('Fetching your location…');
-  navigator.geolocation.getCurrentPosition(pos => {
-    const { latitude: lat, longitude: lon } = pos.coords;
-    let best = null, bd = 1e9;
-    for (const c of CITIES) { const d = (c.lat - lat) ** 2 + ((c.lon - lon) * Math.cos(lat * Math.PI / 180)) ** 2; if (d < bd) { bd = d; best = c; } }
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata';
-    const near = best && bd < 0.5 ? `near ${best.name}` : 'current location';
-    setPlace({ name: near, region: best ? best.region : '', label: best && bd < 0.5 ? `${best.name} (GPS), ${best.region}` : `GPS ${lat.toFixed(3)}, ${lon.toFixed(3)}`, lat, lon, tz });
-    toast('Location filled from GPS');
-  }, () => toast('Location permission denied. Type the city instead.'), { enableHighAccuracy: true, timeout: 10000 });
-});
-$('manBtn').addEventListener('click', () => $('manual').classList.toggle('hide'));
-$('manApply').addEventListener('click', () => {
-  const lat = parseFloat($('mLat').value), lon = parseFloat($('mLon').value), off = parseFloat($('mOff').value);
-  if (!(Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && Math.abs(off) <= 14)) return toast('Check latitude, longitude and offset');
-  setPlace({ name: $('pob').value.trim() || 'Custom', region: '', label: $('pob').value.trim() || `${lat}, ${lon}`, lat, lon, tz: null, offsetMin: Math.round(off * 60) });
-  $('manual').classList.add('hide');
-});
-const syncPh = () => document.querySelectorAll('.pick').forEach(p => p.classList.toggle('has', !!p.querySelector('input').value));
-['dob', 'tob'].forEach(id => ['input', 'change', 'blur'].forEach(ev => $(id).addEventListener(ev, syncPh)));
-$('tobU').addEventListener('change', () => { $('tob').disabled = $('tobU').checked; if ($('tobU').checked) $('tob').value = '12:00'; syncPh(); });
 
 /* ---------------- kundli drawing ---------------- */
 let chart = null, birth = null, style = 'north';
@@ -1311,20 +1386,16 @@ function chartOverview(c) {
   out.push(`<h3>${U('mind')}</h3><p><b>${esc(hi ? `चंद्र ${sgn(P.Moon.sign)} में` : `Moon in ${sgn(P.Moon.sign)}`)}</b>: ${T(OV.moon[P.Moon.sign])}</p>`);
   out.push(`<h3>${U('strengths')}</h3>${noTime ? `<p class="note">${X('fromMoon')}</p>` : ''}<ul>` + pickStrengths(c, noTime).map(({ p, h }) =>
     `<li><span class="gch" style="background:${GCOL[p.name]}">${esc(pl(p.name))}</span> <b>${esc(hi ? `${HI_ORD[h - 1]} भाव में` : `in your ${ORD(h)} house`)}</b>: ${T(OV.pih[p.name][h - 1])}</li>`).join('') + `</ul><p class="note">${U('hookStrengths')}</p>`);
-  if (c.md) {
-    const end = new Date(c.md.end).toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { month: 'long', year: 'numeric' });
-    out.push(`<h3>${U('period')}</h3><p><b>${esc(hi ? `${pl(c.md.lord)} महादशा, ${end} ${OVX.till[1]}` : `${c.md.lord} Mahadasha, till ${end}`)}</b>: ${T(OV.dasha[c.md.lord])}</p><p class="note">${U('hookPeriod')}</p>`);
-  }
+  if (c.md && c.ad) out.push(`<h3>${U('period')}</h3>` + periodOV(c, hi, pl));
   const w = AS.signOf((P.Sun.lon + c.ayanamsa) % 360);
   if (w !== P.Sun.sign) out.push(`<p class="note">${esc(OVX.western[L].replace('{w}', sgn(w)))}</p>`);
   out.push(`<p class="note">${U('note')}</p>`);
   return out.join('');
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-ov]'); if (!b || !chart) return; ovLang = b.dataset.ov; try { localStorage.setItem('nd_ovlang', ovLang); } catch (err) {} $('overview').innerHTML = chartOverview(chart); });
 
 function sadeInfo(c) {
   const MON = 30.44 * 864e5, now = Date.now(), moon = c.P.Moon.sign, off = t => (AS.signOf(AS.sidereal(t).pos.Saturn.lon) - moon + 12) % 12, inSet = t => [11, 0, 1].includes(off(t));
-  const cur = off(now), active = [11, 0, 1].includes(cur), fmt = t => new Date(t).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+  const cur = off(now), active = [11, 0, 1].includes(cur), fmt = t => new Date(t).toLocaleDateString(ovLang === 'hi' ? 'hi-IN' : 'en-IN', { month: ovLang === 'hi' ? 'long' : 'short', year: 'numeric' });
   if (active) {
     let a = now, gap = 0; for (let i = 1; i <= 120 && gap < 8; i++) { const t = now - i * MON; if (inSet(t)) { a = t; gap = 0; } else gap++; }
     let b = now; gap = 0; for (let i = 1; i <= 120 && gap < 8; i++) { const t = now + i * MON; if (inSet(t)) { b = t; gap = 0; } else gap++; }
@@ -1333,90 +1404,7 @@ function sadeInfo(c) {
   for (let i = 1; i <= 360; i++) { const t = now + i * MON; if (inSet(t)) return { active: false, next: fmt(t), dhaiya: cur === 3 || cur === 7 ? cur + 1 : 0 }; }
   return { active: false, next: '', dhaiya: 0 };
 }
-function paintFlags(c) {
-  const mg = mangal(c, birth), m = { ...mg, moon: mg.from !== 'Lagna' }, sd = sadeInfo(c);
-  const more = ' Or ask anything else about career, marriage, money or health.'; $('askTxt').textContent = sd.active ? 'Sade Sati is active for you. Ask what to expect and how to handle it.' + more : m.is ? 'Mangal dosha shows in your chart. Ask what it means for you.' + more : 'Your chart is ready. Ask what you want to know about career, marriage, money or health.';
-  const flag = (t, ok, label, txt) => `<div class="flag"><h4>${t}<span class="chip ${ok ? 'ok' : 'warn'}">${label}</span></h4><p>${txt}</p></div>`;
-  $('flags').innerHTML =
-    flag('Mangal dosha', !m.is, m.is ? 'Present' : 'Not present', (m.moon ? `Mars is in the ${ORD(m.house)} house from your Moon sign. ` : `Mars is in your ${ORD(m.house)} house. `) + (m.is ? 'This is very common, and its effect is often balanced by other factors in the chart. It matters mainly when matching a marriage.' : `That means there is no Mangal dosha ${m.moon ? 'from your Moon sign' : 'from your Lagna'}.`) + (m.moon ? ' Checked from your Moon sign, since your birth time is not known. An exact check needs your birth time.' : ''))
-    + flag('Sade Sati', !sd.active, sd.active ? 'Active now' : 'Not active', sd.active ? `Saturn is in its ${sd.phase} phase over your Moon sign, from about ${esc(sd.from)} to about ${esc(sd.to)}. A testing but growth-giving period that rewards patience and steady work.` : `Saturn is not over your Moon sign now.${sd.next ? ` Your next Sade Sati begins around ${esc(sd.next)}.` : ''}${sd.dhaiya ? ` Saturn is in the ${ORD(sd.dhaiya)} house from your Moon (a Dhaiya period), a milder phase.` : ''}`);
-}
-document.addEventListener('click', e => { if (e.target.closest('#askBtn')) { const h = $('plans'); (h.closest('section') || h).scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
-function renderChart() {
-  track('chart');
-  const c = chart, b = birth, P = c.P;
-  $('emptyCard').classList.add('hide'); $('chartCard').classList.remove('hide'); $('askCard').classList.remove('hide');
-  $('cName').textContent = `${b.name}`;
-  $('cMeta').textContent = `${b.gender} · ${new Date(b.dob + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} · ${b.tobUnknown ? 'time not known' : t12(b.tob)} · ${b.placeLabel} (${b.tz || offStr(c.offsetMin)})`;
-  const RG = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'], pill = (k, v, s, g) => `<div class="pill"><span>${k}</span><b>${esc(v)}</b><small>${esc(s)}</small>${g === undefined ? '' : `<span class="gl" aria-hidden="true">${RG[g]}&#xFE0E;</span>`}</div>`;
-  $('pillars').innerHTML = pill('Lagna', SN[c.asc.sign], `${SE[c.asc.sign]} ${c.asc.deg}`, c.asc.sign) + pill('Chandra Rashi', SN[P.Moon.sign], `${SE[P.Moon.sign]} ${P.Moon.deg}`, P.Moon.sign)
-    + pill('Janma Nakshatra', P.Moon.nak.name, `Pada ${P.Moon.nak.pada} · lord ${P.Moon.nak.lord}`) + pill('Surya Rashi', SN[P.Sun.sign], `${SE[P.Sun.sign]} ${P.Sun.deg}` + (AS.signOf((P.Sun.lon + c.ayanamsa) % 360) !== P.Sun.sign ? ` · Western: ${SE[AS.signOf((P.Sun.lon + c.ayanamsa) % 360)]}` : ''), P.Sun.sign);
-  $('fullPrice').textContent = CONFIG.PLANS.find(p => p.id === 'full').price; paintFlags(c);
-  $('kundli').innerHTML = kundliSVG(c, style) + kLegend(style);
-  const kv = a => a.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
-  $('panchang').innerHTML = kv([['Vara', c.panchang.vara], ['Tithi', c.panchang.tithi], ['Nakshatra', c.panchang.nakshatra], ['Yoga', c.panchang.yoga], ['Lagna lord', c.lagnaLord], ['Rashi lord', c.moonLord], ['Ayanamsa', c.ayanamsa.toFixed(2) + '° Lahiri']]);
-  $('ptab').innerHTML = `<thead><tr><th>Graha</th><th>Rashi</th><th>Degree</th><th>Nakshatra</th><th>House</th></tr></thead><tbody>` + c.planets.map(p =>
-    `<tr><td class="n"><span class="gch" style="background:${GCOL[p.name]}">${p.name}</span>${p.retro && p.name !== 'Rahu' && p.name !== 'Ketu' ? '<span class="tag r">R</span>' : ''}</td><td>${SN[p.sign]}${p.dignity ? `<span class="tag">${p.dignity}</span>` : ''}</td><td class="n">${p.deg}</td><td>${p.nak.name} ${p.nak.pada}</td><td class="n">${p.house}</td></tr>`).join('') + '</tbody>';
-  const row = a => `<tr>${a.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`;
-  $('htab').innerHTML = `<thead><tr><th>House</th><th>Area</th><th>Rashi</th><th>Lord in</th><th>Planets</th></tr></thead><tbody>` + houses(c).map(x => row([`${x.h} ${x.nm}`, x.area.split(', ').slice(0, 2).join(', '), SN[x.sign], `${x.lord} → ${x.lordHouse}`, x.occ.join(', ') || '—'])).join('') + '</tbody>';
-  $('dashaNow').innerHTML = c.md ? `Running now: <b style="color:var(--gold2)">${c.md.lord} Mahadasha</b> → <b style="color:var(--gold2)">${c.ad.lord} Antardasha</b>, till ${fmtDate(c.ad.end)}.` : 'Dasha period outside computed range.';
-  $('mtab').innerHTML = `<thead><tr><th>Mahadasha</th><th>From</th><th>To</th><th>Age</th></tr></thead><tbody>` + lifeDashas(c).map(x => `<tr class="${x === c.md ? 'nowrow' : ''}"><td><b>${x.lord}</b>${x === c.md ? '<span class="tag">now</span>' : ''}</td><td class="n">${my(Math.max(x.start, c.utcMs))}</td><td class="n">${my(x.end)}</td><td class="n">${Math.floor(x.a0)}–${Math.floor(x.a1)}</td></tr>`).join('') + '</tbody>';
-  $('overview').innerHTML = chartOverview(c);
-  $('tobNote').textContent = b.tobUnknown ? 'Birth time not known: Lagna and houses use 12:00 noon and may be off. The Moon sign, Nakshatra and Dasha are more dependable; read the chart from the Moon (Chandra Kundli).' : '';
-  renderPlans();
-}
-$('birthForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const name = $('nm').value.trim(), dob = $('dob').value, tobUnknown = $('tobU').checked, tob = tobUnknown ? '12:00' : $('tob').value;
-  if (!name) return toast('Please enter the full name'), $('nm').focus();
-  if (!dob) return toast('Please enter the date of birth'), $('dob').focus();
-  if (!tob) return toast('Choose the time of birth, or tick “Time not known”'), $('tob').focus();
-  if (!place) {
-    const q = $('pob').value.trim().toLowerCase().split(',')[0], m = CITIES.find(c => c.name.toLowerCase() === q);
-    if (m) setPlace(m); else return toast('Pick the birth place from the suggestions'), $('pob').focus();
-  }
-  const [y, mo, d] = dob.split('-').map(Number), [h, mi] = tob.split(':').map(Number);
-  try { chart = AS.cast({ y, mo, d, h, mi, lat: place.lat, lon: place.lon, tz: place.tz, offsetMin: place.tz ? null : place.offsetMin }); }
-  catch (err) { console.error(err); return toast('Could not compute this chart. Check the details.'); }
-  birth = { name, gender: $('gd').value, dob, tob, tobUnknown, placeLabel: $('pob').value.trim(), lat: place.lat, lon: place.lon, tz: place.tz, offsetMin: place.tz ? null : place.offsetMin };
-  if ($('remember').checked) store.set('jy_last', { birth, place }); else forget('jy_last', 'jy_contact');
-  renderChart();
-  if (window.innerWidth < 980) $('chartCard').scrollIntoView({ behavior: 'smooth' });
-});
-$('copyChart').addEventListener('click', () => chart && copyText(chartSummary(chart, birth) + `\nPlanets: ${chart.planets.map(p => `${p.abbr} ${AS.SHORT[p.sign]} ${p.deg}`).join(', ')}`));
-
-/* ---------------- plans & questions ---------------- */
-let plan = null, order = null;
-const nExtra = () => plan ? +$('extraQ').value || 0 : 0, wantFc = () => !!$('fcast').checked;
-const totalOf = () => plan ? plan.price + nExtra() * CONFIG.ADDONS.extraQ + (wantFc() ? CONFIG.ADDONS.forecast : 0) : 0;
-const titleOf = () => plan.title + (nExtra() ? ` + ${nExtra()} extra question${nExtra() > 1 ? 's' : ''}` : '') + (wantFc() ? ' + 2027 Year Forecast' : '');
-function renderPlans() {
-  $('plans').innerHTML = CONFIG.PLANS.map(p => `<button type="button" class="plan ${plan && plan.id === p.id ? 'on' : ''}" data-id="${esc(p.id)}" aria-pressed="${plan && plan.id === p.id}">
-    ${p.tag ? `<span class="off">${esc(p.tag)}</span>` : ''}<h4>${esc(p.title)}</h4>
-    <div class="pr"><b>₹${p.price.toLocaleString('en-IN')}</b><s>₹${p.mrp.toLocaleString('en-IN')}</s><span class="dc">${Math.round((1 - p.price / p.mrp) * 100)}% OFF</span></div>${p.scope === 'questions' && p.questions > 1 ? `<div class="pq">about ₹${Math.round(p.price / p.questions)} per question</div>` : ''}<p>${esc(p.note)}</p></button>`).join('');
-}
-function renderQs() {
-  if (!plan) return;
-  const prev = [...document.querySelectorAll('#qBox textarea')].map(t => t.value), n = plan.questions + nExtra();
-  $('qBox').innerHTML = Array.from({ length: n }, (_, i) => `<div class="f"><label for="q${i}">Question ${i + 1} *</label><textarea id="q${i}" rows="2" maxlength="600" placeholder="${plan.scope === 'match' ? 'e.g. Will my marriage with this person work out, and when?' : ['e.g. When will I get a stable job?', 'e.g. Is 2027 favourable for marriage?', 'e.g. Should I start my own business?', 'e.g. How is my health in the coming Saturn period?', 'e.g. Which remedy suits me most?'][i % 5]}">${esc(prev[i] || '')}</textarea></div>`).join('');
-  $('totAmt').textContent = '₹' + totalOf(); $('totSave').textContent = '₹' + (plan.mrp - plan.price + nExtra() * (CONFIG.ADDONS.extraQMrp - CONFIG.ADDONS.extraQ) + (wantFc() ? CONFIG.ADDONS.forecastMrp - CONFIG.ADDONS.forecast : 0));
-}
-$('plans').addEventListener('click', e => {
-  const b = e.target.closest('.plan'); if (!b) return;
-  plan = CONFIG.PLANS.find(p => p.id === b.dataset.id); renderPlans(); track('plan');
-  $('extraQ').innerHTML = Array.from({ length: CONFIG.ADDONS.maxExtraQ + 1 }, (_, i) => `<option value="${i}">${i ? '+' + i : 'None'}</option>`).join('');
-  document.querySelectorAll('.aq').forEach(x => x.textContent = CONFIG.ADDONS.extraQ); document.querySelectorAll('.aqm').forEach(x => x.textContent = CONFIG.ADDONS.extraQMrp); document.querySelectorAll('.afm').forEach(x => x.textContent = CONFIG.ADDONS.forecastMrp); document.querySelectorAll('.af').forEach(x => x.textContent = CONFIG.ADDONS.forecast);
-  const mu = plan.scope === 'muhurat', mt = plan.scope === 'match';
-  $('muhBox').classList.toggle('hide', !mu); $('addons').classList.toggle('hide', mu || mt); $('wantMatch').checked = false; $('matchBox').classList.toggle('hide', !mt);
-  if (mt || mu) { $('extraQ').value = '0'; $('fcast').checked = false; }
-  if (mu) { $('extraQ').value = '0'; $('fcast').checked = false; $('qBox').innerHTML = ''; const t = new Date(Date.now() + 19800000).toISOString().slice(0, 10), mx = new Date(Date.now() + 19800000 + 400 * 864e5).toISOString().slice(0, 10); $('mFrom').min = $('mTo').min = t; $('mFrom').max = $('mTo').max = mx; if (!$('mCity').value && birth) $('mCity').value = (birth.placeLabel || '').split(',')[0]; $('mEvent').focus(); }
-  else { renderQs(); if (mt) $('pNm').focus(); else $('q0').focus(); }
-});
-$('wantMatch').addEventListener('change', () => { $('matchBox').classList.toggle('hide', !$('wantMatch').checked); if ($('wantMatch').checked) { $('pNm').focus(); $('matchBox').scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
-$('extraQ').addEventListener('change', renderQs); $('fcast').addEventListener('change', renderQs);
-const last = store.get('jy_contact', {}); if (last.email) $('cEmail').value = last.email; if (last.lang) $('cLang').value = last.lang;
 const emailOk = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
-$('sealNote').classList.toggle('hide', !CONFIG.SEAL_KEY);
 const b64 = buf => { let s = ''; new Uint8Array(buf).forEach(x => s += String.fromCharCode(x)); return btoa(s); };
 async function seal(text, aad) {   // RSA-OAEP wraps a one-time AES-GCM key; only the Report Studio's private key can open it
   const spki = Uint8Array.from(atob(CONFIG.SEAL_KEY), c => c.charCodeAt(0));
@@ -1427,61 +1415,6 @@ async function seal(text, aad) {   // RSA-OAEP wraps a one-time AES-GCM key; onl
   const ek = await crypto.subtle.encrypt({ name: 'RSA-OAEP' }, pub, await crypto.subtle.exportKey('raw', aes));
   return `ND1.${b64(ek)}.${b64(iv)}.${b64(ct)}`;
 }
-$('proceed').addEventListener('click', async () => {
-  if (!chart) return toast('Generate your Kundli first');
-  if (!plan) return toast('Choose a plan');
-  let qs, muh = null, partner = null;
-  if (plan.scope === 'match' || $('wantMatch').checked) {
-    const nm = $('pNm').value.trim(), dob = $('pDob').value, unk = $('pTobU').checked, tob = unk ? '12:00' : $('pTob').value;
-    if (!nm) return toast('Enter the other person\'s name'), $('pNm').focus();
-    if (!dob) return toast('Enter the other person\'s date of birth'), $('pDob').focus();
-    if (!tob) return toast('Choose their time of birth, or tick “Time not known”'), $('pTob').focus();
-    if (!pPlace) { const q = $('pPob').value.trim().toLowerCase().split(',')[0], m = CITIES.find(c => c.name.toLowerCase() === q); if (m) setPPlace(m); else return toast('Pick their birth place from the suggestions'), $('pPob').focus(); }
-    const age = y => { const t = new Date(), d = new Date(y); let a = t.getFullYear() - d.getFullYear(); if (t < new Date(t.getFullYear(), d.getMonth(), d.getDate())) a--; return a; };
-    if (age(dob) < 18 || age(birth.dob) < 18) return toast('Marriage compatibility is available only when both people are 18 or older');
-    partner = { name: nm, gender: $('pGd').value, dob, tob, tobUnknown: unk, placeLabel: $('pPob').value.trim(), lat: pPlace.lat, lon: pPlace.lon, tz: pPlace.tz, offsetMin: pPlace.tz ? null : pPlace.offsetMin };
-    qs = [...document.querySelectorAll('#qBox textarea')].map(t => t.value.trim());
-    const miss = qs.findIndex(q => !q); if (miss >= 0) return toast(`Please write question ${miss + 1}`), $('q' + miss).focus();
-  } else if (plan.scope === 'muhurat') {
-    muh = { event: $('mEvent').value, from: $('mFrom').value, to: $('mTo').value, city: $('mCity').value.trim() };
-    if (!muh.from || !muh.to) return toast('Choose the earliest and latest dates'), $('mFrom').focus();
-    if (muh.to < muh.from) return toast('The latest date must be after the earliest date'), $('mTo').focus();
-    if ((Date.parse(muh.to) - Date.parse(muh.from)) / 864e5 > 45) return toast('Please choose a window of up to 45 days'), $('mTo').focus();
-    if (muh.city.length < 2) return toast('Enter the city of the event'), $('mCity').focus();
-    qs = [$('mNote').value.trim() || 'Muhurat for ' + $('mEvent').selectedOptions[0].text];
-  } else {
-    qs = [...document.querySelectorAll('#qBox textarea')].map(t => t.value.trim());
-    const miss = qs.findIndex(q => !q); if (miss >= 0) return toast(`Please write question ${miss + 1}`), $('q' + miss).focus();
-  }
-  const email = $('cEmail').value.trim();
-  if (!emailOk(email)) return toast('Enter a valid email'), $('cEmail').focus();
-  if ($('remember').checked) store.set('jy_contact', { email, lang: $('cLang').value }); else forget('jy_contact');
-  const d = new Date(), id = `ND${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-  order = { id, plan: { ...plan, title: titleOf(), price: totalOf() }, extraQ: nExtra(), forecast: wantFc(), muh, partner, qs, email, lang: $('cLang').value, sealed: '' };
-  if (CONFIG.SEAL_KEY) {
-    try { order.sealed = await seal(JSON.stringify({ qs }), id); }
-    catch (e) { console.error(e); toast('Could not seal questions on this browser; they will be sent as plain text'); }
-  }
-  try { await loadPay(); } catch (e) { return toast(e.message || 'Could not load payment details. Check your internet and try again.'); }
-  const upi = `upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.PAYEE_NAME)}&am=${order.plan.price.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Jyotish ' + id)}`;
-  $('payAmt').textContent = `₹${order.plan.price}`; $('payPlan').textContent = order.plan.title;
-  $('upiId').textContent = CONFIG.UPI_ID; $('ordId').textContent = id; document.querySelectorAll('.ordIdT').forEach(e => e.textContent = id);
-  { const msg = `Hello, I paid ₹${order.plan.price} for order ${id} (${order.plan.title}) but could not finish on the website. My email: ${email}. I am attaching the payment screenshot.`;
-    $('helpBtns').innerHTML = (CONFIG.WHATSAPP ? `<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(CONFIG.WHATSAPP)}?text=${encodeURIComponent(msg)}">WhatsApp us</a>` : '')
-      + (CONFIG.SUPPORT_EMAIL ? `<a class="btn sm" href="mailto:${CONFIG.SUPPORT_EMAIL}?subject=${encodeURIComponent('Payment for order ' + id)}&body=${encodeURIComponent(msg)}">Email us</a><span class="note" style="margin:0">${esc(CONFIG.SUPPORT_EMAIL)}</span>` : ''); } $('pEmail').value = email;
-  try { const q = qrcode(0, 'M'); q.addData(upi); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
-  catch (e) { $('qr').innerHTML = '<p style="color:#111;font-size:13px;margin:8px">QR unavailable. Pay to the UPI ID shown.</p>'; }
-  $('askCard').classList.add('hide'); $('payCard').classList.remove('hide'); $('payCard').scrollIntoView({ behavior: 'smooth' }); track('pay');
-});
-$('copyUpi').addEventListener('click', () => copyText(CONFIG.UPI_ID));
-$('saveQr').addEventListener('click', () => {   // PNG of the QR so customers on one phone can use "scan from gallery"
-  const svg = $('qr').querySelector('svg'); if (!svg) return toast('QR not available. Copy the UPI ID instead');
-  const img = new Image(), url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }));
-  img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 720; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 720, 720); g.drawImage(img, 40, 40, 640, 640); URL.revokeObjectURL(url);
-    const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = `UPI-QR-${order ? order.id : 'pay'}.png`; document.body.appendChild(a); a.click(); a.remove(); toast('QR saved. Open your UPI app → Scan → Gallery'); };
-  img.onerror = () => toast('Could not save. Take a screenshot of the QR instead'); img.src = url;
-});
-$('backPlans').addEventListener('click', () => { $('payCard').classList.add('hide'); $('askCard').classList.remove('hide'); $('askCard').scrollIntoView({ behavior: 'smooth' }); });
 const api = async (op, data = {}, auth = false) => {
   if (!CONFIG.API_URL) throw new Error('Ordering is not switched on yet. Please try again later.');
   const h = { 'content-type': 'application/json' };
@@ -1515,37 +1448,6 @@ async function shrinkShot(file) {   // phone screenshots are several MB; send a 
 let payCfg = null;
 const loadPay = () => payCfg || (payCfg = api('config').then(c => { if (!c.upiId) throw new Error('Payments are not set up yet. Please try again later.'); CONFIG.UPI_ID = c.upiId; CONFIG.PAYEE_NAME = c.upiName || ''; }).catch(e => { payCfg = null; throw e; }));
 if (CONFIG.API_URL) loadPay().catch(() => {});
-$('shotFile').addEventListener('change', () => {
-  const f = $('shotFile').files[0], img = $('shotPrev');
-  if (!f) { $('shotName').classList.add('hide'); return img.classList.add('hide'); }
-  img.src = URL.createObjectURL(f); img.classList.remove('hide'); $('shotName').textContent = '✓ Screenshot added. Now tap Submit for review.'; $('shotName').classList.remove('hide'); document.querySelector('.upl').textContent = '📷 Change screenshot';
-});
-$('submitOrder').addEventListener('click', async () => {
-  const utr = $('utr').value.trim().replace(/\s+/g, ''), email = $('pEmail').value.trim(), file = $('shotFile').files[0];
-  if (!utr && !file) { $('payHelp').open = true; return toast('Please upload the payment screenshot, or type the UTR'); }
-  if (utr && !/^[A-Za-z0-9]{6,24}$/.test(utr)) return toast('That UTR looks wrong. It is usually 12 digits'), $('utr').focus();
-  if (!emailOk(email)) return toast('Enter a valid email'), $('pEmail').focus();
-  const btn = $('submitOrder'), label = btn.textContent; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Submitting…';
-  try {
-    const shot = file ? await shrinkShot(file) : '';
-    const payload = { id: order.id, planId: order.plan.id, price: order.plan.price, extraQ: order.extraQ, forecast: order.forecast, muh: order.muh, partner: order.partner, email, lang: order.lang, birth, utr, shot };
-    if (order.sealed) payload.sealed = order.sealed; else payload.qs = order.qs;
-    await api('create', payload); track('order');
-    order.email = email; order.utr = utr; order.hasShot = !!shot;
-    try { sessionStorage.setItem('nd_ord', JSON.stringify({ id: order.id, email })); } catch (e) {}
-    $('dName').textContent = birth.name.split(' ')[0]; $('dOrd').textContent = order.id; $('dPlan').textContent = `${order.plan.title} · ₹${order.plan.price} · ${order.lang === 'hi' ? 'हिन्दी' : 'English'}`;
-    const s = hoursState();
-    $('dHours').classList.toggle('on', s.open);
-    $('dHours').innerHTML = s.open ? `We're open now (${esc(CONFIG.HOURS.label)}). Your payment will be verified shortly.` : `We're offline right now. Your payment will be verified during business hours, ${esc(CONFIG.HOURS.label)}, ${s.before ? 'later today' : 'from tomorrow morning'}.`;
-    $('dNote').innerHTML = `Once it is verified, your report is prepared and emailed to <b>${esc(email)}</b> as a PDF. You can also open it here for 7 days with your email and order ID.`;
-    $('dSpam').classList.remove('hide');
-    $('payCard').classList.add('hide'); $('doneCard').classList.remove('hide'); $('doneCard').scrollIntoView({ behavior: 'smooth' });
-  } catch (e) { toast(e.message || 'Could not submit. Please try again'); }
-  finally { btn.disabled = false; btn.textContent = label; }
-});
-$('dTrack').addEventListener('click', () => { $('tEmail').value = order ? order.email : ''; $('tId').value = order ? order.id : ''; });
-$('newAsk').addEventListener('click', () => { $('doneCard').classList.add('hide'); $('askCard').classList.remove('hide'); plan = null; $('qBox').innerHTML = ''; $('addons').classList.add('hide'); $('muhBox').classList.add('hide'); $('fcast').checked = false; renderPlans(); $('askCard').scrollIntoView({ behavior: 'smooth' }); });
-
 /* ---------------- report view (customer) ---------------- */
 const md2html = md => { const s = String(md).replace(/</g, '&lt;'); return window.marked ? marked.parse(s) : '<p>' + s.replace(/\n/g, '<br>') + '</p>'; };
 function matchTable(c, b, pb) { const S = matchSides(c, b, castBirth(pb), pb), m = match(S.cG, S.bG, S.cB, S.bB); return `<h2>5. Compatibility with ${esc(pb.name)}</h2><p>${esc(pb.name)} · ${esc(pb.dob)} · ${esc(pb.placeLabel)}</p><p><b>Marriage support: ${esc(m.leaning)}</b> · Shared marriage windows: ${m.shared.length ? m.shared.map(x => esc(my(x.start) + ' – ' + my(x.end))).join(', ') : 'none in the next 10 years'}</p><h3>Guna Milan: ${m.total} out of 36 · ${esc(m.verdict)}</h3><div class="scroll"><table><thead><tr><th>Koota</th><th>Area</th><th>Score</th><th>Details</th></tr></thead><tbody>${m.kootas.map(k => `<tr><td>${esc(k.name)}</td><td>${esc(k.area)}</td><td class="n">${k.score} / ${k.max}</td><td>${esc(k.note)}</td></tr>`).join('')}</tbody></table></div>`; }
@@ -1568,7 +1470,7 @@ function chartDetailsHTML(c, b, scope, pb) {
 const castBirth = b => { const [y, mo, d] = b.dob.split('-').map(Number), [h, mi] = b.tob.split(':').map(Number); return AS.cast({ y, mo, d, h, mi, lat: b.lat, lon: b.lon, tz: b.tz || undefined, offsetMin: b.tz ? null : b.offsetMin }); };
 let tracked = null, trackTimer = null;
 const SAY = {
-  pending: ['⏳ Payment under review', 'We are verifying your payment. This is done during business hours, ' + CONFIG.HOURS.label + '. You will get an email as soon as your report is ready.'],
+  pending: ['⏳ Payment under review', 'We are reviewing your order and payment. You will get an email as soon as your report is ready. Please also check your Spam or Junk folder.'],
   approved: ['✅ Payment confirmed', 'Your report is being prepared. It usually takes a few minutes. This page refreshes by itself.'],
   generating: ['✍️ Writing your report', 'Your personal report is being written now. This page refreshes by itself.'],
   failed: ['⏳ Taking longer than usual', 'Your payment is confirmed and we are finishing your report. You will receive it by email shortly.'],
@@ -1645,7 +1547,7 @@ $('aOut').addEventListener('click', () => firebase.auth().signOut());
 $('aRefresh').addEventListener('click', () => loadOrders());
 $('aTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; aTab = b.dataset.t; document.querySelectorAll('#aTabs button').forEach(x => x.classList.toggle('on', x === b)); paintOrders(); });
 async function loadOrders(quiet) {
-  try { const r = await api('adminList', {}, true); orders = r.orders; try { fbs = (await api('adminFeedbackList', {}, true)).items; } catch (e) {} paintOrders(); }
+  try { const r = await api('adminList', {}, true); orders = r.orders; try { fbs = (await api('adminFeedbackList', {}, true)).items; } catch (e) {} if (aTab !== 'new') paintOrders(); api('adminLeads', {}, true).then(x => { leadsList = x.items; $('nLeads').textContent = leadsList.length ? `(${leadsList.length})` : ''; }).catch(() => {}); }
   catch (e) { if (/not an admin/.test(e.message)) { aShow('login', e.message + '. Sign in with an admin account.'); firebase.auth().signOut(); } else if (!quiet) toast(e.message); }
 }
 function ordHTML(o) {
@@ -1654,7 +1556,7 @@ function ordHTML(o) {
     : o.status === 'failed' ? `<div class="btns" style="margin-top:12px"><button class="btn pri sm" data-act="retry">Retry report</button></div>`
     : o.status === 'ready' ? `<div class="btns" style="margin-top:12px"><button class="btn sm" data-act="resend">Resend email</button><button class="btn sm" data-act="fbl">Copy feedback link</button><button class="btn sm" data-act="regen1">Regenerate</button></div><div class="confirm hide" data-box="rg"><b>Write this report again?</b><br><small>It replaces the report, costs one more Claude call, and emails the customer the new version. Questions are only kept for 7 days after delivery.</small><div class="btns" style="margin-top:8px"><button class="btn pri sm" data-act="regen2">Yes, regenerate</button></div></div>` : '';
   return `<div class="ord" data-id="${esc(o.id)}"><div class="top"><div><div class="amt">₹${o.plan.price}</div><div class="note" style="margin:2px 0 0">${esc(o.plan.title)} · ${o.lang === 'hi' ? 'Hindi' : 'English'}</div></div><div style="text-align:right"><span class="badge ${cls}">${esc(lab)}</span><div class="note" style="margin:6px 0 0">${esc(o.id)}<br>${when(o.createdAt)}</div></div></div>
-    <div class="meta"><b>${esc(o.name)}</b>${o.partnerName ? ` + <b>${esc(o.partnerName)}</b>` : ''}<br>${esc(o.email)}${o.phone ? ` · <a href="https://wa.me/${waNum(o.phone)}" target="_blank" rel="noopener" style="color:var(--gold2)">${esc(o.phone)}</a>` : ''}<br>${o.utr ? `UTR <b>${esc(o.utr)}</b> <button class="btn sm" data-act="copy" data-v="${esc(o.utr)}" style="padding:2px 8px">Copy</button>` : ''}${o.shotLater ? '<br><b style="color:#f19a86">Screenshot promised on WhatsApp</b>' : ''}${o.hasShot && !o.utr ? '<br>Payment screenshot attached' : ''}${o.approvedBy ? `<br>Approved by ${esc(o.approvedBy)}` : ''}${o.rejectedBy ? `<br>Rejected by ${esc(o.rejectedBy)}: ${esc(o.rejectReason || '')}` : ''}${o.error ? `<br><span style="color:#f19a86">${esc(o.error)}</span>` : ''}${o.tokensOut ? `<br><small>${esc(o.model || '')}${o.effort ? ' · effort ' + esc(o.effort) + ', thinking ' + esc(o.thinking || '') : ' · before settings were recorded'} · ${o.tokensIn} in / ${o.tokensOut} out tokens · cost ≈ ₹${((o.tokensIn * 2 + o.tokensOut * 10) / 1e6 * 93).toFixed(1)}</small>` : ''}${o.status === 'ready' && o.emailSent === false ? '<br><span style="color:#f19a86">Email could not be sent. Use Resend.</span>' : ''}</div>${acts}</div>`;
+    <div class="meta"><b>${esc(o.name)}</b>${o.partnerName ? ` + <b>${esc(o.partnerName)}</b>` : ''}${o.source === 'dm' ? ' <span class="badge">DM order</span>' : ''}<br>${esc(o.email)}${o.noProof && o.source !== 'dm' ? `<br><b style="color:#ffb199">⚠️ No proof sent.</b> Payer name: <b>${esc(o.payerName || '—')}</b>. Match it in your UPI app by name, amount and time.` : o.payerName && o.source !== 'dm' ? `<br>Payer: ${esc(o.payerName)}` : ''}${o.phone ? ` · <a href="https://wa.me/${waNum(o.phone)}" target="_blank" rel="noopener" style="color:var(--gold2)">${esc(o.phone)}</a>` : ''}<br>${o.utr ? `UTR <b>${esc(o.utr)}</b> <button class="btn sm" data-act="copy" data-v="${esc(o.utr)}" style="padding:2px 8px">Copy</button>` : ''}${o.shotLater ? '<br><b style="color:#f19a86">Screenshot promised on WhatsApp</b>' : ''}${o.hasShot && !o.utr ? '<br>Payment screenshot attached' : ''}${o.approvedBy ? `<br>Approved by ${esc(o.approvedBy)}` : ''}${o.rejectedBy ? `<br>Rejected by ${esc(o.rejectedBy)}: ${esc(o.rejectReason || '')}` : ''}${o.error ? `<br><span style="color:#f19a86">${esc(o.error)}</span>` : ''}${o.tokensOut ? `<br><small>${esc(o.model || '')}${o.effort ? ' · effort ' + esc(o.effort) + ', thinking ' + esc(o.thinking || '') : ' · before settings were recorded'} · ${o.tokensIn} in / ${o.tokensOut} out tokens · cost ≈ ₹${((o.tokensIn * 2 + o.tokensOut * 10) / 1e6 * 93).toFixed(1)}</small>` : ''}${o.status === 'ready' && o.emailSent === false ? '<br><span style="color:#f19a86">Email could not be sent. Use Resend.</span>' : ''}</div>${acts}</div>`;
 }
 
 let stat = null;
@@ -1662,14 +1564,14 @@ async function paintStats() {
   if (!stat) $('aList').innerHTML = '<p class="note">Loading…</p>';
   try { stat = await api('adminStats', {}, true); } catch (e) { if (!stat) { $('aList').innerHTML = `<p class="note">${esc(e.message)}</p>`; return; } }
   if (aTab !== 'stats') return;
-  const L = { visit: 'Opened the site', chart: 'Cast a free chart', plan: 'Picked a plan', pay: 'Reached payment', order: 'Submitted payment' };
+  const L = { visit: 'Opened the site', ask: 'Asked a question', details: 'Gave name & email', chart: 'Saw their chart', plan: 'Reached plans', pay: 'Reached payment', order: 'Submitted order' };
   const sum = n => { const from = new Date(Date.parse(stat.today) - (n - 1) * 864e5).toISOString().slice(0, 10); const t = {}; stat.steps.forEach(k => t[k] = 0); stat.days.filter(d => d.day >= from).forEach(d => stat.steps.forEach(k => t[k] += d[k])); return t; };
   const box = (title, t) => { const top = Math.max(t.visit, 1); return `<div class="fbi"><b>${title}</b><table style="width:100%;margin-top:8px;border-collapse:collapse;font-size:14px">${stat.steps.map((k, i) => { const prev = i ? t[stat.steps[i - 1]] : 0, pc = i && prev ? Math.round(t[k] / prev * 100) + '%' : ''; return `<tr><td style="padding:5px 0">${L[k]}</td><td style="text-align:right;font-weight:700">${t[k]}</td><td style="text-align:right;color:var(--mut);width:56px">${pc}</td></tr><tr><td colspan="3"><div style="height:6px;border-radius:4px;background:var(--gold);opacity:.75;width:${Math.round(t[k] / top * 100)}%"></div></td></tr>`; }).join('')}</table></div>`; };
   $('aList').innerHTML = box('Today', sum(1)) + box('Last 7 days', sum(7)) + box('Last 30 days', sum(30)) + '<p class="note">Anonymous counts, one per step per visit. The % is how many moved on from the step above. Visitors with ad blockers may not be counted.</p>';
 }
 function paintOrders() {
   const n = orders.filter(TABS.review).length; $('nReview').textContent = n ? `(${n})` : '';
-  paintFb(); if (aTab === 'fb') return; if (aTab === 'stats') return paintStats();
+  paintFb(); if (aTab === 'fb') return; if (aTab === 'stats') return paintStats(); if (aTab === 'leads') return paintLeads(); if (aTab === 'new') return paintNew();
   const list = orders.filter(TABS[aTab]);
   $('aList').innerHTML = list.length ? list.map(ordHTML).join('') : `<p class="note">${aTab === 'review' ? 'Nothing waiting for review 🎉' : 'Nothing here.'}</p>`;
 }
@@ -1723,7 +1625,661 @@ $('aList').addEventListener('click', async e => {
   const b = e.target.closest('[data-fbact]'); if (!b) return; b.disabled = true;
   try { await api('adminFeedbackShow', { id: b.closest('.fbi').dataset.fb, show: b.dataset.fbact === 'show' }, true); const r = await api('adminFeedbackList', {}, true); fbs = r.items; paintFb(); loadTestimonials(); } catch (err) { toast(err.message); b.disabled = false; }
 });
+/* ---------------- admin: people who started but did not order ---------------- */
+let leadsList = null;
+const LSTEP = { details: 'Gave name & email', birth: 'Birth date', place: 'Birth place', partner: 'Partner details', chart: 'Saw their chart', plan: 'Plans screen', pay: 'Payment screen', proof: 'Proof screen' };
+const TOPN = { career: 'Job & career', marriage: 'Marriage', partner: 'Match with a person', money: 'Money & business', health: 'Health', study: 'Education', family: 'Family & home', muhurat: 'Muhurat', other: 'Something else' };
+async function paintLeads() {
+  if (!leadsList) $('aList').innerHTML = '<p class="note">Loading…</p>';
+  try { leadsList = (await api('adminLeads', {}, true)).items; } catch (e) { if (!leadsList) { $('aList').innerHTML = `<p class="note">${esc(e.message)}</p>`; return; } }
+  $('nLeads').textContent = leadsList.length ? `(${leadsList.length})` : '';
+  if (aTab !== 'leads') return;
+  $('aList').innerHTML = '<p class="note" style="margin-top:0">People who entered their email but did not place an order (kept 60 days). Their questions are not stored here.</p>' + (leadsList.length ? leadsList.map(l => {
+    const first = String(l.name || '').split(' ')[0], hiL = l.lang === 'hi';
+    const msg = hiL ? `नमस्ते ${first} जी 🙏\n\nआपने Nakshatra Darpan पर अपनी कुंडली देखी थी, पर ऑर्डर पूरा नहीं हुआ। अगर कोई परेशानी आई हो या कोई सवाल हो, तो बस इस ईमेल का जवाब दें, हम मदद करेंगे।\n\nदोबारा शुरू करें: ${location.origin}${location.pathname}\n\nधन्यवाद,\nNakshatra Darpan`
+      : `Namaste ${first} 🙏\n\nYou looked at your chart on Nakshatra Darpan but the order wasn't completed. If something went wrong or you have a question, just reply to this email and we'll help.\n\nContinue here: ${location.origin}${location.pathname}\n\nThank you,\nNakshatra Darpan`;
+    return `<div class="fbi" data-lid="${esc(l.lid)}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="color:var(--gold2)">${esc(l.name || '—')}</b><span class="note" style="margin:0">${when(l.updatedAt)}</span></div>
+      <div class="note" style="margin:4px 0 0">${esc(l.email)} · ${hiL ? 'Hindi' : 'English'}${l.orderedBefore ? ' · <b>has ordered before</b>' : ''}</div>
+      <div style="margin-top:6px;font-size:14px">Topic: <b>${esc(TOPN[l.topic] || l.topic || '—')}</b> · Stopped at: <b>${esc(LSTEP[l.step] || l.step)}</b>${l.amount ? ` · ₹${l.amount} (${esc(l.plan)})` : ''}</div>
+      <div class="btns" style="margin-top:10px"><a class="btn sm" href="mailto:${esc(l.email)}?subject=${encodeURIComponent(hiL ? 'आपका प्रश्न अधूरा रह गया · Nakshatra Darpan' : 'Your question is still waiting · Nakshatra Darpan')}&body=${encodeURIComponent(msg)}">Email them</a><button class="btn sm" data-lact="copy" data-v="${esc(l.email)}">Copy email</button><button class="btn sm" data-lact="dismiss">Remove</button></div></div>`;
+  }).join('') : '<p class="note">Nobody here right now.</p>');
+}
+$('aList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-lact]'); if (!b) return;
+  if (b.dataset.lact === 'copy') return copyText(b.dataset.v);
+  b.disabled = true; try { await api('adminLeadDismiss', { lid: b.closest('[data-lid]').dataset.lid }, true); leadsList = leadsList.filter(x => x.lid !== b.closest('[data-lid]').dataset.lid); paintLeads(); } catch (err) { toast(err.message); b.disabled = false; }
+});
+
+/* ---------------- admin: new order (for DM / phone customers) ---------------- */
+const nPlace = { me: null, pt: null };
+function paintNew() {
+  const opt = (v, l) => `<option value="${v}">${esc(l)}</option>`;
+  $('aList').innerHTML = `<div class="fbi" id="nForm">
+  <p class="note" style="margin-top:0">For customers who send details by DM or phone. The order is created as paid${''} and the report is prepared and emailed to them, just like a website order.</p>
+  <div class="f"><label>Plan</label><select id="nPlan">${CONFIG.PLANS.map(p => opt(p.id, `${p.title} · ₹${p.price}`)).join('')}</select></div>
+  <div class="row"><div class="f"><label>Full name</label><input id="nNm"></div><div class="f"><label>Gender</label><select id="nGd">${opt('Male', 'Male')}${opt('Female', 'Female')}${opt('Other', 'Other')}</select></div></div>
+  <div class="row"><div class="f"><label>Email</label><input id="nEm" type="email"></div><div class="f"><label>Report language</label><select id="nLang">${opt('en', 'English')}${opt('hi', 'Hindi')}</select></div></div>
+  <div class="row"><div class="f"><label>Date of birth</label><input id="nDob" type="date"></div><div class="f"><label>Time of birth</label><input id="nTob" type="time"></div></div>
+  <label class="chk"><input type="checkbox" id="nTobU"> Time not known</label>
+  ${placeBlock('n', 'Birth place')}
+  <label class="chk" id="nWantPt"><input type="checkbox" id="nAddPt"> Add a person to match with (free with question plans)</label>
+  <div id="nPt" class="hide"><h4 style="margin:14px 0 4px">Other person (for the match)</h4>
+    <div class="row"><div class="f"><label>Name</label><input id="npNm"></div><div class="f"><label>Gender</label><select id="npGd">${opt('Female', 'Female')}${opt('Male', 'Male')}${opt('Other', 'Other')}</select></div></div>
+    <div class="row"><div class="f"><label>Date of birth</label><input id="npDob" type="date"></div><div class="f"><label>Time of birth</label><input id="npTob" type="time"></div></div>
+    <label class="chk"><input type="checkbox" id="npTobU"> Time not known</label>
+    ${placeBlock('np', 'Their birth place')}</div>
+  <div id="nMuh" class="hide"><div class="f"><label>Event</label><select id="nmEv">${Object.entries(MEV).map(([k, v]) => opt(k, v[0])).join('')}</select></div>
+    <div class="row"><div class="f"><label>Earliest date</label><input id="nmFrom" type="date"></div><div class="f"><label>Latest date</label><input id="nmTo" type="date"></div></div>
+    <div class="f"><label>City of the event</label><input id="nmCity"></div></div>
+  <div class="f" id="nQBox"><label>Questions (one per line)</label><textarea id="nQs" rows="4"></textarea></div>
+  <label class="chk" id="nFcBox"><input type="checkbox" id="nFc"> 2027 Year Forecast (+₹${CONFIG.ADDONS.forecast})</label>
+  <div class="status" id="nTot" style="margin-top:10px"></div>
+  <label class="chk"><input type="checkbox" id="nAppr" checked> Payment received: approve now and start the report</label>
+  <div class="f"><label>Note (payer name / how they paid, optional)</label><input id="nPayer" maxlength="80"></div>
+  <button class="btn pri" type="button" id="nGo" style="margin-top:10px">Create order</button></div>`;
+  ['n', 'np'].forEach(k => placePicker($(k + 'Pob'), $(k + 'Sugg'), $(k + 'Picked'), p => { nPlace[k === 'n' ? 'me' : 'pt'] = p; }));
+  const sync = () => {
+    const id = $('nPlan').value, p = CONFIG.PLANS.find(x => x.id === id), qs = $('nQs').value.split('\n').map(x => x.trim()).filter(Boolean);
+    const pt = id === 'match' || (['q1', 'q3', 'full'].includes(id) && $('nAddPt').checked);
+    $('nPt').classList.toggle('hide', !pt); $('nWantPt').classList.toggle('hide', !['q1', 'q3', 'full'].includes(id));
+    $('nMuh').classList.toggle('hide', id !== 'muh'); $('nQBox').classList.toggle('hide', id === 'muh'); $('nFcBox').classList.toggle('hide', ['match', 'muh'].includes(id));
+    const ex = ['match', 'muh'].includes(id) ? 0 : Math.max(0, qs.length - p.questions), fc = $('nFc').checked && !['match', 'muh'].includes(id);
+    $('nTot').innerHTML = `Total <b>₹${p.price + ex * CONFIG.ADDONS.extraQ + (fc ? CONFIG.ADDONS.forecast : 0)}</b>${ex ? ` (includes ${ex} extra question${ex > 1 ? 's' : ''})` : ''}${ex > CONFIG.ADDONS.maxExtraQ ? ' · <b style="color:#ff8a5c">too many questions for this plan</b>' : ''}`;
+  };
+  ['nPlan', 'nQs', 'nFc', 'nAddPt'].forEach(id => $(id).addEventListener('input', sync)); ['nPlan', 'nFc', 'nAddPt'].forEach(id => $(id).addEventListener('change', sync)); sync();
+  $('nTobU').onchange = () => { $('nTob').disabled = $('nTobU').checked; }; $('npTobU').onchange = () => { $('npTob').disabled = $('npTobU').checked; };
+  $('nGo').onclick = createDm;
+}
+function placeBlock(k, label) {
+  return `<div class="f"><label>${label}</label><div style="position:relative"><input id="${k}Pob" autocomplete="off" placeholder="Type a town and pick it"><div class="sugg hide" id="${k}Sugg" style="position:absolute;left:0;right:0;z-index:5;background:#160f36;border:1px solid var(--line);border-radius:12px"></div></div><div class="note" id="${k}Picked" style="display:none;margin:4px 0 0"></div>
+  <details style="margin-top:6px"><summary class="note" style="cursor:pointer">Not in the list? Enter coordinates</summary><div class="row" style="margin-top:6px"><div class="f"><label>Latitude</label><input id="${k}Lat" inputmode="decimal" placeholder="18.68"></div><div class="f"><label>Longitude</label><input id="${k}Lon" inputmode="decimal" placeholder="75.19"></div></div><div class="f"><label>UTC offset in hours</label><input id="${k}Off" inputmode="decimal" value="5.5"></div><p class="note" style="margin:0">Find the village on Google Maps, long-press it, and copy the two numbers shown.</p></details></div>`;
+}
+function nBirth(k, nm, gd, dob, tob, unk) {
+  const lat = parseFloat($(k + 'Lat').value), lon = parseFloat($(k + 'Lon').value), off = parseFloat($(k + 'Off').value), pl = nPlace[k === 'n' ? 'me' : 'pt'];
+  const manual = isFinite(lat) && isFinite(lon);
+  if (!manual && !pl) throw new Error('Pick the birth place from the list, or enter coordinates');
+  if (manual && !(Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && Math.abs(off) <= 14)) throw new Error('Check the latitude, longitude and offset');
+  if (!nm || !dob || (!tob && !unk)) throw new Error('Fill in name, date and time of birth (or tick time not known)');
+  return { name: nm, gender: gd, dob, tob: unk ? '12:00' : tob, tobUnknown: unk, placeLabel: ($(k + 'Pob').value.trim() || `${lat}, ${lon}`).slice(0, 120),
+    lat: manual ? lat : pl.lat, lon: manual ? lon : pl.lon, tz: manual ? null : pl.tz, offsetMin: manual ? Math.round(off * 60) : null };
+}
+async function createDm() {
+  const btn = $('nGo'); btn.disabled = true;
+  try {
+    const id = $('nPlan').value, p = CONFIG.PLANS.find(x => x.id === id), email = $('nEm').value.trim();
+    if (!emailOk(email)) throw new Error('Enter a valid email');
+    const birthX = nBirth('n', $('nNm').value.trim(), $('nGd').value, $('nDob').value, $('nTob').value, $('nTobU').checked);
+    const pt = id === 'match' || (['q1', 'q3', 'full'].includes(id) && $('nAddPt').checked);
+    const partner = pt ? nBirth('np', $('npNm').value.trim(), $('npGd').value, $('npDob').value, $('npTob').value, $('npTobU').checked) : null;
+    let qs = $('nQs').value.split('\n').map(x => x.trim()).filter(Boolean), muh = null;
+    if (id === 'muh') { muh = { event: $('nmEv').value, from: $('nmFrom').value, to: $('nmTo').value, city: $('nmCity').value.trim() }; qs = ['Muhurat for ' + MEV[muh.event][0]]; }
+    if (!qs.length) throw new Error('Write at least one question');
+    const extraQ = ['match', 'muh'].includes(id) ? 0 : Math.max(0, qs.length - p.questions);
+    if (extraQ > CONFIG.ADDONS.maxExtraQ) throw new Error(`Too many questions: this plan allows ${p.questions + CONFIG.ADDONS.maxExtraQ}`);
+    const d = new Date(), oid = `ND${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('')}`;
+    const payload = { id: oid, planId: id, extraQ, forecast: $('nFc').checked && !['match', 'muh'].includes(id), email, lang: $('nLang').value, birth: birthX, partner, muh, payerName: $('nPayer').value.trim() || 'DM order', approve: $('nAppr').checked };
+    if (CONFIG.SEAL_KEY) payload.sealed = await seal(JSON.stringify({ qs }), oid); else payload.qs = qs;
+    await api('adminCreate', payload, true);
+    toast(payload.approve ? `Order ${oid} created and approved. The report is being prepared.` : `Order ${oid} created. Approve it in Needs review.`);
+    nPlace.me = nPlace.pt = null; aTab = payload.approve ? 'work' : 'review'; document.querySelectorAll('#aTabs button').forEach(x => x.classList.toggle('on', x.dataset.t === aTab)); await loadOrders();
+  } catch (e) { toast(e.message); }
+  finally { btn.disabled = false; }
+}
+
 loadTestimonials();
+
+const TX = {
+  demo: ['Preview only · no real orders', 'केवल झलक · असली ऑर्डर नहीं'],
+  back: ['← Back', '← पीछे'],
+  askH: ['What would you like to know?', 'आप क्या जानना चाहते हैं?'],
+  askSub: ['Write it in your own words. Answers come from your planetary positions, by email, and your free chart comes first.', 'अपने शब्दों में लिखें। उत्तर आपके जन्म के ग्रहों से, ईमेल पर मिलेंगे, और पहले आपकी मुफ़्त कुंडली।'],
+  qLabel: ['Your question', 'आपका प्रश्न'],
+  addQ: ['+ Add another question', '+ एक और प्रश्न जोड़ें'],
+  guide: ['Ask as many questions as you like. You will see your free chart first, then choose a plan.', 'जितने चाहें प्रश्न पूछें। पहले आप अपनी मुफ़्त कुंडली देखेंगे, फिर प्लान चुनेंगे।'],
+  cont: ['Continue', 'आगे बढ़ें'],
+  nameH: ['Who is this for?', 'यह किसके लिए है?'],
+  nameSub: ['Your name goes on your answers. Gender is used in the reading.', 'आपका नाम उत्तरों पर आएगा। लिंग का उपयोग कुंडली पढ़ने में होता है।'],
+  fullName: ['Full name', 'पूरा नाम'], nmPh: ['e.g. Rohit Sharma', 'जैसे रोहित शर्मा'],
+  gender: ['Gender', 'लिंग'], male: ['Male', 'पुरुष'], female: ['Female', 'महिला'], other: ['Other', 'अन्य'],
+  email: ['Email', 'ईमेल'],
+  emailNote: ['Your answers are sent here. We only email you about this request.', 'आपके उत्तर यहीं भेजे जाएंगे। हम केवल इसी अनुरोध के बारे में ईमेल करेंगे।'],
+  birthH: ['When were you born?', 'आपका जन्म कब हुआ?'],
+  birthSub: ["The exact time decides your Lagna (ascendant). If you don't know it, we read from your Moon sign.", 'सही समय से आपका लग्न तय होता है। समय पता न हो तो हम आपकी चंद्र राशि से पढ़ेंगे।'],
+  dob: ['Date of birth', 'जन्म तिथि'], tob: ['Time of birth', 'जन्म समय'], tobU: ["I don't know my birth time", 'मुझे जन्म समय नहीं पता'],
+  placeH: ['Where were you born?', 'आपका जन्म कहाँ हुआ?'], placeSub: ['Type your town or city and pick it from the list.', 'अपना शहर या कस्बा लिखें और सूची से चुनें।'],
+  pob: ['Place of birth', 'जन्म स्थान'], pobPh: ['e.g. Jaipur', 'जैसे Jaipur (अंग्रेज़ी में लिखें)'],
+  village: ['Village not in the list? Choose the nearest town or your district headquarters.', 'गाँव सूची में नहीं है? नज़दीकी शहर या ज़िला मुख्यालय चुनें।'],
+  goPlace: ['See what your chart shows', 'देखें आपकी कुंडली क्या कहती है'],
+  partnerH: ['About the other person', 'दूसरे व्यक्ति के बारे में'],
+  partnerSub: ['To check your match, we need their birth details too. Both of you must be 18 or older.', 'मिलान के लिए उनका जन्म विवरण भी चाहिए। दोनों की उम्र 18 वर्ष या उससे अधिक होनी चाहिए।'],
+  pName: ['Their name', 'उनका नाम'], pTobU: ['Time not known', 'समय ज्ञात नहीं'], goPartner: ['See what the charts show', 'देखें कुंडलियाँ क्या कहती हैं'],
+  peekSub: ['Calculated just now from the planets at your birth.', 'आपके जन्म के समय के ग्रहों से अभी गणना की गई।'],
+  peekMore: ['Your full answer goes much deeper: house lords, aspects, Dasha timing and remedies, written for your exact question.', 'आपका पूरा उत्तर और गहराई में जाता है: भावेश, दृष्टि, दशा का समय और उपाय, आपके प्रश्न के अनुसार।'],
+  goPeek: ['Get my full answer', 'मेरा पूरा उत्तर पाएं'],
+  planH: ['Choose your plan', 'अपना प्लान चुनें'], yourQs: ['Your questions', 'आपके प्रश्न'], addons: ['Add-ons', 'अतिरिक्त सेवाएँ'], total: ['Total', 'कुल'],
+  ansLang: ['Language of your answers', 'उत्तरों की भाषा'], goPlan: ['Continue to payment', 'भुगतान के लिए आगे बढ़ें'],
+  payH: ['Pay with any UPI app', 'किसी भी UPI ऐप से भुगतान करें'],
+  saveQR: ['⬇ Save QR to gallery', '⬇ QR गैलरी में सेव करें'],
+  saveHint: ['Then open GPay / PhonePe / Paytm → Scan → choose the QR from your gallery. You can also long-press the QR to save it.', 'फिर GPay / PhonePe / Paytm खोलें → स्कैन → गैलरी से QR चुनें। QR को देर तक दबाकर भी सेव कर सकते हैं।'],
+  payHelp: ['Pay exactly', 'ठीक इतना भुगतान करें:'], goPay: ["I've paid, next", 'भुगतान कर दिया, आगे'],
+  proofH: ['Share your payment proof', 'भुगतान का प्रमाण भेजें'], proofSub: ['A screenshot is easiest. We check it and send your answers.', 'स्क्रीनशॉट सबसे आसान है। हम जाँच करके आपके उत्तर भेजेंगे।'],
+  drop: ['Tap to add payment screenshot', 'भुगतान का स्क्रीनशॉट जोड़ें'], fromGal: ['From your gallery', 'अपनी गैलरी से'], shotAdded: ['Screenshot added', 'स्क्रीनशॉट जुड़ गया'],
+  orUtr: ['or type the 12-digit UTR / reference number', 'या 12 अंकों का UTR / रेफ़रेंस नंबर लिखें'], or: ['or', 'या'],
+  noProof: ["Can't attach a screenshot? No problem", 'स्क्रीनशॉट नहीं जुड़ पा रहा? कोई बात नहीं'],
+  noProofSub: ["Just tell us who paid, and we'll find the payment ourselves", 'बस बताइए भुगतान किसने किया, हम भुगतान खुद ढूँढ लेंगे'],
+  payer: ['Name of the person who paid (as shown in their UPI app)', 'भुगतान करने वाले का नाम (जैसा उनके UPI ऐप में दिखता है)'], payerPh: ['e.g. Suresh Sharma (if a family member paid)', 'जैसे सुरेश शर्मा (यदि परिवार के किसी सदस्य ने भुगतान किया)'],
+  goSubmit: ['Submit my order', 'मेरा ऑर्डर भेजें'], stuck: ['Paid but stuck?', 'भुगतान किया पर अटक गए?'], help: ['Get help', 'मदद लें'],
+  doneH: ['Order received', 'ऑर्डर मिल गया'], nextH: ['What happens next', 'आगे क्या होगा'],
+  n1: ['<b>We review your order</b> and payment soon', '<b>हम जल्द ही</b> आपका ऑर्डर और भुगतान जाँचेंगे'],
+  n2: ['<b>Your report is prepared</b> with answers to your questions', '<b>आपकी रिपोर्ट</b> आपके प्रश्नों के उत्तरों के साथ तैयार की जाएगी'],
+  n3: ['<b>PDF by email</b>', '<b>PDF ईमेल पर</b>'],
+  spamH: ['📩 Check your Spam or Junk folder', '📩 अपना Spam या Junk फ़ोल्डर भी देखें'],
+  spam: ['Our email sometimes lands in <b>Spam</b>, <b>Junk</b> or <b>Promotions</b>. If you find it there, mark it <b>Not spam</b> so your report reaches your inbox. Email: <b>{e}</b>', 'हमारा ईमेल कभी-कभी <b>Spam</b>, <b>Junk</b> या <b>Promotions</b> में चला जाता है। वहाँ मिले तो <b>Not spam</b> दबाएँ, ताकि रिपोर्ट आपके इनबॉक्स में आए। ईमेल: <b>{e}</b>'],
+  glance: ['Your chart at a glance', 'एक नज़र में आपकी कुंडली'], restart: ['Start again (preview)', 'फिर से शुरू करें (झलक)'],
+  step: ['Step {a} of {b}', 'चरण {a} / {b}'], notYou: ['Not {n}?', '{n} नहीं हैं?'], fresh: ['Start fresh', 'नए सिरे से शुरू करें'],
+  // toasts and dynamic text
+  tQ: ['Please write your question', 'कृपया अपना प्रश्न लिखें'], tName: ['Please enter your name', 'कृपया अपना नाम लिखें'], tGender: ['Please choose your gender', 'कृपया लिंग चुनें'],
+  tEmail: ['Please enter a valid email', 'कृपया सही ईमेल लिखें'], tDob: ['Please choose your date of birth', 'कृपया जन्म तिथि चुनें'],
+  tTob: ["Choose your birth time, or tick “I don't know”", 'जन्म समय चुनें, या “मुझे जन्म समय नहीं पता” पर टिक करें'], tFuture: ['That date is in the future', 'यह तिथि भविष्य की है'],
+  tPlace: ['Please pick your birth place from the list', 'कृपया सूची से जन्म स्थान चुनें'], tPName: ['Please enter their name', 'कृपया उनका नाम लिखें'],
+  tPDob: ['Please enter their date of birth', 'कृपया उनकी जन्म तिथि चुनें'], tPTob: ['Their birth time, or tick “Time not known”', 'उनका जन्म समय, या “समय ज्ञात नहीं” पर टिक करें'],
+  tPPlace: ['Pick their birth place from the list', 'सूची से उनका जन्म स्थान चुनें'], t18: ['Marriage matching is only for people aged 18 or older', 'विवाह मिलान केवल 18 वर्ष या अधिक आयु वालों के लिए है'],
+  tPartner: ['Asking about a person? Tap “Check marriage match with someone” below for a proper match.', 'किसी व्यक्ति के बारे में पूछ रहे हैं? सही मिलान के लिए नीचे “किसी के साथ विवाह मिलान देखें” दबाएँ।'],
+  tFree: ['Question {n} is still free in your plan. Write it here first.', 'आपके प्लान में प्रश्न {n} अभी खाली है। पहले उसे यहाँ लिखें।'],
+  tMaxX: ['Up to {n} extra questions', 'अधिकतम {n} अतिरिक्त प्रश्न'], tEmptyX: ['Write your extra question, or tap − to remove it', 'अतिरिक्त प्रश्न लिखें, या हटाने के लिए − दबाएँ'],
+  tTooMany: ['Too many extra questions. Pick the 3-question plan instead.', 'बहुत अधिक अतिरिक्त प्रश्न। 3 प्रश्नों वाला प्लान चुनें।'],
+  tProof: ['Add a screenshot, the 12-digit UTR, or tick “I\'ve paid”', 'स्क्रीनशॉट, 12 अंकों का UTR जोड़ें, या “भुगतान कर दिया है” पर टिक करें'],
+  tUtr: ['The UTR has 12 digits', 'UTR में 12 अंक होते हैं'], tPayer: ['Please tell us the name of the person who paid', 'कृपया भुगतान करने वाले का नाम बताएँ'],
+  tSaveFail: ['Long-press the QR and choose “Save image” / “Download image”', 'QR को देर तक दबाएँ और “Save image” / “Download image” चुनें'],
+  tSaved: ['QR saved. Open your UPI app → Scan → Gallery', 'QR सेव हो गया। UPI ऐप खोलें → स्कैन → गैलरी'],
+  tBack: ['Welcome back, your answers are saved', 'फिर से स्वागत है, आपकी जानकारी सुरक्षित है'],
+  addedQ: ['✓ Added to your questions', '✓ आपके प्रश्नों में जुड़ गया'],
+  askHm: ['Marriage match (Kundli Milan)', 'विवाह मिलान (कुंडली मिलान)'], askSubm: ["Write your question about this person. You'll add their birth details right after yours.", 'इस व्यक्ति के बारे में अपना प्रश्न लिखें। उनका जन्म विवरण आप अपने विवरण के ठीक बाद भरेंगे।'],
+  askHu: ['Find a shubh muhurat', 'शुभ मुहूर्त निकालें'], askSubu: ['Tell us your birth details first. You will choose the event and dates on the plan step.', 'पहले अपना जन्म विवरण दें। कार्यक्रम और तिथियाँ आप प्लान वाले चरण में चुनेंगे।'],
+  mBackQ: ['← Ask a different question instead', '← इसके बजाय कोई और प्रश्न पूछें'], pGender: ['Their gender', 'उनका लिंग'], tPGender: ['Please choose their gender', 'कृपया उनका लिंग चुनें'],
+  mMatch: ['Check marriage match with someone', 'किसी के साथ विवाह मिलान देखें'], mMatchS: ['Kundli Milan: 36 gunas, Mangal dosha and timing', 'कुंडली मिलान: 36 गुण, मंगल दोष और समय'],
+  mMuh: ['Find a shubh muhurat', 'शुभ मुहूर्त निकालें'], mMuhS: ['Best date and time for marriage, griha pravesh, vehicle…', 'विवाह, गृह प्रवेश, वाहन आदि के लिए शुभ तिथि और समय'],
+  mbMatch: ['❤️ Marriage match: write your question about this person below.', '❤️ विवाह मिलान: इस व्यक्ति के बारे में अपना प्रश्न नीचे लिखें।'],
+  mbMuh: ['🪔 Shubh muhurat: you will choose the event and dates on the plan step.', '🪔 शुभ मुहूर्त: कार्यक्रम और तिथियाँ आप प्लान वाले चरण में चुनेंगे।'],
+  mbOff: ['Cancel', 'हटाएँ'], already: ['Already ordered?', 'पहले ऑर्डर किया है?'], checkMy: ['Check my report', 'मेरी रिपोर्ट देखें'],
+  tryL: ['Try:', 'जैसे:'], ltTx: ['You can change the language here anytime', 'भाषा यहाँ कभी भी बदल सकते हैं'], ltOk: ['Got it', 'ठीक है'],
+  muhAsk: ['You will choose the event and dates on the plan step.', 'कार्यक्रम और तिथियाँ आप प्लान वाले चरण में चुनेंगे।'],
+  muhPlan: ['Muhurat (auspicious date & time)', 'मुहूर्त (शुभ तिथि और समय)'],
+  muhPlanD: ['Best dates and exact time windows for your event, matched to your own chart.', 'आपकी कुंडली के अनुसार आपके कार्यक्रम के लिए सबसे शुभ तिथियाँ और समय।'],
+  muhH: ['Your event', 'आपका कार्यक्रम'], mEvent: ['Event', 'कार्यक्रम'], mFrom: ['Earliest date', 'सबसे पहली तिथि'], mTo: ['Latest date', 'अंतिम तिथि'],
+  mWin: ['Choose a window of up to 45 days, from today to about a year ahead.', 'आज से लगभग एक साल के भीतर, अधिकतम 45 दिनों की अवधि चुनें।'],
+  mCity: ['City of the event', 'कार्यक्रम का शहर'], mCityPh: ['e.g. Lucknow', 'जैसे Lucknow'], mNote: ['Anything we should know? (optional)', 'कुछ और बताना चाहें? (वैकल्पिक)'],
+  tMuhDates: ['Choose the earliest and latest dates', 'सबसे पहली और अंतिम तिथि चुनें'], tMuhOrder: ['The latest date must be after the earliest date', 'अंतिम तिथि पहली तिथि के बाद होनी चाहिए'],
+  tMuh45: ['Please choose a window of up to 45 days', 'कृपया अधिकतम 45 दिनों की अवधि चुनें'], tMuhCity: ['Enter the city of the event', 'कार्यक्रम का शहर लिखें'],
+  upiId: ['UPI ID:', 'UPI ID:'], copy: ['Copy', 'कॉपी करें'],
+  helpTx: ['Find this payment in your UPI app’s History and take a screenshot, then add it above and tap Submit. If this page closed or something does not work, contact us with the order ID and screenshot. Your payment is safe.', 'अपने UPI ऐप की History में यह भुगतान खोलें और स्क्रीनशॉट लें, फिर ऊपर जोड़कर “मेरा ऑर्डर भेजें” दबाएँ। अगर पेज बंद हो गया या कुछ काम न करे, तो ऑर्डर ID और स्क्रीनशॉट के साथ हमसे संपर्क करें। आपका भुगतान सुरक्षित है।'],
+  fullK: ['See your full kundli: chart, planets, houses and Dasha', 'पूरी कुंडली देखें: चार्ट, ग्रह, भाव और दशा'], checkRep: ['Check my report status', 'मेरी रिपोर्ट की स्थिति देखें'],
+  restartLive: ['Ask another question', 'एक और प्रश्न पूछें'], submitting: ['Submitting…', 'भेजा जा रहा है…'],
+  tSubmitFail: ['Could not submit. Please try again', 'भेजा नहीं जा सका। कृपया फिर कोशिश करें'], tPayLoad: ['Could not load payment details. Check your internet and try again.', 'भुगतान की जानकारी नहीं मिल सकी। इंटरनेट जाँचें और फिर कोशिश करें।'],
+  orderId: ['Order ID', 'ऑर्डर ID'],
+};
+
+const TOPICS = [
+  { id: 'career', ic: '💼', t: ['Job & career', 'नौकरी और करियर'], h: 10, q: ['When will I get a stable / government job?', 'मुझे स्थायी / सरकारी नौकरी कब मिलेगी?'] },
+  { id: 'marriage', ic: '💍', t: ['Marriage', 'विवाह'], h: 7, q: ['When will I get married, love or arranged?', 'मेरी शादी कब होगी, लव या अरेंज?'] },
+  { id: 'partner', ic: '❤️', t: ['Match with a person', 'किसी व्यक्ति से मिलान'], h: 7, q: ['Will my marriage with this person work out?', 'क्या इस व्यक्ति से मेरी शादी सफल होगी?'] },
+  { id: 'money', ic: '💰', t: ['Money & business', 'धन और व्यापार'], h: 2, q: ['When will my financial situation improve?', 'मेरी आर्थिक स्थिति कब सुधरेगी?'] },
+  { id: 'health', ic: '🌿', t: ['Health & wellbeing', 'स्वास्थ्य'], h: 6, q: ['What should I take care of in the coming years?', 'आने वाले वर्षों में मुझे किस बात का ध्यान रखना चाहिए?'] },
+  { id: 'study', ic: '📚', t: ['Education & exams', 'शिक्षा और परीक्षा'], h: 5, q: ['Will I clear my exam this year?', 'क्या मैं इस साल परीक्षा पास करूँगा/करूँगी?'] },
+  { id: 'family', ic: '🏡', t: ['Family & home', 'परिवार और घर'], h: 4, q: ['When will I buy a house?', 'मैं घर कब खरीद पाऊँगा/पाऊँगी?'] },
+  { id: 'muhurat', ic: '🪔', t: ['Shubh muhurat (auspicious date)', 'शुभ मुहूर्त (शुभ तिथि)'], h: 1, q: ['', ''] },
+  { id: 'other', ic: '✨', t: ['Something else', 'कुछ और'], h: 1, q: ['Type your question here', 'अपना प्रश्न यहाँ लिखें'] },
+];
+const AREA = { 10: ['career and status', 'करियर और प्रतिष्ठा'], 7: ['marriage and partnership', 'विवाह और साझेदारी'], 2: ['savings and family wealth', 'बचत और पारिवारिक धन'], 6: ['health and daily routine', 'स्वास्थ्य और दिनचर्या'], 5: ['education, intelligence and children', 'शिक्षा, बुद्धि और संतान'], 4: ['home, property and mother', 'घर, संपत्ति और माता'], 1: ['self and overall direction', 'स्वयं और जीवन की दिशा'] };
+const DIMP = {
+  Sun: ['confidence, recognition and dealings with seniors or government', 'career visibility, leadership roles and health of the father', 'ego clashes and over-strain'],
+  Moon: ['emotions, home, mother, travel and public dealings', 'peace at home, popularity and changes of place', 'mood swings and overthinking'],
+  Mars: ['energy, courage, property and quick action', 'property, competition, sports, technical work and siblings', 'anger, haste, disputes and minor injuries'],
+  Mercury: ['learning, communication, business and skills', 'studies, trade, writing, IT and networking', 'nervous stress and scattered focus'],
+  Jupiter: ['growth, wisdom, guidance and good fortune', 'marriage, children, higher studies, teaching and savings', 'over-confidence and weight gain'],
+  Venus: ['love, comfort, beauty and enjoyment', 'marriage and relationships, vehicles, home comforts and the arts', 'overspending and indulgence'],
+  Saturn: ['hard work, discipline and slow but lasting results', 'a steady job, responsibility, property and long-term planning', 'delays, fatigue and pressure; patience is rewarded'],
+  Rahu: ['ambition, sudden changes and unusual paths', 'foreign links, technology, politics and big leaps', 'confusion, shortcuts and restlessness'],
+  Ketu: ['detachment, spirituality and letting go of the old', 'research, healing, spiritual growth and inner clarity', 'loss of interest, isolation and sudden breaks'],
+};
+const DIMP_HI = {
+  Sun: ['आत्मविश्वास, मान-सम्मान और वरिष्ठों या सरकार से जुड़े काम', 'करियर में पहचान, नेतृत्व और पिता का स्वास्थ्य', 'अहंकार के टकराव और अधिक थकान'],
+  Moon: ['भावनाएँ, घर, माता, यात्रा और लोगों से संपर्क', 'घर में सुख-शांति, लोकप्रियता और स्थान परिवर्तन', 'मन का उतार-चढ़ाव और ज़्यादा सोचना'],
+  Mars: ['ऊर्जा, साहस, संपत्ति और तेज़ी से काम', 'ज़मीन-जायदाद, प्रतियोगिता, खेल, तकनीकी काम और भाई-बहन', 'गुस्सा, जल्दबाज़ी, विवाद और छोटी चोटें'],
+  Mercury: ['पढ़ाई, बातचीत, व्यापार और कौशल', 'शिक्षा, व्यापार, लेखन, आईटी और संपर्क', 'मानसिक तनाव और ध्यान भटकना'],
+  Jupiter: ['उन्नति, ज्ञान, मार्गदर्शन और सौभाग्य', 'विवाह, संतान, उच्च शिक्षा, अध्यापन और बचत', 'अति-आत्मविश्वास और वज़न बढ़ना'],
+  Venus: ['प्रेम, सुख-सुविधा, सौंदर्य और आनंद', 'विवाह और रिश्ते, वाहन, घर की सुविधाएँ और कला', 'फ़िज़ूलखर्ची और भोग-विलास'],
+  Saturn: ['मेहनत, अनुशासन और धीमे पर स्थायी परिणाम', 'स्थिर नौकरी, ज़िम्मेदारी, संपत्ति और लंबी योजना', 'देरी, थकान और दबाव; धैर्य का फल मिलता है'],
+  Rahu: ['महत्वाकांक्षा, अचानक बदलाव और अलग रास्ते', 'विदेश से जुड़ाव, तकनीक, राजनीति और बड़ी छलांग', 'भ्रम, शॉर्टकट और बेचैनी'],
+  Ketu: ['वैराग्य, आध्यात्म और पुरानी चीज़ें छोड़ना', 'शोध, उपचार, आध्यात्मिक विकास और भीतरी स्पष्टता', 'रुचि घटना, अकेलापन और अचानक रुकावट'],
+};
+
+/* ================= new step-by-step order flow ================= */
+let L = 0;                      // 0 = English, 1 = Hindi
+const t = (k, v = {}) => (TX[k] ? TX[k][L] : k).replace(/\{(\w+)\}/g, (_, x) => v[x] != null ? v[x] : '');
+const hi = () => L === 1;
+const signN = i => hi() ? OV.signHi[i] : AS.SIGNS[i].replace(/\s*\(.*\)/, '') + ' · ' + SE[i];
+const plN = n => hi() ? OV.plHi[n] : n;
+const ordN = n => hi() ? HI_ORD[n - 1] : n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th');
+const myL = tm => new Date(tm).toLocaleDateString(hi() ? 'hi-IN' : 'en-IN', { month: hi() ? 'long' : 'short', year: 'numeric' });
+const ADD = { extraQ: CONFIG.ADDONS.extraQ, extraQMrp: CONFIG.ADDONS.extraQMrp, maxExtra: CONFIG.ADDONS.maxExtraQ, forecast: CONFIG.ADDONS.forecast, forecastMrp: CONFIG.ADDONS.forecastMrp };
+const PTX = {
+  q1: [['1 question answered', '1 प्रश्न का उत्तर'], ['A clear answer to one question from your chart and Dasha.', 'आपकी कुंडली और दशा से एक प्रश्न का स्पष्ट उत्तर।']],
+  q3: [['3 questions answered', '3 प्रश्नों के उत्तर'], ['Up to three questions, each answered in depth.', 'तीन प्रश्न तक, हर एक का विस्तार से उत्तर।'], ['Most popular', 'सबसे लोकप्रिय']],
+  full: [['3 questions + full life guide', '3 प्रश्न + संपूर्ण जीवन मार्गदर्शन'], ['All 12 areas of life, Dasha timeline, Sade Sati, Mangal dosha and remedies.', 'जीवन के सभी 12 क्षेत्र, दशा-क्रम, साढ़ेसाती, मंगल दोष और उपाय।'], ['Best value', 'सबसे किफ़ायती']],
+  match: [['Match with a person', 'किसी व्यक्ति से मिलान'], ['36-point Guna Milan, Mangal dosha for both, shared marriage timing, and your question.', '36 गुण मिलान, दोनों का मंगल दोष, विवाह का साझा समय, और आपका प्रश्न।'], ['80% off', '80% छूट']],
+  muh: [['Muhurat (auspicious date & time)', 'मुहूर्त (शुभ तिथि और समय)'], ['Best dates and exact time windows for your event, matched to your own chart.', 'आपकी कुंडली के अनुसार आपके कार्यक्रम के लिए सबसे शुभ तिथियाँ और समय।']],
+};
+const PLANS = CONFIG.PLANS.filter(p => PTX[p.id]).map(p => ({ id: p.id, price: p.price, mrp: p.mrp, q: p.questions, scope: p.scope, t: PTX[p.id][0], d: PTX[p.id][1], tag: PTX[p.id][2] }));
+const pT = p => p.t[L];
+const MEV = { marriage: ['Marriage (Vivah)', 'विवाह'], griha: ['Griha Pravesh (house-warming)', 'गृह प्रवेश'], vehicle: ['Buying a vehicle', 'वाहन खरीदना'], property: ['Buying or registering property', 'संपत्ति खरीद / रजिस्ट्री'], business: ['Starting a business or shop', 'व्यापार या दुकान शुरू करना'], naming: ['Naming ceremony (Namkaran)', 'नामकरण संस्कार'], travel: ['Starting a journey', 'यात्रा आरंभ'], job: ['Joining a job / signing an agreement', 'नौकरी जॉइन करना / अनुबंध'], other: ['General puja / other', 'सामान्य पूजा / अन्य'] };
+
+/* ---------------- state ---------------- */
+const BLANK = () => ({ ui: '', topic: null, qs: [''], name: '', gender: '', dob: '', tob: '', tobU: false, place: null, partner: { name: '', gender: '', dob: '', tob: '', tobU: false, place: null }, plan: null, forecast: false, email: '', lang: '', utr: '', lid: '', oid: '', muh: { event: 'marriage', from: '', to: '', city: '', note: '' } });
+const S = BLANK();
+try { const sv = JSON.parse(localStorage.getItem('nd_flow') || 'null'); if (sv && sv.v === 2) Object.assign(S, sv.s); } catch (e) {}
+let placed = false, shotFile = null;
+const save = () => { if (placed) return; try { localStorage.setItem('nd_flow', JSON.stringify({ v: 2, s: S })); } catch (e) {} };
+const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), x => 'abcdefghijklmnopqrstuvwxyz0123456789'[x % 36]).join('');
+function sendLead(step) {
+  if (!CONFIG.API_URL || !S.email || placed) return;
+  if (!S.lid) { S.lid = rid(); save(); }
+  const p = planOf();
+  try { fetch(CONFIG.API_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op: 'lead', lid: S.lid, email: S.email, name: S.name, lang: S.ui, topic: S.topic || '', step, plan: p ? p.id : '', amount: p ? totalOf() : 0 }), keepalive: true }).catch(() => {}); } catch (e) {}
+}
+
+const ORDER = ['ask', 'name', 'birth', 'place', 'partner', 'peek', 'plan', 'pay', 'proof', 'done'];
+const flow = () => ORDER.filter(s => s !== 'partner' || S.topic === 'partner');
+let cur = 'ask';
+function show(s, push = true) {
+  document.querySelectorAll('#wz .screen').forEach(x => x.classList.toggle('on', x.dataset.s === s));
+  const f = flow(), i = f.indexOf(s), tot = f.length - 1;
+  $('back').classList.toggle('hide', s === 'ask' || s === 'done');
+  $('progWrap').classList.toggle('hide', s === 'done');
+  $('prog').style.width = `${Math.max(6, Math.round((i + 1) / tot * 100))}%`;
+  $('stepn').textContent = t('step', { a: i + 1, b: tot });
+  const nm = S.name && S.name.split(' ')[0]; $('notYou').classList.toggle('hide', !nm || ['done', 'name', 'ask'].includes(s));
+  if (nm) $('notYou').innerHTML = `${esc(t('notYou', { n: nm }))} <a href="#" id="fresh" style="color:var(--gold2)">${t('fresh')}</a>`;
+  if (s !== cur) { window.scrollTo(0, 0); $('toast').classList.remove('show'); }
+  cur = s;
+  if (push) history.pushState({ wz: s }, '');
+  if (s === 'peek') { renderPeek(); track('chart'); sendLead('chart'); }
+  if (s === 'plan') { renderPlans(); track('plan'); sendLead('plan'); }
+  if (s === 'pay') { renderPay(); track('pay'); sendLead('pay'); }
+  if (s === 'partner') { if (!S.partner.gender) S.partner.gender = S.gender === 'Female' ? 'Male' : S.gender === 'Male' ? 'Female' : ''; paintPG(); }
+  if (s === 'birth' || s === 'place' || s === 'partner' || s === 'proof') sendLead(s);
+}
+window.addEventListener('popstate', e => { if (e.state && e.state.wz && !location.hash.match(/^#(admin|report|feedback)/)) show(e.state.wz, false); });
+const TRY = { en: ['When will I get a job?', 'When will I get married?', 'Will my business grow?'], hi: ['मेरी नौकरी कब लगेगी?', 'मेरी शादी कब होगी?', 'क्या मेरा व्यापार बढ़ेगा?'] };
+const TOPIC_RX = [['partner', /\b(her|him|this (girl|boy|person)|usse|usi se|unse|is ladki|is ladke)\b|उससे|उसी से|इस लड़की|इस लड़के/i], ['marriage', /marr|wedding|shaadi|shadi|vivah|spouse|wife|husband|rishta|love|relationship|शादी|विवाह|रिश्त|पति|पत्नी|प्रेम/i], ['career', /job|career|naukri|naukari|work|promotion|government|sarkari|transfer|interview|नौकरी|करियर|सरकारी|प्रमोशन|काम/i], ['money', /money|business|paisa|dhan|finance|loan|debt|income|profit|vyapar|व्यापार|धन|पैसा|कर्ज|आर्थिक/i], ['study', /exam|study|studies|education|padhai|college|admission|result|परीक्षा|पढ़ाई|शिक्षा/i], ['health', /health|disease|illness|sehat|swasthya|स्वास्थ्य|बीमारी|सेहत/i], ['family', /house|home|property|ghar|makan|family|mother|father|child|santan|घर|मकान|संपत्ति|परिवार|संतान/i]];
+const detectTopic = txt => { for (const [k, rx] of TOPIC_RX) if (k !== 'partner' && rx.test(txt)) return k; return 'other'; };
+$('back').onclick = () => history.back();
+const next = () => { const f = flow(); show(f[f.indexOf(cur) + 1]); save(); };
+
+function applyLang() {
+  $('wz').lang = hi() ? 'hi' : 'en';
+  document.querySelectorAll('#wz [data-i]').forEach(e => { e.innerHTML = t(e.dataset.i); });
+  document.querySelectorAll('#wz [data-tp]').forEach(e => { e.placeholder = t(e.dataset.tp); });
+  [...$('lsw').children].forEach(b => b.classList.toggle('on', b.dataset.l === S.ui));
+  $('mEvent').innerHTML = Object.entries(MEV).map(([k, v]) => `<option value="${k}">${v[L]}</option>`).join(''); $('mEvent').value = S.muh.event || 'marriage';
+  ovLang = S.ui || 'en'; renderTopics(); renderQs();
+  if (cur && cur !== 'ask') show(cur, false);
+}
+
+/* ---------------- 0. language ---------------- */
+document.querySelector('#langPop .langs').onclick = e => { const b = e.target.closest('[data-pick]'); if (!b) return; setUi(b.dataset.pick); $('langPop').classList.add('hide'); setTimeout(langTip, 250); };
+function langTip() {
+  const r = $('lsw').getBoundingClientRect(), tip = $('langTip'); if (!r.width) return;
+  $('ltTx').textContent = t('ltTx'); $('ltOk').textContent = t('ltOk'); tip.classList.remove('hide'); $('lsw').classList.add('pulse');
+  const w = tip.offsetWidth, left = Math.max(10, Math.min(window.innerWidth - w - 10, r.right - w));
+  tip.style.top = `${r.bottom + 10}px`; tip.style.left = `${left}px`; tip.style.setProperty('--ax', `${Math.max(12, left + w - (r.left + r.width / 2) - 7)}px`);
+  const close = () => { tip.classList.add('hide'); $('lsw').classList.remove('pulse'); try { localStorage.setItem('nd_ltip', '1'); } catch (e) {} };
+  $('ltOk').onclick = close; setTimeout(close, 9000); window.addEventListener('scroll', close, { once: true });
+}
+$('lsw').onclick = e => { const b = e.target.closest('[data-l]'); if (b) setUi(b.dataset.l); };
+function setUi(l) { S.ui = l; L = l === 'hi' ? 1 : 0; S.lang = S.lang || l; try { localStorage.setItem('nd_ui', l); } catch (e) {} applyLang(); save(); }
+
+/* ---------------- 1. ask ---------------- */
+function renderTopics() {
+  const m = S.topic === 'partner' || S.topic === 'muhurat' ? S.topic : null;
+  $('askH').textContent = t(m === 'partner' ? 'askHm' : m === 'muhurat' ? 'askHu' : 'askH');
+  $('askSub').textContent = t(m === 'partner' ? 'askSubm' : m === 'muhurat' ? 'askSubu' : 'askSub');
+  ['modeMatch', 'modeMuh'].forEach(id => { $(id).classList.toggle('hide', !!m); $(id).classList.remove('pulse'); });
+  document.querySelector('#wz .or2').classList.toggle('hide', !!m);
+  $('mOff').classList.toggle('hide', !m); $('mOff').textContent = t('mBackQ');
+  $('tryQ').innerHTML = m ? '' : `<span class="tl0">${t('tryL')}</span>` + TRY[S.ui === 'hi' ? 'hi' : 'en'].map(q => `<button type="button" data-try="${esc(q)}">${esc(q)}</button>`).join('');
+}
+function renderQs() {
+  const mu = S.topic === 'muhurat';
+  $('qArea').classList.toggle('hide', mu);
+  const ph = S.topic === 'partner' ? TOPICS.find(x => x.id === 'partner').q[L] : (hi() ? 'अपना प्रश्न यहाँ लिखें…' : 'Type your question here…');
+  $('qlist').innerHTML = S.qs.map((q, i) => `<div class="q"><textarea data-i2="${i}" id="q${i}" maxlength="600" placeholder="${esc(i === 0 ? ph : hi() ? 'एक और प्रश्न (वैकल्पिक)' : 'Another question (optional)')}">${esc(q)}</textarea>${i ? `<button class="rm" type="button" data-rm="${i}" aria-label="Remove">✕</button>` : ''}</div>`).join('');
+  $('addQ').classList.toggle('hide', mu || S.qs.length >= 5 || S.topic === 'partner');
+}
+document.querySelectorAll('#wz .mode').forEach(b => b.onclick = () => { S.topic = S.topic === b.dataset.m ? null : b.dataset.m; S.plan = null; if (S.topic === 'partner') S.qs = S.qs.slice(0, 1); renderTopics(); renderQs(); show('ask', false); window.scrollTo({ top: 0, behavior: 'smooth' }); if (S.topic === 'partner') setTimeout(() => $('q0').focus(), 250); save(); });
+$('mOff').onclick = () => { S.topic = null; S.plan = null; renderTopics(); renderQs(); show('ask', false); save(); };
+$('tryQ').onclick = e => { const b = e.target.closest('[data-try]'); if (!b) return; const i = S.qs.findIndex(q => !q.trim()); if (i >= 0) S.qs[i] = b.dataset.try; else if (S.qs.length < 5) S.qs.push(b.dataset.try); renderQs(); save(); };
+$('qlist').oninput = e => { const i = e.target.dataset.i2; if (i != null) { S.qs[+i] = e.target.value; save(); } };
+$('qlist').onclick = e => { const r = e.target.dataset.rm; if (r) { S.qs.splice(+r, 1); renderQs(); save(); } };
+$('addQ').onclick = () => { S.qs.push(''); renderQs(); $('q' + (S.qs.length - 1)).focus(); };
+$('goAsk').onclick = () => {
+  S.plan = null; S.qs = S.qs.map(q => q.trim());
+  if (S.topic !== 'muhurat') {
+    if (!S.qs[0]) return toast(t('tQ')), $('q0').focus();
+    S.qs = S.qs.filter((q, i) => q || i === 0);
+    if (S.topic !== 'partner') { S.topic = detectTopic(S.qs.join(' ')); if (TOPIC_RX[0][1].test(S.qs.join(' '))) { toast(t('tPartner')); $('modeMatch').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('modeMatch').classList.add('pulse'); if (!S.nudged) { S.nudged = true; return; } } }
+  }
+  track('ask'); next();
+};
+
+/* ---------------- 2. name + email ---------------- */
+$('gender').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.gender = b.dataset.v; [...$('gender').children].forEach(x => x.classList.toggle('on', x === b)); save(); };
+$('goName').onclick = () => {
+  S.name = $('nm').value.trim(); S.email = $('em').value.trim().toLowerCase();
+  if (!S.name) return toast(t('tName')), $('nm').focus();
+  if (!S.gender) return toast(t('tGender'));
+  if (!emailOk(S.email)) return toast(t('tEmail')), $('em').focus();
+  track('details'); sendLead('details'); next();
+};
+
+/* ---------------- 3. birth ---------------- */
+$('tobU').onchange = () => { $('tob').disabled = $('tobU').checked; };
+const age = d => { const n = new Date(), b = new Date(d); let a = n.getFullYear() - b.getFullYear(); if (n < new Date(n.getFullYear(), b.getMonth(), b.getDate())) a--; return a; };
+$('goBirth').onclick = () => {
+  S.dob = $('dob').value; S.tobU = $('tobU').checked; S.tob = S.tobU ? '12:00' : $('tob').value;
+  if (!S.dob) return toast(t('tDob')), $('dob').focus();
+  if (!S.tob) return toast(t('tTob')), $('tob').focus();
+  if (new Date(S.dob) > new Date()) return toast(t('tFuture'));
+  next();
+};
+
+/* ---------------- 4. place ---------------- */
+function placePicker(inp, box, picked, set) {
+  let items = [], timer;
+  const render = () => { box.classList.toggle('hide', !items.length); box.innerHTML = items.map((c, i) => `<button type="button" data-i3="${i}">${esc(c.name)} <small>${esc(c.region)}</small></button>`).join(''); };
+  box.onmousedown = e => e.preventDefault();
+  box.onclick = e => { const b = e.target.closest('button'); if (!b) return; const p = items[+b.dataset.i3]; set(p); inp.value = `${p.name}, ${p.region}`; items = []; render(); picked.style.display = 'block'; picked.textContent = `✓ ${p.name} · ${Math.abs(p.lat).toFixed(2)}°${p.lat >= 0 ? 'N' : 'S'}, ${Math.abs(p.lon).toFixed(2)}°${p.lon >= 0 ? 'E' : 'W'} · ${p.tz}`; };
+  inp.oninput = () => {
+    set(null); picked.style.display = 'none';
+    const q = inp.value.trim().toLowerCase().split(',')[0]; if (q.length < 2) { items = []; return render(); }
+    items = CITIES.filter(c => c.name.toLowerCase().includes(q)).sort((a, b) => a.name.toLowerCase().indexOf(q) - b.name.toLowerCase().indexOf(q)).slice(0, 6); render();
+    clearTimeout(timer); timer = setTimeout(async () => {
+      try {
+        const ctl = new AbortController(); setTimeout(() => ctl.abort(), 5000);
+        const j = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&name=${encodeURIComponent(q)}`, { signal: ctl.signal })).json();
+        const extra = (j.results || []).map(x => ({ name: x.name, region: [x.admin2, x.admin1, x.country].filter(Boolean).join(', '), lat: x.latitude, lon: x.longitude, tz: x.timezone })).filter(x => x.tz && !items.some(s => Math.abs(s.lat - x.lat) < .05 && Math.abs(s.lon - x.lon) < .05));
+        if (inp.value.trim().toLowerCase().split(',')[0] === q) { items = items.concat(extra).slice(0, 9); render(); }
+      } catch (e) { /* built-in list only */ }
+    }, 350);
+  };
+  inp.addEventListener('blur', () => setTimeout(() => box.classList.add('hide'), 150));
+}
+placePicker($('pob'), $('sugg'), $('picked'), p => { S.place = p; save(); });
+$('goPlace').onclick = () => { if (!S.place) return toast(t('tPlace')), $('pob').focus(); next(); };
+
+/* ---------------- 4b. partner ---------------- */
+$('pTobU').onchange = () => { $('pTob').disabled = $('pTobU').checked; };
+const paintPG = () => [...$('pGender').children].forEach(x => x.classList.toggle('on', x.dataset.v === S.partner.gender));
+$('pGender').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.partner.gender = b.dataset.v; paintPG(); save(); };
+placePicker($('pPob'), $('pSugg'), $('pPicked'), p => { S.partner.place = p; save(); });
+$('goPartner').onclick = () => {
+  const P = S.partner; P.name = $('pNm').value.trim(); P.dob = $('pDob').value; P.tobU = $('pTobU').checked; P.tob = P.tobU ? '12:00' : $('pTob').value;
+  if (!P.name) return toast(t('tPName')), $('pNm').focus();
+  if (!P.gender) return toast(t('tPGender'));
+  if (!P.dob) return toast(t('tPDob')), $('pDob').focus();
+  if (!P.tob) return toast(t('tPTob'));
+  if (!P.place) return toast(t('tPPlace')), $('pPob').focus();
+  if (age(P.dob) < 18 || age(S.dob) < 18) return toast(t('t18'));
+  next();
+};
+
+/* ---------------- chart pieces ---------------- */
+const bOf = (x, gender) => ({ name: x.name, gender, dob: x.dob, tob: x.tob, tobUnknown: x.tobU, placeLabel: `${x.place.name}, ${x.place.region}`.slice(0, 120), lat: x.place.lat, lon: x.place.lon, tz: x.place.tz || null, offsetMin: x.place.tz ? null : x.place.offsetMin });
+const me = () => bOf(S, S.gender);
+const them = () => bOf(S.partner, S.partner.gender || (S.gender === 'Female' ? 'Male' : 'Female'));
+function factsHTML(c, b) {
+  return [
+    [hi() ? 'लग्न' : 'Lagna (ascendant)', b.tobUnknown ? (hi() ? 'जन्म समय चाहिए' : 'Needs birth time') : signN(c.asc.sign)],
+    [hi() ? 'चंद्र राशि' : 'Moon sign (Rashi)', signN(c.P.Moon.sign)],
+    [hi() ? 'जन्म नक्षत्र' : 'Birth star', `${c.P.Moon.nak.name}, ${hi() ? 'पद' : 'pada'} ${c.P.Moon.nak.pada}`],
+    [hi() ? 'वर्तमान दशा' : 'Current Dasha', c.md ? (hi() ? `${plN(c.md.lord)} – ${plN(c.ad.lord)}, ${myL(c.ad.end)} तक` : `${c.md.lord} – ${c.ad.lord} till ${myL(c.ad.end)}`) : '—'],
+  ].map(([k, v]) => `<div class="fact"><small>${k}</small><b>${esc(v)}</b></div>`).join('');
+}
+function flagsHTML(c, b, withAsk = true) {
+  ovLang = S.ui || 'en';
+  const m = mangal(c, b), sd = sadeInfo(c), mo = m.from !== 'Lagna', H = hi();
+  const f = (warn, title, st, txt, q) => `<div class="flag ${warn ? 'warn' : 'ok'}"><h4>${title}<span class="st">${st}</span></h4><p>${txt}</p>${warn && withAsk && S.topic !== 'muhurat' ? `<a href="#" class="ask" data-addq="${esc(q)}">${H ? '+ पूछें कि मेरे लिए इसका क्या अर्थ है' : '+ Ask what this means for me'}</a>` : ''}</div>`;
+  const sdTxt = H
+    ? (sd.active ? `शनि आपकी चंद्र राशि पर ${({ rising: 'पहले', peak: 'मध्य', setting: 'अंतिम' })[sd.phase]} चरण में है, लगभग ${esc(sd.from)} से ${esc(sd.to)} तक। यह परीक्षा का पर विकास देने वाला समय है, जो धैर्य और लगातार मेहनत का फल देता है।` : `अभी शनि आपकी चंद्र राशि पर नहीं है।${sd.next ? ` आपकी अगली साढ़ेसाती लगभग ${esc(sd.next)} से शुरू होगी।` : ''}${sd.dhaiya ? ` अभी शनि की ढैय्या चल रही है (चंद्र से ${HI_ORD[sd.dhaiya - 1]} भाव में), जो हल्का प्रभाव है।` : ''}`)
+    : (sd.active ? `Saturn is in its ${sd.phase} phase over your Moon sign, from about ${esc(sd.from)} to ${esc(sd.to)}. A testing but growth-giving period that rewards patience and steady work.` : `Saturn is not over your Moon sign now.${sd.next ? ` Your next Sade Sati begins around ${esc(sd.next)}.` : ''}${sd.dhaiya ? ` You are in a milder Dhaiya period (Saturn ${ordN(sd.dhaiya)} from your Moon).` : ''}`);
+  const mgTxt = H
+    ? `मंगल आपके ${HI_ORD[m.house - 1]} भाव में है${mo ? ' (चंद्र राशि से, क्योंकि जन्म समय ज्ञात नहीं)' : ''}। ` + (m.is ? 'यह बहुत आम है, और कुंडली के दूसरे योग अक्सर इसे संतुलित कर देते हैं। इसका महत्व मुख्य रूप से विवाह मिलान में होता है।' : 'इसलिए मंगल दोष नहीं है।')
+    : `Mars is in your ${ordN(m.house)} house${mo ? ' from your Moon sign (birth time not known)' : ''}. ` + (m.is ? 'This is very common, and other factors in the chart often balance it. It matters mainly for marriage matching.' : 'So there is no Mangal dosha.');
+  return f(sd.active, H ? '🪐 साढ़ेसाती' : '🪐 Sade Sati', sd.active ? (H ? 'अभी चल रही है' : 'Active now') : (H ? 'नहीं चल रही' : 'Not active'), sdTxt,
+      H ? 'मेरी साढ़ेसाती चल रही है। मुझे क्या उम्मीद रखनी चाहिए और इसे कैसे संभालूँ?' : 'Sade Sati is running for me. What should I expect and how do I handle it?')
+    + f(m.is, H ? '🔴 मंगल दोष' : '🔴 Mangal dosha', m.is ? (H ? 'मौजूद है' : 'Present') : (H ? 'नहीं है' : 'Not present'), mgTxt,
+      H ? 'मुझे मंगल दोष है। इसका मेरे विवाह पर क्या असर है, और उपाय क्या हैं?' : 'I have Mangal dosha. How does it affect my marriage, and what are the remedies?');
+}
+function periodOV(c, hiF, pl) {
+  const md = c.md, ad = c.ad, D = hiF ? DIMP_HI : DIMP, same = md.lord === ad.lord;
+  const nx = md.subs.find(x => x.start >= ad.end) || ((c.vim.list[c.vim.list.indexOf(md) + 1] || {}).subs || [])[0];
+  const m = tm => new Date(tm).toLocaleDateString(hiF ? 'hi-IN' : 'en-IN', { month: hiF ? 'long' : 'short', year: 'numeric' }), M = esc(pl(md.lord)), A = esc(pl(ad.lord));
+  if (hiF) return `<p><b>${M} महादशा → ${A} अंतर्दशा</b></p>
+  <p class="note" style="margin-top:2px">${A} अंतर्दशा ${m(ad.start)} – <b>${m(ad.end)}</b> तक · ${M} महादशा <b>${m(md.end)}</b> तक</p>
+  <p><b>${M} महादशा</b> इन वर्षों का मुख्य विषय तय करती है: ${D[md.lord][0]}।</p>
+  <p>${same ? `<b>${A} अंतर्दशा</b> इसी ग्रह की अपनी अंतर्दशा है, इसलिए यह प्रभाव अभी सबसे प्रबल है।` : `<b>${A} अंतर्दशा</b> अभी इसमें यह रंग जोड़ती है: ${D[ad.lord][0]}।`}</p>
+  <p><b>जीवन में असर:</b> ${same ? D[md.lord][1] : `${D[ad.lord][1]}; और पृष्ठभूमि में ${D[md.lord][1]}`}।</p>
+  <p><b>सावधानी:</b> ${D[ad.lord][2]}।</p>${nx ? `<p class="note">आगे: <b>${esc(pl(nx.lord))} अंतर्दशा</b>, ${m(nx.start)} से।</p>` : ''}`;
+  return `<p><b>${M} Mahadasha → ${A} Antardasha</b></p>
+  <p class="note" style="margin-top:2px">${A} Antardasha runs ${m(ad.start)} – <b>${m(ad.end)}</b> · ${M} Mahadasha till <b>${m(md.end)}</b></p>
+  <p><b>${M} Mahadasha</b> sets the theme of these years: ${D[md.lord][0]}.</p>
+  <p>${same ? `<b>${A} Antardasha</b> is ${M}'s own sub-period, so this theme is at its strongest right now.` : `<b>${A} Antardasha</b> colours it right now: ${D[ad.lord][0]}.`}</p>
+  <p><b>Where you may feel it:</b> ${same ? D[md.lord][1] : `${D[ad.lord][1]}; and, in the background, ${D[md.lord][1]}`}.</p>
+  <p><b>Watch out for:</b> ${D[ad.lord][2]}.</p>${nx ? `<p class="note">Next: <b>${esc(pl(nx.lord))} Antardasha</b> from ${m(nx.start)}.</p>` : ''}`;
+}
+let ovTarget = null;
+function ovHTML(c, b, target) { birth = b; chart = c; ovTarget = target; ovLang = S.ui || 'en'; return chartOverview(c); }
+document.addEventListener('click', e => {
+  if (!e.target.closest('#wz')) return;
+  const o = e.target.closest('[data-ov]'); if (o && ovTarget) { e.stopImmediatePropagation(); ovLang = o.dataset.ov; ovTarget.innerHTML = chartOverview(chart); return; }
+  const a = e.target.closest('[data-addq]'); if (a) { e.preventDefault(); const q = a.dataset.addq; if (!S.qs.includes(q)) { if (!S.qs[0]) S.qs[0] = q; else if (S.qs.length < 5) S.qs.push(q); } S.plan = null; renderQs(); save(); a.textContent = t('addedQ'); return; }
+  if (e.target.id === 'fresh') { e.preventDefault(); startFresh(); }
+}, true);
+
+/* ---------------- 5. personal preview ---------------- */
+function castMe() { return castBirth(me()); }
+function renderPeek() {
+  const b = me(), c = castMe(), T = TOPICS.find(x => x.id === S.topic) || TOPICS.find(x => x.id === 'other'), H = hi();
+  $('facts').innerHTML = factsHTML(c, b); $('flags').innerHTML = flagsHTML(c, b);
+  $('ov').innerHTML = ovHTML(c, b, $('ov'));
+  const base = b.tobUnknown ? c.P.Moon.sign : c.asc.sign, hs = (base + T.h - 1) % 12, lord = AS.LORD[hs];
+  const lordH = (c.P[lord].sign - base + 12) % 12 + 1, inH = c.planets.filter(p => (p.sign - base + 12) % 12 + 1 === T.h).map(p => p.name);
+  const active = c.md ? [...new Set([c.md.lord, c.ad.lord])].filter(x => x === lord || inH.includes(x) || (T.h === 7 && x === 'Venus') || (T.h === 10 && x === 'Saturn') || (T.h === 5 && x === 'Jupiter') || (T.h === 2 && x === 'Jupiter')) : [];
+  const strong = c.P[lord].dignity && /exalt|own/i.test(c.P[lord].dignity);
+  let html = H
+    ? `<div class="k">${T.ic} ${esc(T.t[1])} के आपके प्रश्न के लिए</div>
+  <p>ज्योतिष में इसके लिए आपका <b>${ordN(T.h)} भाव</b> देखा जाता है, जो ${AREA[T.h][1]} का भाव है${b.tobUnknown ? ' (जन्म समय ज्ञात न होने से चंद्र राशि से गिना गया)' : ''}। आपकी कुंडली में यह <b>${signN(hs)}</b> राशि में है, जिसके स्वामी <b>${plN(lord)}</b> हैं, जो आपके ${ordN(lordH)} भाव में बैठे हैं${strong ? ' और वहाँ बलवान हैं' : ''}।${inH.length ? ` इस भाव में ${inH.map(plN).join(' और ')} भी हैं।` : ''}</p>`
+      + (active.length ? `<p>✨ <b>${active.map(plN).join(' और ')}</b> सीधे इस क्षेत्र से जुड़े हैं, इसलिए आपका प्रश्न आपकी कुंडली में अभी सक्रिय विषय से जुड़ा है।</p>` : `<p>इस क्षेत्र से जुड़ी अगली दशा जानना ज़रूरी है; आपके पूरे उत्तर में उसकी तिथियाँ होंगी।</p>`)
+    : `<div class="k">${T.ic} For your question on ${esc(T.t[0].toLowerCase())}</div>
+  <p>Astrologers read your <b>${ordN(T.h)} house</b>, the house of ${AREA[T.h][0]}${b.tobUnknown ? ' (counted from your Moon sign, since the birth time is not known)' : ''}. In your chart it falls in <b>${signN(hs)}</b>, ruled by <b>${lord}</b>, which sits in your ${ordN(lordH)} house${strong ? ' and is strong there' : ''}.${inH.length ? ` ${inH.join(' and ')} ${inH.length > 1 ? 'are' : 'is'} placed in this house too.` : ''}</p>`
+      + (active.length ? `<p>✨ <b>${active.join(' and ')}</b> ${active.length > 1 ? 'are' : 'is'} directly linked to this area, so your question touches what is active in your chart right now.</p>` : `<p>The next period linked to this area is worth knowing; your full answer gives the dates.</p>`);
+  if (S.topic === 'partner' && S.partner.place) {
+    const p = them(), pc = castBirth(p), sd = matchSides(c, b, pc, p), m = match(sd.cG, sd.bG, sd.cB, sd.bB), pn = esc(S.partner.name);
+    const lean = H ? { Favourable: 'अनुकूल', Mixed: 'मिश्रित', Challenging: 'चुनौतीपूर्ण' }[m.leaning] : m.leaning;
+    $('peekH').textContent = H ? `आप और ${S.partner.name}` : `You and ${S.partner.name}`;
+    html = H
+      ? `<div class="k">❤️ ${pn} के साथ आपका मिलान</div><p style="font-size:1.6rem;font-weight:800;color:var(--gold2);margin-top:6px">${m.total} / 36 <span style="font-size:1rem;color:var(--mut);font-weight:500">गुण मिलान</span></p>
+    <p>विवाह के लिए कुल समर्थन: <b>${lean}</b>${m.bad.length ? ` (${m.bad.join(' और ')} पर ध्यान देना होगा)` : ''}।</p>
+    <p>${m.shared.length ? `आप दोनों की कुंडली लगभग <b>${myL(m.shared[0].start)} – ${myL(m.shared[0].end)}</b> में एक साथ विवाह के अनुकूल है।` : 'अगले 10 वर्षों में आप दोनों के विवाह-काल एक साथ नहीं पड़ते; पूरे उत्तर में इसका अर्थ बताया जाएगा।'}</p>
+    <p>मंगल दोष: आपको ${mangal(c, b).is ? 'है' : 'नहीं है'}, ${pn} को ${mangal(pc, p).is ? 'है' : 'नहीं है'}।</p>`
+      : `<div class="k">❤️ Your match with ${pn}</div><p style="font-size:1.6rem;font-weight:800;color:var(--gold2);margin-top:6px">${m.total} / 36 <span style="font-size:1rem;color:var(--mut);font-weight:500">Guna Milan</span></p>
+    <p>Overall marriage support: <b>${lean}</b>${m.bad.length ? ` (${m.bad.join(' and ')} needs attention)` : ''}.</p>
+    <p>${m.shared.length ? `Both of your charts favour marriage at the same time around <b>${myL(m.shared[0].start)} – ${myL(m.shared[0].end)}</b>.` : "Your marriage periods don't overlap in the next 10 years; your full answer explains what that means."}</p>
+    <p>Mangal dosha: you ${mangal(c, b).is ? 'have it' : "don't"}, ${pn} ${mangal(pc, p).is ? 'has it' : "doesn't"}.</p>`;
+  } else $('peekH').textContent = H ? `${S.name.split(' ')[0]}, आपकी कुंडली यह बताती है` : `${S.name.split(' ')[0]}, here's what your chart shows`;
+  $('peek').classList.toggle('hide', ['other', 'muhurat'].includes(T.id) && S.topic !== 'partner');
+  $('peek').innerHTML = html;
+}
+$('goPeek').onclick = next;
+
+/* ---------------- 6. plan ---------------- */
+const nQ = () => S.qs.filter(q => q.trim()).length;
+const planOf = () => PLANS.find(x => x.id === S.plan);
+const isMuh = () => S.topic === 'muhurat';
+function recPlan() { if (isMuh()) return 'muh'; if (S.topic === 'partner') return 'match'; return nQ() >= 2 ? 'q3' : 'q1'; }
+const noAdd = p => p.id === 'match' || p.id === 'muh';
+const extraOf = () => { const p = planOf(); return p && !noAdd(p) ? Math.max(0, S.qs.length - p.q) : 0; };
+const totalOf = () => { const p = planOf(); return p ? p.price + extraOf() * ADD.extraQ + (S.forecast && !noAdd(p) ? ADD.forecast : 0) : 0; };
+function renderPlans() {
+  const r = recPlan(), list = isMuh() ? PLANS.filter(p => p.id === 'muh') : S.topic === 'partner' ? PLANS.filter(p => p.id === 'match' || p.id === 'q3') : PLANS.filter(p => ['q1', 'q3', 'full'].includes(p.id));
+  if (!list.some(p => p.id === S.plan)) S.plan = r;
+  $('plans').innerHTML = list.map(p => `<label class="plan${S.plan === p.id ? ' on' : ''}"><input type="radio" name="wzplan" value="${p.id}"${S.plan === p.id ? ' checked' : ''}><span class="p"><s>₹${p.mrp}</s><b>₹${p.price}</b></span><span class="t">${pT(p)}${p.tag ? `<span class="tag">${p.tag[L]}</span>` : ''}</span><div class="d">${p.d[L]}</div></label>`).join('');
+  if (!S.lang) S.lang = S.ui || 'en';
+  [...$('lang').children].forEach(x => x.classList.toggle('on', x.dataset.v === S.lang));
+  $('qWrap').classList.toggle('hide', isMuh()); $('muhF').classList.toggle('hide', !isMuh()); $('aoWrap').classList.toggle('hide', isMuh());
+  if (isMuh()) { const d = new Date(Date.now() + 19800000).toISOString().slice(0, 10), mx = new Date(Date.now() + 19800000 + 400 * 864e5).toISOString().slice(0, 10); ['mFrom', 'mTo'].forEach(id => { $(id).min = d; $(id).max = mx; }); $('mEvent').value = S.muh.event; $('mFrom').value = S.muh.from; $('mTo').value = S.muh.to; $('mCity').value = S.muh.city || (S.place ? S.place.name : ''); $('mNote').value = S.muh.note; }
+  else renderPlanQs();
+  renderAddons();
+}
+function renderPlanQs(keep) {
+  const p = planOf();
+  if (!keep) S.qs = S.qs.filter((q, i) => q.trim() || i === 0);
+  while (S.qs.length < p.q) S.qs.push('');
+  $('pqs').innerHTML = S.qs.map((q, i) => `<div class="q"><div class="qtag${i >= p.q ? ' x' : ''}">${i < p.q ? (hi() ? `प्रश्न ${i + 1} · आपके प्लान में शामिल` : `Question ${i + 1} · included in your plan`) : (hi() ? `अतिरिक्त प्रश्न · +₹${ADD.extraQ}` : `Extra question · +₹${ADD.extraQ}`)}</div><textarea data-pi="${i}" maxlength="600" placeholder="${i === 0 ? '' : i < p.q ? (hi() ? 'एक और प्रश्न पूछें (शामिल, वैकल्पिक)' : 'Ask another question (included, optional)') : (hi() ? 'आपका अतिरिक्त प्रश्न' : 'Your extra question')}">${esc(q)}</textarea>${i >= p.q ? `<button class="rm" type="button" data-prm="${i}" style="top:26px" aria-label="Remove">✕</button>` : ''}</div>`).join('');
+}
+$('pqs').oninput = e => { const i = e.target.dataset.pi; if (i == null) return; S.qs[+i] = e.target.value; renderAddons(); save(); };
+$('pqs').onclick = e => { const r = e.target.dataset.prm; if (r) { S.qs.splice(+r, 1); renderPlanQs(true); renderAddons(); save(); } };
+function focusQ(i) { const el = $('pqs').querySelector(`[data-pi="${i}"]`); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => el.focus({ preventScroll: true }), 300); } }
+function addExtra() {
+  const p = planOf(); while (S.qs.length < p.q) S.qs.push('');
+  const free = S.qs.findIndex((q, i) => i < p.q && !q.trim());
+  if (free >= 0) { renderPlanQs(true); toast(t('tFree', { n: free + 1 })); return focusQ(free); }
+  if (extraOf() >= ADD.maxExtra) return toast(t('tMaxX', { n: ADD.maxExtra }));
+  S.qs.push(''); renderPlanQs(true); renderAddons(); focusQ(S.qs.length - 1); save();
+}
+function removeExtra() { if (!extraOf()) return; S.qs.pop(); renderPlanQs(true); renderAddons(); save(); }
+function renderAddons() {
+  const p = planOf(), ex = extraOf(), na = noAdd(p), H = hi();
+  $('addons').innerHTML = na ? `<p style="color:var(--mut);font-size:.88rem;margin-bottom:8px">${H ? 'इस प्लान के साथ अतिरिक्त सेवाएँ नहीं हैं।' : 'No add-ons with this plan.'}</p>`
+    : `<div class="xq"><div class="tx"><b>➕ ${H ? 'और प्रश्न पूछें' : 'Ask more questions'}</b><small>₹${ADD.extraQ} ${H ? 'प्रति प्रश्न' : 'each'} (<s>₹${ADD.extraQMrp}</s>) · ${H ? `प्लान से ${ADD.maxExtra} तक अधिक` : `up to ${ADD.maxExtra} more than your plan`}</small></div><div class="stp"><button type="button" id="xMinus" aria-label="−"${ex ? '' : ' disabled'}>−</button><span id="xN">${ex}</span><button type="button" class="plus" id="xPlus" aria-label="+"${ex >= ADD.maxExtra ? ' disabled' : ''}>+</button></div></div>`
+      + `<label class="ao"><span><b>📅 ${H ? '2027 का वार्षिक फल' : '2027 Year Forecast'}</b><small>${H ? 'करियर, धन, रिश्ते और स्वास्थ्य पर तिमाही-वार मार्गदर्शन' : 'Quarter-by-quarter guide for career, money, relationships and health'} · <s>₹${ADD.forecastMrp}</s> ₹${ADD.forecast}</small></span><input type="checkbox" id="fc"${S.forecast ? ' checked' : ''}></label>`;
+  $('tot').textContent = `₹${totalOf()}`;
+  $('totBrk').textContent = [`${pT(p)} ₹${p.price}`, ex ? (H ? `${ex} अतिरिक्त × ₹${ADD.extraQ}` : `${ex} extra × ₹${ADD.extraQ}`) : '', S.forecast && !na ? (H ? `वार्षिक फल ₹${ADD.forecast}` : `forecast ₹${ADD.forecast}`) : ''].filter(Boolean).join(' + ');
+  const n = nQ();
+  $('rec').textContent = isMuh() ? '' : S.topic === 'partner' ? (H ? '✓ आपके लिए सुझाव: आपने किसी व्यक्ति के बारे में पूछा' : '✓ Suggested for you: you asked about a person') : (H ? `✓ आपके ${n} प्रश्नों के अनुसार सुझाया गया। आप बदल सकते हैं।` : `✓ Suggested from your ${n} question${n > 1 ? 's' : ''}. You can change it.`);
+}
+$('addons').onclick = e => { if (e.target.closest('#xPlus')) addExtra(); else if (e.target.closest('#xMinus')) removeExtra(); };
+$('addons').onchange = e => { if (e.target.id === 'fc') { S.forecast = e.target.checked; renderAddons(); save(); } };
+$('plans').onchange = e => { S.plan = e.target.value; renderPlans(); save(); };
+$('lang').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.lang = b.dataset.v; [...$('lang').children].forEach(x => x.classList.toggle('on', x === b)); save(); };
+['mEvent', 'mFrom', 'mTo', 'mCity', 'mNote'].forEach(id => $(id).addEventListener('input', () => { S.muh = { event: $('mEvent').value, from: $('mFrom').value, to: $('mTo').value, city: $('mCity').value.trim(), note: $('mNote').value.trim() }; save(); }));
+$('goPlan').onclick = () => {
+  const p = planOf();
+  if (isMuh()) {
+    const m = S.muh = { event: $('mEvent').value, from: $('mFrom').value, to: $('mTo').value, city: $('mCity').value.trim(), note: $('mNote').value.trim() };
+    if (!m.from || !m.to) return toast(t('tMuhDates')), $('mFrom').focus();
+    if (m.to < m.from) return toast(t('tMuhOrder')), $('mTo').focus();
+    if ((Date.parse(m.to) - Date.parse(m.from)) / 864e5 > 45) return toast(t('tMuh45')), $('mTo').focus();
+    if (m.city.length < 2) return toast(t('tMuhCity')), $('mCity').focus();
+    S.qs = [m.note || 'Muhurat for ' + MEV[m.event][0]];
+  } else {
+    if (!S.qs[0].trim()) return toast(t('tQ')), focusQ(0);
+    const empty = S.qs.findIndex((q, i) => i >= p.q && !q.trim()); if (empty >= 0) return toast(t('tEmptyX')), focusQ(empty);
+    if (extraOf() > ADD.maxExtra) return toast(t('tTooMany'));
+    S.qs = S.qs.filter(q => q.trim());
+  }
+  if (!S.oid) { const d = new Date(); S.oid = `ND${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('')}`; }
+  next();
+};
+
+/* ---------------- 7. pay (QR + save to gallery) ---------------- */
+let qrUrl = '';
+function payFor() { const p = planOf(), ex = extraOf(), H = hi(); return pT(p) + (ex ? (H ? ` + ${ex} अतिरिक्त प्रश्न` : ` + ${ex} extra question${ex > 1 ? 's' : ''}`) : '') + (S.forecast && !noAdd(p) ? (H ? ' + 2027 वार्षिक फल' : ' + 2027 forecast') : ''); }
+async function renderPay() {
+  const amt = totalOf(); $('payAmt').textContent = `₹${amt}`; $('payAmt2').textContent = `₹${amt}`; $('payFor').textContent = payFor();
+  $('qrImg').removeAttribute('src');
+  try { await loadPay(); } catch (e) { return toast(e.message || t('tPayLoad')); }
+  $('upiId').textContent = CONFIG.UPI_ID;
+  const upi = `upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.PAYEE_NAME || CONFIG.BUSINESS_NAME)}&am=${amt.toFixed(2)}&cu=INR&tn=${encodeURIComponent(S.oid)}`;
+  try {
+    const q = qrcode(0, 'M'); q.addData(upi); q.make();
+    const n = q.getModuleCount(), cell = 10, pad = 40, top = 90, bottom = 150, W = n * cell + pad * 2, Hh = n * cell + top + bottom;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = Hh; const x = cv.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, Hh); x.fillStyle = '#160f38'; x.fillRect(0, 0, W, 64);
+    x.fillStyle = '#ffc35a'; x.font = 'bold 30px sans-serif'; x.textAlign = 'center'; x.fillText(CONFIG.BUSINESS_NAME.toUpperCase(), W / 2, 43);
+    x.fillStyle = '#111'; for (let r = 0; r < n; r++) for (let c2 = 0; c2 < n; c2++) if (q.isDark(r, c2)) x.fillRect(pad + c2 * cell, top + r * cell, cell, cell);
+    x.font = 'bold 44px sans-serif'; x.fillText(`₹${amt}`, W / 2, top + n * cell + 58);
+    x.font = '22px sans-serif'; x.fillStyle = '#555'; x.fillText(`${CONFIG.UPI_ID} · ${S.oid}`, W / 2, top + n * cell + 96);
+    x.fillText('Scan with GPay · PhonePe · Paytm · BHIM', W / 2, top + n * cell + 128);
+    qrUrl = cv.toDataURL('image/png'); $('qrImg').src = qrUrl;
+  } catch (e) { $('qrImg').alt = 'QR could not be drawn. Pay to the UPI ID shown.'; }
+}
+$('copyUpi').onclick = () => copyText(CONFIG.UPI_ID || '');
+$('saveQr').onclick = async () => {
+  if (!qrUrl) return;
+  const name = `NakshatraDarpan-UPI-${totalOf()}-${S.oid}.png`;
+  try {
+    const blob = await (await fetch(qrUrl)).blob(), file = new File([blob], name, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'UPI QR' }); return toast(t('tSaved')); }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { const a = document.createElement('a'); a.href = qrUrl; a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast(t('tSaved')); } catch (e) { toast(t('tSaveFail')); }
+};
+$('goPay').onclick = next;
+
+/* ---------------- 8. proof ---------------- */
+$('drop').onclick = () => $('shot').click();
+$('shot').onchange = () => { const f = $('shot').files[0]; if (!f) return; shotFile = f; const u = URL.createObjectURL(f); $('drop').classList.add('has'); $('drop').innerHTML = `✓ <b>${t('shotAdded')}</b><br><img src="${u}" alt="">`; };
+$('noProof').onchange = () => { $('payerBox').classList.toggle('hide', !$('noProof').checked); if ($('noProof').checked) $('payer').focus(); };
+$('helpLink').onclick = e => {
+  e.preventDefault(); $('helpBox').classList.toggle('hide');
+  const msg = `Hello, I paid ₹${totalOf()} for order ${S.oid} (${payFor()}) but could not finish on the website. My email: ${S.email}. I am attaching the payment screenshot.`;
+  $('helpBtns').innerHTML = (CONFIG.WHATSAPP ? `<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(CONFIG.WHATSAPP)}?text=${encodeURIComponent(msg)}">WhatsApp</a>` : '')
+    + (CONFIG.SUPPORT_EMAIL ? `<a class="btn sm" href="mailto:${CONFIG.SUPPORT_EMAIL}?subject=${encodeURIComponent('Payment for order ' + S.oid)}&body=${encodeURIComponent(msg)}">Email</a><span class="note" style="margin:0">${esc(CONFIG.SUPPORT_EMAIL)} · ${t('orderId')} <b>${esc(S.oid)}</b></span>` : '');
+};
+$('goSubmit').onclick = async () => {
+  const utr = $('utr').value.trim().replace(/\s+/g, ''), np = $('noProof').checked, payer = $('payer').value.trim();
+  if (!shotFile && !utr && !np) return toast(t('tProof'));
+  if (utr && !/^[A-Za-z0-9]{6,24}$/.test(utr)) return toast(t('tUtr')), $('utr').focus();
+  if (np && !shotFile && !utr && !payer) return toast(t('tPayer')), $('payer').focus();
+  const p = planOf(), btn = $('goSubmit'), label = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<span class="spin"></span> ${t('submitting')}`;
+  try {
+    const b = me(), id = S.oid, qs = S.qs.filter(q => q.trim()), extraQ = noAdd(p) ? 0 : Math.max(0, qs.length - p.q);
+    const shot = shotFile ? await shrinkShot(shotFile) : '';
+    const payload = { id, planId: p.id, price: p.price + extraQ * ADD.extraQ + (S.forecast && !noAdd(p) ? ADD.forecast : 0), extraQ, forecast: !noAdd(p) && S.forecast, email: S.email, lang: S.lang || S.ui || 'en', birth: b, utr, shot, lid: S.lid || undefined,
+      muh: isMuh() ? { event: S.muh.event, from: S.muh.from, to: S.muh.to, city: S.muh.city } : null, partner: S.topic === 'partner' && S.partner.place ? them() : null };
+    if (np && !shot && !utr) { payload.paidNoProof = true; payload.payerName = payer; } else if (payer) payload.payerName = payer;
+    if (CONFIG.SEAL_KEY) { try { payload.sealed = await seal(JSON.stringify({ qs }), id); } catch (e) { console.error(e); payload.qs = qs; } } else payload.qs = qs;
+    await api('create', payload); track('order');
+    try { sessionStorage.setItem('nd_ord', JSON.stringify({ id, email: S.email })); } catch (e) {}
+    const c = castBirth(b);
+    $('doneSub').innerHTML = `${hi() ? 'ऑर्डर' : 'Order'} <b>${esc(id)}</b> · ${esc(payFor())} · ₹${payload.price}`;
+    $('doneEm').textContent = hi() ? `${S.email} पर` : `to ${S.email}`;
+    $('spamTx').innerHTML = t('spam', { e: esc(S.email) });
+    $('doneFacts').innerHTML = factsHTML(c, b); $('doneFlags').innerHTML = flagsHTML(c, b, false);
+    $('doneOv').innerHTML = ovHTML(c, b, $('doneOv'));
+    try { $('doneChart').innerHTML = chartDetailsHTML(c, b, 'questions'); } catch (e) { console.error(e); }
+    placed = true; try { localStorage.removeItem('nd_flow'); } catch (e) {}
+    next();
+  } catch (e) { toast(e.message || t('tSubmitFail')); }
+  finally { btn.disabled = false; btn.innerHTML = label; }
+};
+$('toReport').onclick = () => { try { const o = JSON.parse(sessionStorage.getItem('nd_ord') || 'null'); if (o) { $('tId').value = o.id; $('tEmail').value = o.email; } } catch (e) {} };
+function startFresh() { placed = true; try { localStorage.removeItem('nd_flow'); } catch (e) {} location.hash = ''; location.reload(); }
+$('restart').onclick = startFresh;
+
+/* ---------------- start / restore ---------------- */
+$('nm').value = S.name; if (S.gender) [...$('gender').children].forEach(x => x.classList.toggle('on', x.dataset.v === S.gender));
+$('dob').value = S.dob; $('tob').value = S.tobU ? '' : S.tob; $('tobU').checked = S.tobU; $('tob').disabled = S.tobU;
+if (S.place) { $('pob').value = `${S.place.name}, ${S.place.region}`; $('picked').style.display = 'block'; $('picked').textContent = `✓ ${S.place.name}`; }
+$('pNm').value = S.partner.name; $('pDob').value = S.partner.dob; $('pTob').value = S.partner.tobU ? '' : S.partner.tob; $('pTobU').checked = S.partner.tobU;
+if (S.partner.place) { $('pPob').value = `${S.partner.place.name}, ${S.partner.place.region}`; $('pPicked').style.display = 'block'; $('pPicked').textContent = `✓ ${S.partner.place.name}`; }
+$('em').value = S.email;
+history.replaceState({ ...(history.state || {}), wz: 'ask' }, '');
+let savedUi = ''; try { savedUi = localStorage.getItem('nd_ui') || ''; } catch (e) {}
+if (!S.ui && savedUi) S.ui = savedUi;
+L = S.ui === 'hi' ? 1 : 0; applyLang(); show('ask', false);
+if (!S.ui && !location.hash.match(/^#(admin|report|feedback)/)) $('langPop').classList.remove('hide');
+else if (S.qs[0] && S.name) toast(t('tBack'));
 
 /* ---------------- which screen: home, #report, #admin ---------------- */
 function route() {
@@ -1736,19 +2292,6 @@ function route() {
 }
 window.addEventListener('hashchange', route); route(); track('visit');
 
-$('remember').addEventListener('change', () => { if (!$('remember').checked) forget('jy_last', 'jy_contact'); });
-$('clearAll').addEventListener('click', () => {
-  ['nm', 'dob', 'tob', 'pob', 'cEmail', 'utr', 'mLat', 'mLon'].forEach(id => $(id).value = '');
-  $('gd').value = 'Male'; $('tobU').checked = false; $('tob').disabled = false; $('remember').checked = false; $('cLang').value = 'en';
-  pPlace = null; place = null; chart = null; birth = null; plan = null; order = null; $('qBox').innerHTML = ''; $('addons').classList.add('hide'); $('fcast').checked = false; syncPh(); forget('jy_last', 'jy_contact');
-  $('coordLine').innerHTML = '<span>Coordinates fill in automatically when you pick a place.</span>';
-  ['chartCard', 'askCard', 'payCard', 'doneCard'].forEach(id => $(id).classList.add('hide')); $('emptyCard').classList.remove('hide');
-  window.scrollTo({ top: 0, behavior: 'smooth' }); toast('All details cleared from this device');
-});
-/* restore last birth details */
-const lb = store.get('jy_last', null);
-if (lb && lb.birth) { $('remember').checked = true; const b = lb.birth; $('nm').value = b.name; $('gd').value = b.gender; $('dob').value = b.dob; $('tob').value = b.tob; $('tobU').checked = b.tobUnknown; $('tob').disabled = b.tobUnknown; if (lb.place) setPlace(lb.place); $('pob').value = b.placeLabel; }
-syncPh();
 }
 </script>
 </body>
