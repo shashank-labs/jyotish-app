@@ -494,6 +494,14 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
   body.mode-admin{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 }
 
+#wz .qprice{margin:12px 0 2px;padding:10px 14px;border-radius:12px;background:rgba(255,195,90,.08);border:1px solid rgba(255,195,90,.28);font-size:.95rem;line-height:1.45}
+#wz .qprice:empty{display:none}
+#wz .qprice b{color:var(--gold2)}
+#wz .qprice .brk{color:var(--mut);font-size:.85rem}
+#wz .qprice .bv{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:99px;background:rgba(95,211,154,.15);color:#9ff0c4;font-size:.75rem;font-weight:700}
+#wz .qprice small{display:block;color:var(--mut);font-size:.8rem;margin-top:3px}
+#wz .qprice small.nd{color:#ffd27a}
+
 </style>
 </head>
 <body>
@@ -513,6 +521,7 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
     <button type="button" class="link hide" id="mOff" style="margin:-6px 0 10px;padding:0"></button>
     <div id="qArea">
       <div class="qlist" id="qlist"></div>
+      <div class="qprice" id="qPrice" aria-live="polite"></div>
       <div class="tryq" id="tryQ"></div>
       <button class="link" type="button" id="addQ" data-i="addQ"></button>
     </div>
@@ -1672,7 +1681,7 @@ async function paintLeads() {
       <div class="note" style="margin:4px 0 0">${l.mailedAt ? `✉️ You emailed them ${when(l.mailedAt)}${l.mails > 1 ? ` (${l.mails} emails)` : ''}` : l.nudgedAt ? `✉️ Automatic reminder sent ${when(l.nudgedAt)}` : '⏳ Automatic reminder goes out about an hour after they stop'}</div>
       <div style="margin-top:6px;font-size:14px">Topic: <b>${esc(TOPN[l.topic] || l.topic || '—')}</b> · Stopped at: <b>${esc(LSTEP[l.step] || l.step)}</b>${l.amount ? ` · ₹${l.amount} (${esc(l.plan)})` : ''}</div>
       <div class="comp hide" style="margin-top:10px"><div class="f"><label>Subject</label><input data-cs value="${esc(hiL ? `${first} जी, आपका प्रश्न अधूरा रह गया` : `${first}, your question is still waiting`)}"></div><div class="f"><label>Message (sent from your business email, in ${hiL ? 'Hindi' : 'English'})</label><textarea data-cm rows="9">${esc(msg)}</textarea></div><div class="btns"><button class="btn sm pri" data-lact="send">Send email</button><button class="btn sm" data-lact="close">Cancel</button></div></div>
-      <div class="btns" style="margin-top:10px"><button class="btn sm pri" data-lact="nudge">✉️ Send reminder email</button><button class="btn sm" data-lact="compose">Write my own email</button><button class="btn sm" data-lact="copy" data-v="${esc(l.email)}">Copy email</button><button class="btn sm" data-lact="dismiss">Remove</button></div></div>`;
+      <div class="btns" style="margin-top:10px"><button class="btn sm pri" data-lact="nudge">${l.nudgedAt || l.mailedAt ? '✉️ Send reminder again' : '✉️ Send reminder email'}</button><button class="btn sm" data-lact="compose">Write my own email</button><button class="btn sm" data-lact="copy" data-v="${esc(l.email)}">Copy email</button><button class="btn sm" data-lact="dismiss">Remove</button></div></div>`;
   }).join('') : '<p class="note">Nobody here right now.</p>');
 }
 $('aList').addEventListener('click', async e => {
@@ -1681,8 +1690,12 @@ $('aList').addEventListener('click', async e => {
   const card = b.closest('[data-lid]'), comp = card && card.querySelector('.comp');
   if (b.dataset.lact === 'nudge') {
     b.disabled = true; b.textContent = 'Sending…';
-    try { const r = await api('adminLeadNudge', { lid: card.dataset.lid }, true); const l = leadsList.find(x => x.lid === card.dataset.lid); if (l) { l.mailedAt = r.mailedAt; l.mails = (l.mails || 0) + 1; } toast('Reminder email sent'); paintLeads(); }
-    catch (err) { toast(err.message); b.disabled = false; b.textContent = '✉️ Send reminder email'; }
+    try { const r = await api('adminLeadNudge', { lid: card.dataset.lid, force: b.dataset.force === '1' }, true); const l = leadsList.find(x => x.lid === card.dataset.lid); if (l) { l.mailedAt = r.mailedAt; l.mails = (l.mails || 0) + 1; } toast('Reminder email sent'); paintLeads(); }
+    catch (err) {
+      b.disabled = false;
+      if (/^ALREADY_SENT/.test(err.message)) { toast(err.message.replace(/^ALREADY_SENT:\s*/, '')); b.dataset.force = '1'; b.textContent = '⚠️ Send again anyway'; return; }
+      toast(err.message); b.textContent = '✉️ Send reminder email';
+    }
     return;
   }
   if (b.dataset.lact === 'compose') { comp.classList.remove('hide'); b.classList.add('hide'); comp.querySelector('textarea').focus(); return; }
@@ -1846,11 +1859,11 @@ const TX = {
   askHm: ['Marriage match (Kundli Milan)', 'विवाह मिलान (कुंडली मिलान)'], askSubm: ["Write your question about this person. You'll add their birth details right after yours.", 'इस व्यक्ति के बारे में अपना प्रश्न लिखें। उनका जन्म विवरण आप अपने विवरण के ठीक बाद भरेंगे।'],
   askHu: ['Find a shubh muhurat', 'शुभ मुहूर्त निकालें'], askSubu: ['Tell us your birth details first. You will choose the event and dates on the plan step.', 'पहले अपना जन्म विवरण दें। कार्यक्रम और तिथियाँ आप प्लान वाले चरण में चुनेंगे।'],
   mBackQ: ['← Ask a different question instead', '← इसके बजाय कोई और प्रश्न पूछें'], pGender: ['Their gender', 'उनका लिंग'], tPGender: ['Please choose their gender', 'कृपया उनका लिंग चुनें'],
-  mMatch: ['Check marriage match with someone', 'किसी के साथ विवाह मिलान देखें'], mMatchS: ['Kundli Milan: 36 gunas, Mangal dosha and timing', 'कुंडली मिलान: 36 गुण, मंगल दोष और समय'],
-  mMuh: ['Find a shubh muhurat', 'शुभ मुहूर्त निकालें'], mMuhS: ['Best date and time for marriage, griha pravesh, vehicle…', 'विवाह, गृह प्रवेश, वाहन आदि के लिए शुभ तिथि और समय'],
+  mMatch: ['Check marriage match with someone', 'किसी के साथ विवाह मिलान देखें'], mMatchS: ['Kundli Milan: 36 gunas, Mangal dosha and timing · ₹51', 'कुंडली मिलान: 36 गुण, मंगल दोष और समय · ₹51'],
+  mMuh: ['Find a shubh muhurat', 'शुभ मुहूर्त निकालें'], mMuhS: ['Best date and time for marriage, griha pravesh, vehicle… · ₹51', 'विवाह, गृह प्रवेश, वाहन आदि के लिए शुभ तिथि और समय · ₹51'],
   mbMatch: ['❤️ Marriage match: write your question about this person below.', '❤️ विवाह मिलान: इस व्यक्ति के बारे में अपना प्रश्न नीचे लिखें।'],
   mbMuh: ['🪔 Shubh muhurat: you will choose the event and dates on the plan step.', '🪔 शुभ मुहूर्त: कार्यक्रम और तिथियाँ आप प्लान वाले चरण में चुनेंगे।'],
-  mbOff: ['Cancel', 'हटाएँ'], already: ['Already ordered?', 'पहले ऑर्डर किया है?'], checkMy: ['Check my report', 'मेरी रिपोर्ट देखें'],
+  mbOff: ['Cancel', 'हटाएँ'], payLast: ['You pay only at the last step. No hidden charges.', 'भुगतान सबसे आखिरी चरण में। कोई छुपा शुल्क नहीं।'], already: ['Already ordered?', 'पहले ऑर्डर किया है?'], checkMy: ['Check my report', 'मेरी रिपोर्ट देखें'],
   tryL: ['Try:', 'जैसे:'], ltTx: ['You can change the language here anytime', 'भाषा यहाँ कभी भी बदल सकते हैं'], ltOk: ['Got it', 'ठीक है'],
   muhAsk: ['You will choose the event and dates on the plan step.', 'कार्यक्रम और तिथियाँ आप प्लान वाले चरण में चुनेंगे।'],
   muhPlan: ['Muhurat (auspicious date & time)', 'मुहूर्त (शुभ तिथि और समय)'],
@@ -1999,17 +2012,35 @@ function renderTopics() {
   $('mOff').classList.toggle('hide', !m); $('mOff').textContent = t('mBackQ');
   $('tryQ').innerHTML = m ? '' : `<span class="tl0">${t('tryL')}</span>` + TRY[S.ui === 'hi' ? 'hi' : 'en'].map(q => `<button type="button" data-try="${esc(q)}">${esc(q)}</button>`).join('');
 }
+function bestFor(n) {
+  let best = null;
+  for (const id of ['q1', 'q3']) { const p = PLANS.find(x => x.id === id); if (!p) continue; const ex = Math.max(0, n - p.q); if (ex > ADD.maxExtra) continue;
+    const tot = p.price + ex * ADD.extraQ; if (!best || tot < best.tot || (tot === best.tot && p.q > best.p.q)) best = { p, ex, tot }; }
+  return best;
+}
+function renderPrice() {
+  const el = $('qPrice'); if (!el) return; const H = hi();
+  if (S.topic === 'partner') { const m = PLANS.find(x => x.id === 'match'); el.innerHTML = `<b>${H ? 'विवाह मिलान' : 'Marriage match'} · ₹${m ? m.price : 51}</b><small>${t('payLast')}</small>`; return; }
+  const n = Math.max(1, S.qs.filter(q => q.trim()).length), b = bestFor(n); if (!b) { el.innerHTML = ''; return; }
+  const qw = H ? `${n} प्रश्न` : `${n} question${n > 1 ? 's' : ''}`;
+  const brk = b.ex ? ` <span class="brk">(₹${b.p.price} + ${b.ex > 1 ? b.ex + ' × ' : ''}₹${ADD.extraQ} ${H ? 'अतिरिक्त' : 'extra'})</span>` : '';
+  const tag = b.p.id === 'q3' && !b.ex ? ` <span class="bv">${H ? 'सबसे किफ़ायती' : 'best value'}</span>` : '';
+  let nudge = '';
+  if (n === 2) { const q3 = PLANS.find(x => x.id === 'q3'); const d = q3 ? q3.price - b.tot : 0; if (q3 && d > 0) nudge = `<small class="nd">${H ? `सिर्फ़ ₹${d} और में तीसरा प्रश्न भी पूछें` : `Add a 3rd question for just ₹${d} more`}</small>`; }
+  el.innerHTML = `<b>${qw} · ₹${b.tot}</b>${brk}${tag}${nudge}<small>${t('payLast')}</small>`;
+}
 function renderQs() {
   const mu = S.topic === 'muhurat';
   $('qArea').classList.toggle('hide', mu);
   const ph = S.topic === 'partner' ? TOPICS.find(x => x.id === 'partner').q[L] : (hi() ? 'अपना प्रश्न यहाँ लिखें…' : 'Type your question here…');
   $('qlist').innerHTML = S.qs.map((q, i) => `<div class="q"><textarea data-i2="${i}" id="q${i}" maxlength="600" placeholder="${esc(i === 0 ? ph : hi() ? 'एक और प्रश्न (वैकल्पिक)' : 'Another question (optional)')}">${esc(q)}</textarea>${i ? `<button class="rm" type="button" data-rm="${i}" aria-label="Remove">✕</button>` : ''}</div>`).join('');
   $('addQ').classList.toggle('hide', mu || S.qs.length >= 5 || S.topic === 'partner');
+  renderPrice();
 }
 document.querySelectorAll('#wz .mode').forEach(b => b.onclick = () => { S.topic = S.topic === b.dataset.m ? null : b.dataset.m; S.plan = null; if (S.topic === 'partner') S.qs = S.qs.slice(0, 1); renderTopics(); renderQs(); show('ask', false); window.scrollTo({ top: 0, behavior: 'smooth' }); if (S.topic === 'partner') setTimeout(() => $('q0').focus(), 250); save(); });
 $('mOff').onclick = () => { S.topic = null; S.plan = null; renderTopics(); renderQs(); show('ask', false); save(); };
 $('tryQ').onclick = e => { const b = e.target.closest('[data-try]'); if (!b) return; const i = S.qs.findIndex(q => !q.trim()); if (i >= 0) S.qs[i] = b.dataset.try; else if (S.qs.length < 5) S.qs.push(b.dataset.try); renderQs(); save(); };
-$('qlist').oninput = e => { const i = e.target.dataset.i2; if (i != null) { S.qs[+i] = e.target.value; save(); } };
+$('qlist').oninput = e => { const i = e.target.dataset.i2; if (i != null) { S.qs[+i] = e.target.value; save(); renderPrice(); } };
 $('qlist').onclick = e => { const r = e.target.dataset.rm; if (r) { S.qs.splice(+r, 1); renderQs(); save(); } };
 $('addQ').onclick = () => { S.qs.push(''); renderQs(); $('q' + (S.qs.length - 1)).focus(); };
 $('goAsk').onclick = () => {
@@ -2186,7 +2217,7 @@ $('goPeek').onclick = next;
 const nQ = () => S.qs.filter(q => q.trim()).length;
 const planOf = () => PLANS.find(x => x.id === S.plan);
 const isMuh = () => S.topic === 'muhurat';
-function recPlan() { if (isMuh()) return 'muh'; if (S.topic === 'partner') return 'match'; return nQ() >= 2 ? 'q3' : 'q1'; }
+function recPlan() { if (isMuh()) return 'muh'; if (S.topic === 'partner') return 'match'; const b = bestFor(Math.max(1, nQ())); return b ? b.p.id : 'q1'; }
 const noAdd = p => p.id === 'match' || p.id === 'muh';
 const extraOf = () => { const p = planOf(); return p && !noAdd(p) ? Math.max(0, S.qs.length - p.q) : 0; };
 const totalOf = () => { const p = planOf(); return p ? p.price + extraOf() * ADD.extraQ + (S.forecast && !noAdd(p) ? ADD.forecast : 0) : 0; };
