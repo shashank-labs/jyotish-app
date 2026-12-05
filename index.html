@@ -24,10 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
 <style>
 /* VOICE: a dignified pandit's desk at night — calm, precise, devotional, never salesy
    IDEA: the hand-drawn janam patrika — a ruled kundli square with gold ink on deep indigo paper
@@ -472,6 +470,29 @@ body.mode-admin #wz,body.mode-track #wz,body.mode-fb #wz{display:none}
 body.wz-in #testi{display:none!important}
 #wz .screen[data-s=ask]{min-height:0}
 #wz .screen[data-s=ask] .spacer{min-height:8px;flex:0}
+
+/* ---- sticky Continue: stays above the keyboard / bottom edge ---- */
+#wz .go{position:sticky;bottom:12px;z-index:5;box-shadow:0 8px 24px rgba(255,160,60,.3),0 0 0 10px rgba(18,10,38,.9)}
+#wz .go:disabled{box-shadow:0 0 0 10px rgba(18,10,38,.9)}
+#wz{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+#wz input,#wz select,#wz textarea{font-size:16px}
+
+/* ---- admin on phones ---- */
+body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:16px}
+@media (max-width:640px){
+  body.mode-admin .atabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;position:sticky;top:0;z-index:30;background:rgba(24,15,50,.96);backdrop-filter:blur(6px);margin:0 0 8px;padding:8px;border-radius:16px;border:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  body.mode-admin .atabs::-webkit-scrollbar{display:none}
+  body.mode-admin .atabs button{flex:0 0 auto;white-space:nowrap;min-height:44px;padding:8px 16px}
+  body.mode-admin .ord{padding:14px 12px}
+  body.mode-admin .ord .top{flex-direction:column;gap:4px}
+  body.mode-admin .ord .btns{gap:8px}
+  body.mode-admin .ord .btns .btn,body.mode-admin .ord .btns .btn.sm{flex:1 1 calc(50% - 8px);min-height:46px;font-size:14px}
+  body.mode-admin .ord .btns .btn.pri{flex:1 1 100%}
+  body.mode-admin .ord textarea,body.mode-admin .ord input{width:100%}
+  body.mode-admin .fbi{overflow-x:auto}
+  body.mode-admin .shot,body.mode-admin .ord img{max-width:100%;height:auto}
+  body.mode-admin{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
 
 </style>
 </head>
@@ -1526,14 +1547,17 @@ const when = ms => new Date(ms).toLocaleString('en-IN', { timeZone: 'Asia/Kolkat
 const SLAB = { pending: ['Needs review', 'warn'], approved: ['Approved · queued', 'ok'], generating: ['Writing report…', 'ok'], ready: ['Report sent', 'ok'], failed: ['Failed', 'bad'], rejected: ['Rejected', 'bad'] };
 const TABS = { review: o => o.status === 'pending', work: o => ['approved', 'generating', 'failed'].includes(o.status), done: o => ['ready', 'rejected'].includes(o.status) };
 function aShow(which, msg) { $('aLogin').classList.toggle('hide', which !== 'login'); $('aMain').classList.toggle('hide', which !== 'main'); if (msg !== undefined) $('aMsg').textContent = msg; }
+let fbLoading = false;
+function loadFirebase() { if (fbLoading || window.firebase) return; fbLoading = true; const add = (src, cb) => { const t = document.createElement('script'); t.src = src; t.onload = cb; document.head.appendChild(t); }; add('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js', () => add('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js')); }
 function initAdmin(n = 0) {
+  loadFirebase();
   if (fbReady) return loadOrders();
-  if (!window.firebase) { if (n > 40) return aShow('login', 'Could not load Google sign-in. Check your internet and reload.'); return void setTimeout(() => initAdmin(n + 1), 250); }
+  if (!(window.firebase && firebase.auth)) { if (n > 60) return aShow('login', 'Could not load Google sign-in. Check your internet and reload.'); return void setTimeout(() => initAdmin(n + 1), 250); }
   firebase.initializeApp(CONFIG.FIREBASE); fbReady = true;
   firebase.auth().onAuthStateChanged(u => { if (!u) { clearInterval(aTimer); return aShow('login', ''); } $('aWho').textContent = `Signed in as ${u.email}`; aShow('main'); loadOrders(); clearInterval(aTimer); aTimer = setInterval(() => document.body.classList.contains('mode-admin') && !document.hidden && loadOrders(true), 30000); });
 }
 $('gSign').addEventListener('click', async () => {
-  if (!window.firebase) return toast('Still loading, try again in a moment');
+  if (!(window.firebase && firebase.auth)) return toast('Still loading, try again in a moment');
   const pr = new firebase.auth.GoogleAuthProvider();
   pr.setCustomParameters({ prompt: 'select_account' });
   $('aMsg').textContent = '';
