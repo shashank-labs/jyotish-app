@@ -1639,19 +1639,38 @@ async function paintLeads() {
   try { leadsList = (await api('adminLeads', {}, true)).items; } catch (e) { if (!leadsList) { $('aList').innerHTML = `<p class="note">${esc(e.message)}</p>`; return; } }
   $('nLeads').textContent = leadsList.length ? `(${leadsList.length})` : '';
   if (aTab !== 'leads') return;
-  $('aList').innerHTML = '<p class="note" style="margin-top:0">People who entered their email but did not place an order (kept 60 days). Their questions are not stored here.</p>' + (leadsList.length ? leadsList.map(l => {
+  $('aList').innerHTML = '<p class="note" style="margin-top:0">People who entered their email but did not place an order (kept 60 days). Each gets one automatic “you\'re almost there” email, in their language. Their questions are not stored here.</p>' + (leadsList.length ? leadsList.map(l => {
     const first = String(l.name || '').split(' ')[0], hiL = l.lang === 'hi';
     const msg = hiL ? `नमस्ते ${first} जी 🙏\n\nआपने Nakshatra Darpan पर अपनी कुंडली देखी थी, पर ऑर्डर पूरा नहीं हुआ। अगर कोई परेशानी आई हो या कोई सवाल हो, तो बस इस ईमेल का जवाब दें, हम मदद करेंगे।\n\nदोबारा शुरू करें: ${location.origin}${location.pathname}\n\nधन्यवाद,\nNakshatra Darpan`
       : `Namaste ${first} 🙏\n\nYou looked at your chart on Nakshatra Darpan but the order wasn't completed. If something went wrong or you have a question, just reply to this email and we'll help.\n\nContinue here: ${location.origin}${location.pathname}\n\nThank you,\nNakshatra Darpan`;
     return `<div class="fbi" data-lid="${esc(l.lid)}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="color:var(--gold2)">${esc(l.name || '—')}</b><span class="note" style="margin:0">${when(l.updatedAt)}</span></div>
       <div class="note" style="margin:4px 0 0">${esc(l.email)} · ${hiL ? 'Hindi' : 'English'}${l.orderedBefore ? ' · <b>has ordered before</b>' : ''}</div>
+      <div class="note" style="margin:4px 0 0">${l.mailedAt ? `✉️ You emailed them ${when(l.mailedAt)}${l.mails > 1 ? ` (${l.mails} emails)` : ''}` : l.nudgedAt ? `✉️ Automatic reminder sent ${when(l.nudgedAt)}` : '⏳ Automatic reminder goes out about an hour after they stop'}</div>
       <div style="margin-top:6px;font-size:14px">Topic: <b>${esc(TOPN[l.topic] || l.topic || '—')}</b> · Stopped at: <b>${esc(LSTEP[l.step] || l.step)}</b>${l.amount ? ` · ₹${l.amount} (${esc(l.plan)})` : ''}</div>
-      <div class="btns" style="margin-top:10px"><a class="btn sm" href="mailto:${esc(l.email)}?subject=${encodeURIComponent(hiL ? 'आपका प्रश्न अधूरा रह गया · Nakshatra Darpan' : 'Your question is still waiting · Nakshatra Darpan')}&body=${encodeURIComponent(msg)}">Email them</a><button class="btn sm" data-lact="copy" data-v="${esc(l.email)}">Copy email</button><button class="btn sm" data-lact="dismiss">Remove</button></div></div>`;
+      <div class="comp hide" style="margin-top:10px"><div class="f"><label>Subject</label><input data-cs value="${esc(hiL ? `${first} जी, आपका प्रश्न अधूरा रह गया` : `${first}, your question is still waiting`)}"></div><div class="f"><label>Message (sent from your business email, in ${hiL ? 'Hindi' : 'English'})</label><textarea data-cm rows="9">${esc(msg)}</textarea></div><div class="btns"><button class="btn sm pri" data-lact="send">Send email</button><button class="btn sm" data-lact="close">Cancel</button></div></div>
+      <div class="btns" style="margin-top:10px"><button class="btn sm pri" data-lact="nudge">✉️ Send reminder email</button><button class="btn sm" data-lact="compose">Write my own email</button><button class="btn sm" data-lact="copy" data-v="${esc(l.email)}">Copy email</button><button class="btn sm" data-lact="dismiss">Remove</button></div></div>`;
   }).join('') : '<p class="note">Nobody here right now.</p>');
 }
 $('aList').addEventListener('click', async e => {
   const b = e.target.closest('[data-lact]'); if (!b) return;
   if (b.dataset.lact === 'copy') return copyText(b.dataset.v);
+  const card = b.closest('[data-lid]'), comp = card && card.querySelector('.comp');
+  if (b.dataset.lact === 'nudge') {
+    b.disabled = true; b.textContent = 'Sending…';
+    try { const r = await api('adminLeadNudge', { lid: card.dataset.lid }, true); const l = leadsList.find(x => x.lid === card.dataset.lid); if (l) { l.mailedAt = r.mailedAt; l.mails = (l.mails || 0) + 1; } toast('Reminder email sent'); paintLeads(); }
+    catch (err) { toast(err.message); b.disabled = false; b.textContent = '✉️ Send reminder email'; }
+    return;
+  }
+  if (b.dataset.lact === 'compose') { comp.classList.remove('hide'); b.classList.add('hide'); comp.querySelector('textarea').focus(); return; }
+  if (b.dataset.lact === 'close') { comp.classList.add('hide'); card.querySelector('[data-lact="compose"]').classList.remove('hide'); return; }
+  if (b.dataset.lact === 'send') {
+    const subject = comp.querySelector('[data-cs]').value.trim(), message = comp.querySelector('[data-cm]').value.trim();
+    if (!subject || !message) return toast('Write a subject and a message');
+    b.disabled = true; b.textContent = 'Sending…';
+    try { const r = await api('adminLeadEmail', { lid: card.dataset.lid, subject, message }, true); const l = leadsList.find(x => x.lid === card.dataset.lid); if (l) { l.mailedAt = r.mailedAt; l.mails = (l.mails || 0) + 1; } toast('Email sent'); paintLeads(); }
+    catch (err) { toast(err.message); b.disabled = false; b.textContent = 'Send email'; }
+    return;
+  }
   b.disabled = true; try { await api('adminLeadDismiss', { lid: b.closest('[data-lid]').dataset.lid }, true); leadsList = leadsList.filter(x => x.lid !== b.closest('[data-lid]').dataset.lid); paintLeads(); } catch (err) { toast(err.message); b.disabled = false; }
 });
 
