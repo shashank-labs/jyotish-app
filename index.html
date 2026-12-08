@@ -505,6 +505,17 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
 /* admin "New order": the place list must show when it has results (old base rule hides every .sugg) */
 .sugg:not(.hide){display:block}
 
+/* Instagram help */
+#wz .wtop .ighelp{margin-left:auto;margin-right:8px;font-size:.82rem;color:var(--gold2);text-decoration:none;border:1px solid rgba(255,195,90,.35);border-radius:99px;padding:5px 11px;white-space:nowrap}
+#wz .igline{text-align:center;font-size:.88rem;color:var(--mut);margin:0 0 14px}
+#wz .igline a,.igfoot a{color:var(--gold2)}
+.igfoot{font-size:14px}
+#wz .wtop{justify-content:flex-end;gap:8px}
+#wz .wtop .back{margin-right:auto}
+#wz .wtop .ighelp{margin:0}
+#wz .wtop .ighelp{margin-left:auto!important}
+#wz .wtop .lsw{margin-left:0}
+
 </style>
 </head>
 <body>
@@ -515,7 +526,7 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
 
 <main class="wrap">
 <div id="wz">
-  <div class="wtop"><button class="back hide" id="back" type="button" data-i="back"></button><div class="lsw" id="lsw"><button type="button" data-l="en">EN</button><button type="button" data-l="hi">हिं</button></div></div>
+  <div class="wtop"><button class="back hide" id="back" type="button" data-i="back"></button><a class="ighelp" id="igTop" target="_blank" rel="noopener" href="#"><span aria-hidden="true">💬</span> <span data-i="igHelp"></span></a><div class="lsw" id="lsw"><button type="button" data-l="en">EN</button><button type="button" data-l="hi">हिं</button></div></div>
   <div id="progWrap" class="hide"><div class="prog"><i id="prog"></i></div><div class="stepn" id="stepn"></div><div id="notYou" class="hide" style="font-size:.82rem;margin:-8px 0 12px;color:var(--mut)"></div></div>
 
   <section class="screen on" data-s="ask">
@@ -672,6 +683,7 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
       </ul>
     </div>
     <div class="flag spam" style="margin-bottom:12px"><h4 data-i="spamH"></h4><p id="spamTx"></p></div>
+    <p class="igline"><span data-i="igWrong"></span> <a class="iglink" target="_blank" rel="noopener" href="#" data-i="igCta"></a></p>
     <h2 style="font-size:1.35rem;margin-top:6px" data-i="glance"></h2>
     <div class="card peek hide" id="doneX"></div>
     <div class="facts" id="doneFacts"></div>
@@ -720,6 +732,7 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
       <div class="f"><label for="tId">Order ID</label><input id="tId" autocapitalize="characters" autocomplete="off" placeholder="ND261127-AB12"></div>
     </div><div class="btns"><button class="btn pri" id="tGo">Check</button><a class="btn sm" href="#">Back to home</a></div></form>
     <div class="status hide" id="tStatus"></div>
+    <p class="note igfoot">Entered a wrong email or can't find your order? <a target="_blank" rel="noopener" href="https://ig.me/m/nakshatradarpan1008">Message us on Instagram</a> with your order ID.</p>
     <p class="note">Emails from us sometimes land in <b>Spam</b> or <b>Promotions</b>. If you find one there, mark it <b>Not spam</b> so your report reaches your inbox.</p>
   </div>
   <section class="card hide" id="reportCard" style="margin-top:16px">
@@ -745,6 +758,7 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
 
 <footer><div class="wrap">
   <p>Charts are computed in your browser with the Lahiri ayanamsa, whole-sign houses and mean Rahu. Jyotish guidance is for reflection and spiritual insight. It is not a substitute for medical, legal or financial advice.</p>
+  <p class="igfoot">Questions, wrong email or any concern? <a target="_blank" rel="noopener" href="https://ig.me/m/nakshatradarpan1008">Chat with us on Instagram @nakshatradarpan1008</a></p>
   <p><span id="bizFoot"></span></p>
 </div></footer>
 
@@ -758,6 +772,7 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
 const CONFIG = {
   BUSINESS_NAME: 'Nakshatra Darpan',
   SUPPORT_EMAIL: 'nakshatradarpan1008@gmail.com',   // shown in "Paid but not sure what to do?"
+  INSTAGRAM: 'nakshatradarpan1008',            // Instagram username for the Help / contact links
   WHATSAPP: '',                            // optional: WhatsApp number with country code, e.g. '919876543210'. Empty = no WhatsApp button
   // UPI ID and payee name are set in the Lambda (UPI_ID, UPI_NAME), not here
   SEAL_KEY: 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxQ1OM0Yaqv4ywGm4WabVE/mSZM2AoR1JXZ9OdXAoPc9KwmTB5IlHeL831rpq4hdIAWP6eEhBJyAlEqh8y7P5xNLQv8zfdNbkOIKuRmYeFU8yb7B/XURFgGcNk3Ihhrqx9aCRIVJIsYEEDgTgvE2+HGf7xcQkXO6K4o1GgjzqFtnv4pmwDiU6mCo/Tn1p8buFgqiscnxaWmLuaMPVz9+Ptz9sztdkgi4/ITWFs82npqpprrk87J5rQwdAhwrjf/X+8tARVEqwGepAkL3ECcIzuDg4fTWHwdCsY41zfj6b4zzhKLADH7iyDOHMDyqGZdXWxndRVHS6A1Sp19tY9062rwIDAQAB',                           // public key (from Report Studio → Secret questions). Empty = questions are stored unsealed
@@ -1006,8 +1021,13 @@ Rules:
 - PLAIN LANGUAGE: the reader is an ordinary person, not an astrologer. Lead with what a placement means for their personality, relationships, work, money or health in everyday words. Mention the planet/house technicalities briefly in brackets as the reason, never as a list of "X is in house N". Avoid jargon; if a Sanskrit term is needed, gloss it in a few words. Be concrete and relatable (examples of how it may show up in daily life).
 - CLEAN WRITING: write only your final, settled conclusions. Never correct yourself mid-sentence, never think aloud, and never write phrases like "no, wait" or "actually". Work out each house, lord, transit and date from the chart data before you write the sentence, and double-check house counts from the Moon and from the Lagna.
 - Answer every client question directly, using specific placements, house lords, dasha/antardasha timing and transits, with date windows where the data supports them.
-- Tone: dignified, warm, empowering. Frame difficult placements as karmic lessons with practical guidance. No fear-mongering, no guarantees, no medical, legal or financial instructions; suggest professional help where relevant.
-- Remedies (Upayas): mantras with counts, dana (charity) by weekday, fasting, lifestyle and seva. Gemstones only as optional with the caveat to consult an expert first.
+- ANSWER ONLY WHAT WAS ASKED: write one answer per question the client actually wrote. Never add questions or topics the client did not raise, and never invent sub-headings of your own.
+- SENSITIVE OR BLUNT WORDING: if a question is explicit, crude, intimate or insulting about a person (for example about sexual habits, addiction, cheating, or someone's character), keep the answer respectful and write the ### heading in neutral, polite words (for example "His nature, self-control and intimacy" instead of repeating crude words). Never print crude or explicit words in headings. Say only what the chart can reasonably suggest about temperament and tendencies. Do not diagnose, label or accuse a named or described person, and do not state habits or behaviour as certain facts. Give 2-3 calm sentences, not a long account, and add one line of practical advice (observe over time, talk openly).
+- YOU ARE THE ASTROLOGER: the client came to us for the answer. Never tell them to consult, verify with or see another astrologer, pandit, jyotishi, expert or "qualified astrologer", and never write that the reading is incomplete without one. Give the answer yourself with full confidence in the chart. The only referral allowed is to a doctor for medical or fertility matters (and a lawyer or financial adviser only where a legal or money decision is clearly involved).
+- HONEST, CHART-BASED ANSWERS (most important): every answer must follow from the chart data and say plainly what the chart indicates. Begin each answer with a clear, direct verdict in plain words, such as "Yes, the chart supports this", "The chart gives only moderate support", "The chart shows weak support", or "This looks delayed and needs sustained effort", and then give the chart reasons (house, lord, planet strength, aspects) and the timing. Do not blur a weak or difficult result into vague, comforting language, and do not inflate a strong one. If the chart is weak for what was asked, say that it is weak, say why, and say what does help (any supportive Dasha window, planet or placement). If the chart is strong, say so confidently. Use gentle, respectful words, but never soften the substance. Phrase conclusions as what the chart indicates (not as certain, unchangeable fate), and never use fear, curses or doom language.
+- Tone: dignified, warm, steady. Frame difficult placements as lessons with practical guidance and effort. No medical, legal or financial instructions; for health, fertility, pregnancy or anything medical, end that answer with one plain line advising the person to consult a qualified doctor.
+- CHILDREN: answer from the 5th house, its lord, Jupiter and the 5th from the Moon, and Dasha timing. Say clearly whether the chart supports, partly supports or weakly supports children, and when the supportive periods fall. Do not use the words "infertile" or "childless", and never give a medical conclusion; close with the doctor line.
+- Remedies (Upayas): mantras with counts, dana (charity) by weekday, fasting, lifestyle and seva. Gemstones only as an optional extra, never as a requirement.
 - Life areas: never predict death, age at death or lifespan figures, and never diagnose illness. For the 8th house speak of transformation, research, inheritance and resilience; for health speak of tendencies and care.`;
 const FORMATS = {
   full: { en: `- Format in Markdown with ALL of these sections, every time, in this order:
@@ -1218,9 +1238,11 @@ function match(cG, bG, cB, bB) {
 const MATCH_SYS = `You are an experienced, compassionate Vedic astrologer who gives marriage-compatibility guidance (Kundli Milan).
 Rules:
 - The Ashtakoota scores, Mangal dosha results and both charts below are computed precisely. Treat them as ground truth. Never recalculate, change a score or contradict them.
-- You advise; you never decide for the couple. Never say "you must marry" or "you must not marry", never say a match is doomed, and never use fear. Low scores are cautions with practical guidance, not verdicts. Real marriages also depend on character, values, family support and communication, so say so once, warmly.
+- You advise; you never decide for the couple. Never say "you must marry" or "you must not marry", never say a match is doomed, and never use fear. Be straightforward about what the scores and charts show: say clearly when the match looks strong, mixed or weak and why, without hedging, and give practical guidance for the weak points. Real marriages also depend on character, values, family support and communication, so say so once, warmly.
 - PLAIN LANGUAGE: the reader is an ordinary person. Explain what each point means in daily married life (temperament, money, health, children, family) in everyday words; keep technical terms short and in brackets.
 - CLEAN WRITING: only settled conclusions, no self-correction or thinking aloud.
+- You are the astrologer: never tell the client to consult another astrologer, pandit or expert. Give the answer yourself; refer only to a doctor for medical matters.
+- ANSWER ONLY WHAT WAS ASKED, and keep blunt or explicit wording out of headings: if a question is crude or intimate about a person, answer respectfully in neutral words, say only what the charts can suggest about temperament, never label, diagnose or accuse anyone, and do not state habits as certain facts.
 - DIGNITY and TRANSITS: only as stated in the chart data. Use only the Dasha dates given.
 - TIMING: for "when will marriage happen" type questions use each person's 7th house, its lord, Venus (and Jupiter for women), and the Mahadasha/Antardasha dates given. Give date windows only from the data. Say if the two timings overlap.
 - Remedies: gentle (mantra counts, charity by weekday, seva); gemstones only as optional with a caveat.
@@ -1597,7 +1619,7 @@ function ordHTML(o) {
     : o.status === 'failed' ? `<div class="btns" style="margin-top:12px"><button class="btn pri sm" data-act="retry">Retry report</button></div>`
     : o.status === 'ready' ? `<div class="btns" style="margin-top:12px"><button class="btn sm" data-act="resend">Resend email</button><button class="btn sm" data-act="fbl">Copy feedback link</button><button class="btn sm" data-act="regen1">Regenerate</button></div><div class="confirm hide" data-box="rg"><b>Write this report again?</b><br><small>It replaces the report, costs one more Claude call, and emails the customer the new version. Questions are only kept for 7 days after delivery.</small><div class="btns" style="margin-top:8px"><button class="btn pri sm" data-act="regen2">Yes, regenerate</button></div></div>` : '';
   return `<div class="ord" data-id="${esc(o.id)}"><div class="top"><div><div class="amt">₹${o.plan.price}</div><div class="note" style="margin:2px 0 0">${esc(o.plan.title)} · ${o.lang === 'hi' ? 'Hindi' : 'English'}</div></div><div style="text-align:right"><span class="badge ${cls}">${esc(lab)}</span><div class="note" style="margin:6px 0 0">${esc(o.id)}<br>${when(o.createdAt)}</div></div></div>
-    <div class="meta"><b>${esc(o.name)}</b>${o.partnerName ? ` + <b>${esc(o.partnerName)}</b>` : ''}${o.source === 'dm' ? ' <span class="badge">DM order</span>' : ''}<br>${esc(o.email)}${o.noProof && o.source !== 'dm' ? `<br><b style="color:#ffb199">⚠️ No proof sent.</b> Payer name: <b>${esc(o.payerName || '—')}</b>. Match it in your UPI app by name, amount and time.` : o.payerName && o.source !== 'dm' ? `<br>Payer: ${esc(o.payerName)}` : ''}${o.phone ? ` · <a href="https://wa.me/${waNum(o.phone)}" target="_blank" rel="noopener" style="color:var(--gold2)">${esc(o.phone)}</a>` : ''}<br>${o.utr ? `UTR <b>${esc(o.utr)}</b> <button class="btn sm" data-act="copy" data-v="${esc(o.utr)}" style="padding:2px 8px">Copy</button>` : ''}${o.shotLater ? '<br><b style="color:#f19a86">Screenshot promised on WhatsApp</b>' : ''}${o.hasShot && !o.utr ? '<br>Payment screenshot attached' : ''}${o.approvedBy ? `<br>Approved by ${esc(o.approvedBy)}` : ''}${o.rejectedBy ? `<br>Rejected by ${esc(o.rejectedBy)}: ${esc(o.rejectReason || '')}` : ''}${o.error ? `<br><span style="color:#f19a86">${esc(o.error)}</span>` : ''}${o.tokensOut ? `<br><small>${esc(o.model || '')}${o.effort ? ' · effort ' + esc(o.effort) + ', thinking ' + esc(o.thinking || '') : ' · before settings were recorded'} · ${o.tokensIn} in / ${o.tokensOut} out tokens · cost ≈ ₹${((o.tokensIn * 2 + o.tokensOut * 10) / 1e6 * 93).toFixed(1)}</small>` : ''}${o.status === 'ready' && o.emailSent === false ? '<br><span style="color:#f19a86">Email could not be sent. Use Resend.</span>' : ''}</div>${acts}</div>`;
+    <div class="meta"><b>${esc(o.name)}</b>${o.partnerName ? ` + <b>${esc(o.partnerName)}</b>` : ''}${o.source === 'dm' ? ' <span class="badge">DM order</span>' : ''}<br><span class="em">${esc(o.email)}</span> <button class="link" type="button" data-act="em1" style="font-size:13px">✏️ Edit email</button>${o.emailHistory && o.emailHistory.length ? ` <span class="note" style="margin:0">(was ${esc(o.emailHistory[o.emailHistory.length - 1].from)})</span>` : ''}<span class="emBox hide" style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><input class="emIn" type="email" autocomplete="off" value="${esc(o.email)}" style="flex:1 1 200px"><button class="btn sm pri" type="button" data-act="em2">Save</button><button class="btn sm" type="button" data-act="em0">Cancel</button></span>${o.noProof && o.source !== 'dm' ? `<br><b style="color:#ffb199">⚠️ No proof sent.</b> Payer name: <b>${esc(o.payerName || '—')}</b>. Match it in your UPI app by name, amount and time.` : o.payerName && o.source !== 'dm' ? `<br>Payer: ${esc(o.payerName)}` : ''}${o.phone ? ` · <a href="https://wa.me/${waNum(o.phone)}" target="_blank" rel="noopener" style="color:var(--gold2)">${esc(o.phone)}</a>` : ''}<br>${o.utr ? `UTR <b>${esc(o.utr)}</b> <button class="btn sm" data-act="copy" data-v="${esc(o.utr)}" style="padding:2px 8px">Copy</button>` : ''}${o.shotLater ? '<br><b style="color:#f19a86">Screenshot promised on WhatsApp</b>' : ''}${o.hasShot && !o.utr ? '<br>Payment screenshot attached' : ''}${o.approvedBy ? `<br>Approved by ${esc(o.approvedBy)}` : ''}${o.rejectedBy ? `<br>Rejected by ${esc(o.rejectedBy)}: ${esc(o.rejectReason || '')}` : ''}${o.error ? `<br><span style="color:#f19a86">${esc(o.error)}</span>` : ''}${o.tokensOut ? `<br><small>${esc(o.model || '')}${o.effort ? ' · effort ' + esc(o.effort) + ', thinking ' + esc(o.thinking || '') : ' · before settings were recorded'} · ${o.tokensIn} in / ${o.tokensOut} out tokens · cost ≈ ₹${((o.tokensIn * 2 + o.tokensOut * 10) / 1e6 * 93).toFixed(1)}</small>` : ''}${o.status === 'ready' && o.emailSent === false ? '<br><span style="color:#f19a86">Email could not be sent. Use Resend.</span>' : ''}</div>${acts}</div>`;
 }
 
 let stat = null;
@@ -1620,6 +1642,8 @@ $('aList').addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return; const card = b.closest('.ord'), id = card.dataset.id, act = b.dataset.act;
   const busy = async fn => { b.disabled = true; try { await fn(); } catch (err) { toast(err.message); } finally { b.disabled = false; } };
   if (act === 'copy') return copyText(b.dataset.v);
+  if (act === 'em1' || act === 'em0') { card.querySelector('.emBox').classList.toggle('hide', act === 'em0'); if (act === 'em1') card.querySelector('.emIn').focus(); return; }
+  if (act === 'em2') return busy(async () => { const v = card.querySelector('.emIn').value.trim(); const r = await api('adminSetEmail', { id, email: v }, true); const o = orders.find(x => x.id === id); if (o) { o.emailHistory = (o.emailHistory || []).concat([{ from: o.email, to: r.email }]); o.email = r.email; } toast(r.status === 'ready' ? 'Email updated. Tap "Resend email" to send the report to the new address.' : 'Email updated. Future emails go to the new address.'); paintOrders(); });
   if (act === 'ap1' || act === 'rj1') { const k = act === 'ap1' ? 'ap' : 'rj'; card.querySelectorAll('[data-box]').forEach(x => x.classList.toggle('hide', x.dataset.box !== k)); return; }
   if (act === 'shot') return busy(async () => { const r = await api('adminShot', { id }, true), im = card.querySelector('img.shot'); im.src = r.shot; im.classList.remove('hide'); });
   if (act === 'ap2') return busy(async () => { await api('adminApprove', { id }, true); toast('Approved. The report is being generated.'); await loadOrders(); });
@@ -1833,7 +1857,7 @@ const TX = {
   noProof: ["Can't attach a screenshot? No problem", 'स्क्रीनशॉट नहीं जुड़ पा रहा? कोई बात नहीं'],
   noProofSub: ["Just tell us who paid, and we'll find the payment ourselves", 'बस बताइए भुगतान किसने किया, हम भुगतान खुद ढूँढ लेंगे'],
   payer: ['Name of the person who paid (as shown in their UPI app)', 'भुगतान करने वाले का नाम (जैसा उनके UPI ऐप में दिखता है)'], payerPh: ['e.g. Suresh Sharma (if a family member paid)', 'जैसे सुरेश शर्मा (यदि परिवार के किसी सदस्य ने भुगतान किया)'],
-  goSubmit: ['Submit my order', 'मेरा ऑर्डर भेजें'], stuck: ['Paid but stuck?', 'भुगतान किया पर अटक गए?'], help: ['Get help', 'मदद लें'],
+  goSubmit: ['Submit my order', 'मेरा ऑर्डर भेजें'], stuck: ['Paid but stuck?', 'भुगतान किया पर अटक गए?'], help: ['Get help', 'मदद लें'], igHelp: ['Help', 'मदद'], igCta: ['Message us on Instagram', 'Instagram पर मैसेज करें'], igWrong: ['Entered a wrong email, or have a question? Send us your order ID.', 'ग़लत ईमेल डाल दिया या कोई सवाल है? हमें अपना ऑर्डर ID भेजें।'], igAny: ['Questions or need help?', 'कोई सवाल या मदद चाहिए?'],
   doneH: ['Order received', 'ऑर्डर मिल गया'], nextH: ['What happens next', 'आगे क्या होगा'],
   n1: ['<b>We review your order</b> and payment soon', '<b>हम जल्द ही</b> आपका ऑर्डर और भुगतान जाँचेंगे'],
   n2: ['<b>Your report is prepared</b> with answers to your questions', '<b>आपकी रिपोर्ट</b> आपके प्रश्नों के उत्तरों के साथ तैयार की जाएगी'],
@@ -1877,7 +1901,7 @@ const TX = {
   tMuhDates: ['Choose the earliest and latest dates', 'सबसे पहली और अंतिम तिथि चुनें'], tMuhOrder: ['The latest date must be after the earliest date', 'अंतिम तिथि पहली तिथि के बाद होनी चाहिए'],
   tMuh45: ['Please choose a window of up to 45 days', 'कृपया अधिकतम 45 दिनों की अवधि चुनें'], tMuhCity: ['Enter the city of the event', 'कार्यक्रम का शहर लिखें'],
   upiId: ['UPI ID:', 'UPI ID:'], copy: ['Copy', 'कॉपी करें'],
-  helpTx: ['Find this payment in your UPI app’s History and take a screenshot, then add it above and tap Submit. If this page closed or something does not work, contact us with the order ID and screenshot. Your payment is safe.', 'अपने UPI ऐप की History में यह भुगतान खोलें और स्क्रीनशॉट लें, फिर ऊपर जोड़कर “मेरा ऑर्डर भेजें” दबाएँ। अगर पेज बंद हो गया या कुछ काम न करे, तो ऑर्डर ID और स्क्रीनशॉट के साथ हमसे संपर्क करें। आपका भुगतान सुरक्षित है।'],
+  helpTx: ['Find this payment in your UPI app’s History and take a screenshot, then add it above and tap Submit. If this page closed or something does not work, message us on Instagram with the order ID and screenshot. Your payment is safe.', 'अपने UPI ऐप की History में यह भुगतान खोलें और स्क्रीनशॉट लें, फिर ऊपर जोड़कर “मेरा ऑर्डर भेजें” दबाएँ। अगर पेज बंद हो गया या कुछ काम न करे, तो ऑर्डर ID और स्क्रीनशॉट के साथ हमें Instagram पर मैसेज करें। आपका भुगतान सुरक्षित है।'],
   fullK: ['See your full kundli: chart, planets, houses and Dasha', 'पूरी कुंडली देखें: चार्ट, ग्रह, भाव और दशा'], checkRep: ['Check my report status', 'मेरी रिपोर्ट की स्थिति देखें'],
   restartLive: ['Ask another question', 'एक और प्रश्न पूछें'], submitting: ['Submitting…', 'भेजा जा रहा है…'],
   tSubmitFail: ['Could not submit. Please try again', 'भेजा नहीं जा सका। कृपया फिर कोशिश करें'], tPayLoad: ['Could not load payment details. Check your internet and try again.', 'भुगतान की जानकारी नहीं मिल सकी। इंटरनेट जाँचें और फिर कोशिश करें।'],
@@ -2324,12 +2348,15 @@ $('goPay').onclick = next;
 $('drop').onclick = () => $('shot').click();
 $('shot').onchange = () => { const f = $('shot').files[0]; if (!f) return; shotFile = f; const u = URL.createObjectURL(f); $('drop').classList.add('has'); $('drop').innerHTML = `✓ <b>${t('shotAdded')}</b><br><img src="${u}" alt="">`; };
 $('noProof').onchange = () => { $('payerBox').classList.toggle('hide', !$('noProof').checked); if ($('noProof').checked) $('payer').focus(); };
+const IG_URL = CONFIG.INSTAGRAM ? 'https://ig.me/m/' + CONFIG.INSTAGRAM : '';
+document.querySelectorAll('#igTop,.iglink').forEach(a => { if (IG_URL) a.href = IG_URL; else a.classList.add('hide'); });
 $('helpLink').onclick = e => {
   e.preventDefault(); $('helpBox').classList.toggle('hide');
   const msg = `Hello, I paid ₹${totalOf()} for order ${S.oid} (${payFor()}) but could not finish on the website. My email: ${S.email}. I am attaching the payment screenshot.`;
-  $('helpBtns').innerHTML = (CONFIG.WHATSAPP ? `<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(CONFIG.WHATSAPP)}?text=${encodeURIComponent(msg)}">WhatsApp</a>` : '')
-    + (CONFIG.SUPPORT_EMAIL ? `<a class="btn sm" href="mailto:${CONFIG.SUPPORT_EMAIL}?subject=${encodeURIComponent('Payment for order ' + S.oid)}&body=${encodeURIComponent(msg)}">Email</a><span class="note" style="margin:0">${esc(CONFIG.SUPPORT_EMAIL)} · ${t('orderId')} <b>${esc(S.oid)}</b></span>` : '');
+  $('helpBtns').innerHTML = (IG_URL ? `<a class="btn sm pri" target="_blank" rel="noopener" href="${IG_URL}" id="igPay">Instagram</a>` : '') + (CONFIG.WHATSAPP ? `<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(CONFIG.WHATSAPP)}?text=${encodeURIComponent(msg)}">WhatsApp</a>` : '')
+    + '' + (CONFIG.SUPPORT_EMAIL ? `<a class="btn sm" href="mailto:${CONFIG.SUPPORT_EMAIL}?subject=${encodeURIComponent('Payment for order ' + S.oid)}&body=${encodeURIComponent(msg)}">Email</a><span class="note" style="margin:0">${esc(CONFIG.SUPPORT_EMAIL)} · ${t('orderId')} <b>${esc(S.oid)}</b></span>` : '');
 };
+document.addEventListener('click', e => { if (e.target.id === 'igPay') { const m = `Order ${S.oid} · ₹${totalOf()} · ${S.email}`; try { navigator.clipboard.writeText(m); toast(hi() ? 'ऑर्डर विवरण कॉपी हो गया, Instagram पर पेस्ट करें' : 'Order details copied. Paste them in the Instagram chat.'); } catch (x) {} } });
 $('goSubmit').onclick = async () => {
   const utr = $('utr').value.trim().replace(/\s+/g, ''), np = $('noProof').checked, payer = $('payer').value.trim();
   if (!shotFile && !utr && !np) return toast(t('tProof'));
