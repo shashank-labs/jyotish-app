@@ -749,7 +749,7 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
     <div id="aLogin"><p class="sub">Sign in with your admin Google account to review payments.</p><button class="btn pri" type="button" id="gSign">Sign in with Google</button><p class="note" id="aMsg"></p></div>
     <div id="aMain" class="hide">
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><span class="note" id="aWho"></span><span class="btns"><button class="btn sm" type="button" id="aRefresh">Refresh</button><button class="btn sm" type="button" id="aOut">Sign out</button><a class="btn sm" href="#">Home</a></span></div>
-      <div class="atabs" id="aTabs"><button class="on" data-t="review">Needs review <span id="nReview"></span></button><button data-t="work">In progress</button><button data-t="done">Done</button><button data-t="fb">Feedback <span id="nFb"></span></button><button data-t="stats">Visitors</button><button data-t="leads">Didn't finish <span id="nLeads"></span></button><button data-t="new">+ New order</button></div>
+      <div class="atabs" id="aTabs"><button class="on" data-t="review">Needs review <span id="nReview"></span></button><button data-t="work">In progress</button><button data-t="done">Done</button><button data-t="fb">Feedback <span id="nFb"></span></button><button data-t="stats">Visitors</button><button data-t="leads">Didn't finish <span id="nLeads"></span></button><button data-t="tx">₹ Transactions</button><button data-t="new">+ New order</button></div>
       <div id="aList"></div>
     </div>
   </div>
@@ -1634,7 +1634,7 @@ async function paintStats() {
 }
 function paintOrders() {
   const n = orders.filter(TABS.review).length; $('nReview').textContent = n ? `(${n})` : '';
-  paintFb(); if (aTab === 'fb') return; if (aTab === 'stats') return paintStats(); if (aTab === 'leads') return paintLeads(); if (aTab === 'new') return paintNew();
+  paintFb(); if (aTab === 'fb') return; if (aTab === 'stats') return paintStats(); if (aTab === 'leads') return paintLeads(); if (aTab === 'new') return paintNew(); if (aTab === 'tx') return paintTx();
   const list = orders.filter(TABS[aTab]);
   $('aList').innerHTML = list.length ? list.map(ordHTML).join('') : `<p class="note">${aTab === 'review' ? 'Nothing waiting for review 🎉' : 'Nothing here.'}</p>`;
 }
@@ -1812,6 +1812,30 @@ async function createDm() {
     nPlace.me = nPlace.pt = null; aTab = payload.approve ? 'work' : 'review'; document.querySelectorAll('#aTabs button').forEach(x => x.classList.toggle('on', x.dataset.t === aTab)); await loadOrders();
   } catch (e) { toast(e.message); }
   finally { btn.disabled = false; }
+}
+
+/* ---------------- Transactions: kept ~13 months for accounts ---------------- */
+let txList = null, txMonth = '';
+const ymOf = ms => { const d = new Date(ms + 5.5 * 3600e3); return d.toISOString().slice(0, 7); };
+const ymLabel = ym => new Date(ym + '-01T00:00:00Z').toLocaleDateString('en-IN', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const dIST = ms => ms ? new Date(ms).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+async function paintTx(noFetch) {
+  if (!noFetch || !txList) { if (!txList) $('aList').innerHTML = '<p class="note">Loading…</p>'; try { const r = await api('adminTx', {}, true); txList = r.items; txList.keep = r.keepDays; } catch (e) { if (!txList) { $('aList').innerHTML = `<p class="note">${esc(e.message)}</p>`; return; } } }
+  if (aTab !== 'tx') return;
+  const months = [...new Set(txList.map(t => ymOf(t.at)))].sort().reverse(); if (!txMonth || !months.includes(txMonth)) txMonth = months[0] || ymOf(Date.now());
+  const rows = txList.filter(t => ymOf(t.at) === txMonth), paid = rows.filter(t => t.status === 'paid');
+  const sum = a => a.reduce((n, t) => n + (+t.amount || 0), 0), cnt = st => rows.filter(t => t.status === st).length;
+  const badge = st => st === 'paid' ? '<span class="badge ok">Paid</span>' : st === 'rejected' ? '<span class="badge bad">Rejected</span>' : st === 'pending' ? '<span class="badge">Pending</span>' : `<span class="badge">${esc(st)}</span>`;
+  $('aList').innerHTML = `<div class="fbi" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="txM" style="flex:1 1 160px">${(months.length ? months : [txMonth]).map(m => `<option value="${m}"${m === txMonth ? ' selected' : ''}>${ymLabel(m)}</option>`).join('')}</select><button class="btn sm" type="button" id="txCsv">⬇ Download CSV</button><button class="btn sm" type="button" id="txAll">⬇ All months</button></div>
+  <div class="fbi"><b style="font-size:1.4rem">₹${sum(paid).toLocaleString('en-IN')}</b> received · ${paid.length} paid order${paid.length === 1 ? '' : 's'}<br><span class="note" style="margin:0">${cnt('pending')} pending · ${cnt('rejected')} rejected · ${rows.length} total</span></div>
+  ${rows.length ? rows.map(t => `<div class="fbi"><div style="display:flex;justify-content:space-between;gap:8px"><b>₹${t.amount} · ${esc(t.plan)}</b>${badge(t.status)}</div><div class="note" style="margin:4px 0 0">${esc(t.name)} · ${esc(t.email)}<br>${esc(t.id)} · ${dIST(t.at)}${t.utr ? ` · UTR ${esc(t.utr)}` : ''}${t.payerName ? ` · payer ${esc(t.payerName)}` : ''}${t.source === 'dm' ? ' · DM order' : ''}${t.rejectReason ? `<br>Reason: ${esc(t.rejectReason)}` : ''}</div></div>`).join('') : '<p class="note">No orders this month.</p>'}
+  <p class="note">Kept for about ${Math.round((txList.keep || 400) / 30)} months. Only order, payment and contact details are kept here; birth details, questions and reports are still deleted after delivery.</p>`;
+  $('txM').onchange = e => { txMonth = e.target.value; paintTx(true); };
+  const csv = list => { const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`; const head = ['Order ID', 'Date (IST)', 'Paid on (IST)', 'Name', 'Email', 'Plan', 'Amount (INR)', 'Status', 'UTR', 'Payer name', 'Source', 'Approved by', 'Reject reason'];
+    return '﻿' + [head.map(q).join(',')].concat(list.map(t => [t.id, dIST(t.at), dIST(t.paidAt), t.name, t.email, t.plan, t.amount, t.status, t.utr, t.payerName, t.source, t.approvedBy, t.rejectReason].map(q).join(','))).join('\r\n'); };
+  const dl = (name, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+  $('txCsv').onclick = () => dl(`nakshatra-darpan-${txMonth}.csv`, csv(rows));
+  $('txAll').onclick = () => dl('nakshatra-darpan-all-transactions.csv', csv(txList));
 }
 
 loadTestimonials();
