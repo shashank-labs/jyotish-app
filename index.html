@@ -516,6 +516,40 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
 #wz .wtop .ighelp{margin-left:auto!important}
 #wz .wtop .lsw{margin-left:0}
 
+/* help sheet */
+.hsheet{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
+.hsheet.hide{display:none}
+.hs-bg{position:absolute;inset:0;background:rgba(5,3,15,.62);backdrop-filter:blur(3px)}
+.hs-card{position:relative;width:100%;max-width:520px;background:#1c1238;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));animation:hsUp .22s ease-out}
+@keyframes hsUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.hs-card h3{margin:0 0 4px;color:var(--gold2);font-size:1.3rem}
+.hs-card>p{color:var(--mut);font-size:.92rem;margin:0 0 14px}
+.hs-opt{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid rgba(255,195,90,.3);border-radius:16px;margin-bottom:10px;text-decoration:none;color:var(--ink,#f3ecff);background:rgba(255,255,255,.04)}
+.hs-opt.hide{display:none}
+.hs-i{font-size:1.6rem}
+.hs-opt b{display:block;font-size:1rem}.hs-opt small{color:var(--mut);font-size:.82rem}
+.hs-note{font-size:.84rem;color:var(--mut);margin:4px 0 10px}
+.hs-close{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:15px}
+#wz .agree{font-size:.8rem;color:var(--mut);text-align:center;margin:10px 0 8px;line-height:1.5}
+#wz .agree a{color:var(--gold2)}
+/* policy pages */
+#viewLegal{display:none}
+body.mode-legal #viewLegal{display:block}
+body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal #testi{display:none!important}
+.lg-nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:6px 0 14px;padding-bottom:4px}
+.lg-nav::-webkit-scrollbar{display:none}
+.lg-nav a{flex:0 0 auto;padding:7px 12px;border:1px solid var(--line);border-radius:99px;font-size:.82rem;color:var(--mut);text-decoration:none;white-space:nowrap}
+.lg-nav a.on{color:var(--gold2);border-color:rgba(255,195,90,.5)}
+.lg-body{line-height:1.65;font-size:.95rem}
+.lg-body h3{color:var(--gold2);font-size:1.02rem;margin:20px 0 6px}
+.lg-body ul{padding-left:20px;margin:6px 0}
+.lg-body a{color:var(--gold2)}
+.lg-up{color:var(--mut);font-size:.8rem}
+.lg-c{list-style:none;padding:0!important}
+.lg-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.flinks a{color:var(--mut)}
+
 </style>
 </head>
 <body>
@@ -540,6 +574,8 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
       <button class="link" type="button" id="addQ" data-i="addQ"></button>
     </div>
     <div class="or2"><span data-i="or"></span></div>
+    <button type="button" class="mode" id="modeFc" data-m="forecast"><span class="mi">📅</span><span class="mt"><b data-i="mFc"></b><small data-i="mFcS"></small></span><span class="mc">›</span></button>
+    <button type="button" class="mode" id="modeFull" data-m="fullk"><span class="mi">📜</span><span class="mt"><b data-i="mFull"></b><small data-i="mFullS"></small></span><span class="mc">›</span></button>
     <button type="button" class="mode" id="modeMatch" data-m="partner"><span class="mi">❤️</span><span class="mt"><b data-i="mMatch"></b><small data-i="mMatchS"></small></span><span class="mc">›</span></button>
     <button type="button" class="mode" id="modeMuh" data-m="muhurat"><span class="mi">🪔</span><span class="mt"><b data-i="mMuh"></b><small data-i="mMuhS"></small></span><span class="mc">›</span></button>
     <div class="spacer"></div>
@@ -651,6 +687,7 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
     <div class="upi"><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>BHIM</span></div>
     <p class="center" style="color:var(--mut);font-size:.9rem;margin-top:8px"><span data-i="payHelp"></span> <b style="color:var(--gold2)" id="payAmt2"></b></p>
     <div class="spacer"></div>
+    <p class="agree"><span data-i="payAgree"></span> <a href="#policy/terms" target="_blank">Terms</a> · <a href="#policy/refund" target="_blank">Refund policy</a> · <a href="#policy/privacy" target="_blank">Privacy</a></p>
     <button class="go" type="button" id="goPay" data-i="goPay"></button>
   </section>
 
@@ -723,6 +760,7 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
   </div>
 </section>
 
+<section class="wrap" id="viewLegal"><div class="card" style="margin-top:14px"><a href="#" class="note" style="text-decoration:none">← Back to home</a><nav class="lg-nav" id="lgNav"></nav><h1 id="lgH" style="margin:4px 0 6px"></h1><div class="lg-body" id="lgBody"></div></div></section>
 <section class="view wrap" id="viewTrack">
   <div class="card">
     <div class="step">Your report</div><h2>Check my report</h2>
@@ -758,7 +796,8 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
 
 <footer><div class="wrap">
   <p>Charts are computed in your browser with the Lahiri ayanamsa, whole-sign houses and mean Rahu. Jyotish guidance is for reflection and spiritual insight. It is not a substitute for medical, legal or financial advice.</p>
-  <p class="igfoot">Questions, wrong email or any concern? <a target="_blank" rel="noopener" href="https://ig.me/m/nakshatradarpan1008">Chat with us on Instagram @nakshatradarpan1008</a></p>
+  <p class="igfoot">Questions, wrong email or any concern? <a href="#" data-help>Contact us</a> on Instagram or by email.</p>
+  <p class="flinks"><a href="#policy/about">About</a><a href="#policy/contact">Contact</a><a href="#policy/terms">Terms</a><a href="#policy/privacy">Privacy</a><a href="#policy/refund">Refund &amp; Cancellation</a><a href="#policy/delivery">Service Delivery</a></p>
   <p><span id="bizFoot"></span></p>
 </div></footer>
 
@@ -772,7 +811,8 @@ body.mode-admin input,body.mode-admin select,body.mode-admin textarea{font-size:
 const CONFIG = {
   BUSINESS_NAME: 'Nakshatra Darpan',
   SUPPORT_EMAIL: 'nakshatradarpan1008@gmail.com',   // shown in "Paid but not sure what to do?"
-  INSTAGRAM: 'nakshatradarpan1008',            // Instagram username for the Help / contact links
+  INSTAGRAM: 'nakshatradarpan1008',
+  LEGAL: { owner: 'Nakshatra Darpan', address: 'Gurugram, Haryana, India', city: 'Gurugram, Haryana', phone: '', updated: '16 December 2026', deliveryHrs: 24, refundDays: '5–7' },   // shown on the policy pages; add phone later            // Instagram username for the Help / contact links
   WHATSAPP: '',                            // optional: WhatsApp number with country code, e.g. '919876543210'. Empty = no WhatsApp button
   // UPI ID and payee name are set in the Lambda (UPI_ID, UPI_NAME), not here
   SEAL_KEY: 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxQ1OM0Yaqv4ywGm4WabVE/mSZM2AoR1JXZ9OdXAoPc9KwmTB5IlHeL831rpq4hdIAWP6eEhBJyAlEqh8y7P5xNLQv8zfdNbkOIKuRmYeFU8yb7B/XURFgGcNk3Ihhrqx9aCRIVJIsYEEDgTgvE2+HGf7xcQkXO6K4o1GgjzqFtnv4pmwDiU6mCo/Tn1p8buFgqiscnxaWmLuaMPVz9+Ptz9sztdkgi4/ITWFs82npqpprrk87J5rQwdAhwrjf/X+8tARVEqwGepAkL3ECcIzuDg4fTWHwdCsY41zfj6b4zzhKLADH7iyDOHMDyqGZdXWxndRVHS6A1Sp19tY9062rwIDAQAB',                           // public key (from Report Studio → Secret questions). Empty = questions are stored unsealed
@@ -783,7 +823,8 @@ const CONFIG = {
   PLANS: [
     { id: 'q1', title: 'Chart analysis + 1 question', questions: 1, price: 31, mrp: 151, scope: 'questions', note: 'Your full chart analysis (planets, houses, Dasha, overview) + 1 detailed answer' },
     { id: 'q3', title: 'Chart analysis + 3 questions', questions: 3, price: 71, mrp: 251, scope: 'questions', tag: 'Most popular', note: 'Your full chart analysis (planets, houses, Dasha, overview) + 3 detailed answers' },
-    { id: 'full', title: 'Full life report + 3 questions', questions: 3, price: 151, mrp: 501, scope: 'full', tag: 'Best value', note: 'Everything: all 12 areas of life, lifetime outlook, current Dasha & transits, Sade Sati, Mangal dosha, remedies, plus 3 answers' },
+    { id: 'fc', title: '2027 Year Forecast + 1 question', questions: 1, price: 101, mrp: 351, scope: 'questions', tag: 'New', note: 'Your chart analysis, a quarter-by-quarter 2027 forecast for career, money, relationships and health, plus 1 detailed answer' },
+    { id: 'full', title: 'Full Kundli Report + 3 questions', questions: 3, price: 151, mrp: 501, scope: 'full', tag: 'Best value', note: 'Everything: all 12 areas of life, lifetime outlook, current Dasha & transits, Sade Sati, Mangal dosha, remedies, the 2027 forecast, plus 3 answers' },
     { id: 'match', title: 'Compatibility (Kundli Milan)', questions: 1, price: 51, mrp: 251, scope: 'match', tag: 'New', note: 'Two birth charts matched: 36-point Guna Milan, Mangal dosha for both, marriage timing, and your question answered (for example, will it work with this person?)' },
     { id: 'muh', title: 'Muhurat (auspicious date & time)', questions: 1, price: 51, mrp: 201, scope: 'muhurat', tag: 'New', note: 'Best dates and exact time windows for your event (marriage, griha pravesh, vehicle, business and more), matched to your own chart' }
   ]
@@ -1881,7 +1922,7 @@ const TX = {
   noProof: ["Can't attach a screenshot? No problem", 'स्क्रीनशॉट नहीं जुड़ पा रहा? कोई बात नहीं'],
   noProofSub: ["Just tell us who paid, and we'll find the payment ourselves", 'बस बताइए भुगतान किसने किया, हम भुगतान खुद ढूँढ लेंगे'],
   payer: ['Name of the person who paid (as shown in their UPI app)', 'भुगतान करने वाले का नाम (जैसा उनके UPI ऐप में दिखता है)'], payerPh: ['e.g. Suresh Sharma (if a family member paid)', 'जैसे सुरेश शर्मा (यदि परिवार के किसी सदस्य ने भुगतान किया)'],
-  goSubmit: ['Submit my order', 'मेरा ऑर्डर भेजें'], stuck: ['Paid but stuck?', 'भुगतान किया पर अटक गए?'], help: ['Get help', 'मदद लें'], igHelp: ['Help', 'मदद'], igCta: ['Message us on Instagram', 'Instagram पर मैसेज करें'], igWrong: ['Entered a wrong email, or have a question? Send us your order ID.', 'ग़लत ईमेल डाल दिया या कोई सवाल है? हमें अपना ऑर्डर ID भेजें।'], igAny: ['Questions or need help?', 'कोई सवाल या मदद चाहिए?'],
+  goSubmit: ['Submit my order', 'मेरा ऑर्डर भेजें'], stuck: ['Paid but stuck?', 'भुगतान किया पर अटक गए?'], help: ['Get help', 'मदद लें'], igHelp: ['Help', 'मदद'], igCta: ['Contact us', 'हमसे संपर्क करें'], payAgree: ['By paying, you agree to our', 'भुगतान करके आप हमारी इन शर्तों से सहमत हैं:'], igWrong: ['Entered a wrong email, or have a question? Send us your order ID.', 'ग़लत ईमेल डाल दिया या कोई सवाल है? हमें अपना ऑर्डर ID भेजें।'], igAny: ['Questions or need help?', 'कोई सवाल या मदद चाहिए?'],
   doneH: ['Order received', 'ऑर्डर मिल गया'], nextH: ['What happens next', 'आगे क्या होगा'],
   n1: ['<b>We review your order</b> and payment soon', '<b>हम जल्द ही</b> आपका ऑर्डर और भुगतान जाँचेंगे'],
   n2: ['<b>Your report is prepared</b> with answers to your questions', '<b>आपकी रिपोर्ट</b> आपके प्रश्नों के उत्तरों के साथ तैयार की जाएगी'],
@@ -1911,6 +1952,11 @@ const TX = {
   askHu: ['Find a shubh muhurat', 'शुभ मुहूर्त निकालें'], askSubu: ['Tell us your birth details first. You will choose the event and dates on the plan step.', 'पहले अपना जन्म विवरण दें। कार्यक्रम और तिथियाँ आप प्लान वाले चरण में चुनेंगे।'],
   mBackQ: ['← Ask a different question instead', '← इसके बजाय कोई और प्रश्न पूछें'], pGender: ['Their gender', 'उनका लिंग'], tPGender: ['Please choose their gender', 'कृपया उनका लिंग चुनें'],
   mMatch: ['Check marriage match with someone', 'किसी के साथ विवाह मिलान देखें'], mMatchS: ['Kundli Milan: 36 gunas, Mangal dosha and timing · ₹51', 'कुंडली मिलान: 36 गुण, मंगल दोष और समय · ₹51'],
+  mFc: ['Get my 2027 forecast', 'मेरा 2027 का वार्षिक फल'], mFcS: ['Career, money, love and health, quarter by quarter, plus 1 answer · ₹101', 'करियर, धन, रिश्ते और स्वास्थ्य, तिमाही-वार, साथ में 1 उत्तर · ₹101'],
+  mFull: ['Get my full Kundli report', 'मेरी पूरी कुंडली रिपोर्ट पाएं'], mFullS: ['All 12 life areas, Dasha timeline, 2027 forecast and 3 answers · ₹151', 'जीवन के 12 क्षेत्र, दशा-क्रम, 2027 फल और 3 उत्तर · ₹151'],
+  askHf: ['Your 2027 forecast', 'आपका 2027 का वार्षिक फल'], askSubf: ['Write the one question you want answered. We will add your full 2027 forecast, quarter by quarter.', 'वह एक प्रश्न लिखें जिसका उत्तर चाहिए। हम आपका पूरा 2027 का फल तिमाही-वार जोड़ेंगे।'],
+  askHk: ['Your full Kundli report', 'आपकी पूरी कुंडली रिपोर्ट'], askSubk: ['Write the first question you want answered. You can add up to 3 on the plan step.', 'पहला प्रश्न लिखें। प्लान वाले चरण में 3 तक जोड़ सकते हैं।'],
+  recPkg: ['✓ The option you chose', '✓ आपका चुना हुआ विकल्प'],
   mMuh: ['Find a shubh muhurat', 'शुभ मुहूर्त निकालें'], mMuhS: ['Best date and time for marriage, griha pravesh, vehicle… · ₹51', 'विवाह, गृह प्रवेश, वाहन आदि के लिए शुभ तिथि और समय · ₹51'],
   mbMatch: ['❤️ Marriage match: write your question about this person below.', '❤️ विवाह मिलान: इस व्यक्ति के बारे में अपना प्रश्न नीचे लिखें।'],
   mbMuh: ['🪔 Shubh muhurat: you will choose the event and dates on the plan step.', '🪔 शुभ मुहूर्त: कार्यक्रम और तिथियाँ आप प्लान वाले चरण में चुनेंगे।'],
@@ -1979,7 +2025,8 @@ const ADD = { extraQ: CONFIG.ADDONS.extraQ, extraQMrp: CONFIG.ADDONS.extraQMrp, 
 const PTX = {
   q1: [['1 question answered', '1 प्रश्न का उत्तर'], ['A clear answer to one question from your chart and Dasha.', 'आपकी कुंडली और दशा से एक प्रश्न का स्पष्ट उत्तर।']],
   q3: [['3 questions answered', '3 प्रश्नों के उत्तर'], ['Up to three questions, each answered in depth.', 'तीन प्रश्न तक, हर एक का विस्तार से उत्तर।'], ['Most popular', 'सबसे लोकप्रिय']],
-  full: [['3 questions + full life guide', '3 प्रश्न + संपूर्ण जीवन मार्गदर्शन'], ['All 12 areas of life, Dasha timeline, Sade Sati, Mangal dosha and remedies.', 'जीवन के सभी 12 क्षेत्र, दशा-क्रम, साढ़ेसाती, मंगल दोष और उपाय।'], ['Best value', 'सबसे किफ़ायती']],
+  fc: [['2027 Year Forecast + 1 question', '2027 का वार्षिक फल + 1 प्रश्न'], ['Quarter-by-quarter 2027 guide for career, money, relationships and health, with your best and careful months, plus 1 detailed answer.', '2027 का तिमाही-वार मार्गदर्शन: करियर, धन, रिश्ते और स्वास्थ्य, आपके शुभ और सावधानी के महीने, साथ में 1 विस्तृत उत्तर।'], ['New', 'नया']],
+  full: [['Full Kundli Report + 3 questions', 'पूरी कुंडली रिपोर्ट + 3 प्रश्न'], ['All 12 areas of life, Dasha timeline, Sade Sati, Mangal dosha, remedies and your 2027 forecast, plus 3 answers.', 'जीवन के सभी 12 क्षेत्र, दशा-क्रम, साढ़ेसाती, मंगल दोष, उपाय और 2027 का फल, साथ में 3 उत्तर।'], ['Best value', 'सबसे किफ़ायती']],
   match: [['Match with a person', 'किसी व्यक्ति से मिलान'], ['36-point Guna Milan, Mangal dosha for both, shared marriage timing, and your question.', '36 गुण मिलान, दोनों का मंगल दोष, विवाह का साझा समय, और आपका प्रश्न।'], ['80% off', '80% छूट']],
   muh: [['Muhurat (auspicious date & time)', 'मुहूर्त (शुभ तिथि और समय)'], ['Best dates and exact time windows for your event, matched to your own chart.', 'आपकी कुंडली के अनुसार आपके कार्यक्रम के लिए सबसे शुभ तिथियाँ और समय।']],
 };
@@ -1988,7 +2035,7 @@ const pT = p => p.t[L];
 const MEV = { marriage: ['Marriage (Vivah)', 'विवाह'], griha: ['Griha Pravesh (house-warming)', 'गृह प्रवेश'], vehicle: ['Buying a vehicle', 'वाहन खरीदना'], property: ['Buying or registering property', 'संपत्ति खरीद / रजिस्ट्री'], business: ['Starting a business or shop', 'व्यापार या दुकान शुरू करना'], naming: ['Naming ceremony (Namkaran)', 'नामकरण संस्कार'], travel: ['Starting a journey', 'यात्रा आरंभ'], job: ['Joining a job / signing an agreement', 'नौकरी जॉइन करना / अनुबंध'], other: ['General puja / other', 'सामान्य पूजा / अन्य'] };
 
 /* ---------------- state ---------------- */
-const BLANK = () => ({ ui: '', topic: null, qs: [''], name: '', gender: '', dob: '', tob: '', tobU: false, place: null, partner: { name: '', gender: '', dob: '', tob: '', tobU: false, place: null }, plan: null, forecast: false, email: '', lang: '', utr: '', lid: '', oid: '', muh: { event: 'marriage', from: '', to: '', city: '', note: '' } });
+const BLANK = () => ({ ui: '', topic: null, pkg: null, qs: [''], name: '', gender: '', dob: '', tob: '', tobU: false, place: null, partner: { name: '', gender: '', dob: '', tob: '', tobU: false, place: null }, plan: null, forecast: false, email: '', lang: '', utr: '', lid: '', oid: '', muh: { event: 'marriage', from: '', to: '', city: '', note: '' } });
 const S = BLANK();
 try { const sv = JSON.parse(localStorage.getItem('nd_flow') || 'null'); if (sv && sv.v === 2) Object.assign(S, sv.s); } catch (e) {}
 let placed = false, shotFile = null;
@@ -2055,10 +2102,10 @@ function setUi(l) { S.ui = l; L = l === 'hi' ? 1 : 0; S.lang = S.lang || l; try 
 
 /* ---------------- 1. ask ---------------- */
 function renderTopics() {
-  const m = S.topic === 'partner' || S.topic === 'muhurat' ? S.topic : null;
-  $('askH').textContent = t(m === 'partner' ? 'askHm' : m === 'muhurat' ? 'askHu' : 'askH');
-  $('askSub').textContent = t(m === 'partner' ? 'askSubm' : m === 'muhurat' ? 'askSubu' : 'askSub');
-  ['modeMatch', 'modeMuh'].forEach(id => { $(id).classList.toggle('hide', !!m); $(id).classList.remove('pulse'); });
+  const m = S.topic === 'partner' || S.topic === 'muhurat' ? S.topic : S.pkg || null;
+  const hk = { partner: 'm', muhurat: 'u', fc: 'f', full: 'k' }[m] || '';
+  $('askH').textContent = t('askH' + hk); $('askSub').textContent = t('askSub' + hk);
+  ['modeMatch', 'modeMuh', 'modeFc', 'modeFull'].forEach(id => { $(id).classList.toggle('hide', !!m); $(id).classList.remove('pulse'); });
   document.querySelector('#wz .or2').classList.toggle('hide', !!m);
   $('mOff').classList.toggle('hide', !m); $('mOff').textContent = t('mBackQ');
   $('tryQ').innerHTML = m ? '' : `<span class="tl0">${t('tryL')}</span>` + TRY[S.ui === 'hi' ? 'hi' : 'en'].map(q => `<button type="button" data-try="${esc(q)}">${esc(q)}</button>`).join('');
@@ -2071,6 +2118,7 @@ function bestFor(n) {
 }
 function renderPrice() {
   const el = $('qPrice'); if (!el) return; const H = hi();
+  if (S.pkg) { const pk = PLANS.find(x => x.id === S.pkg); el.innerHTML = pk ? `<b>${pT(pk)} · ₹${pk.price}</b><small>${t('payLast')}</small>` : ''; return; }
   if (S.topic === 'partner') { const m = PLANS.find(x => x.id === 'match'); el.innerHTML = `<b>${H ? 'विवाह मिलान' : 'Marriage match'} · ₹${m ? m.price : 51}</b><small>${t('payLast')}</small>`; return; }
   const n = Math.max(1, S.qs.filter(q => q.trim()).length), b = bestFor(n); if (!b) { el.innerHTML = ''; return; }
   const qw = H ? `${n} प्रश्न` : `${n} question${n > 1 ? 's' : ''}`;
@@ -2085,11 +2133,11 @@ function renderQs() {
   $('qArea').classList.toggle('hide', mu);
   const ph = S.topic === 'partner' ? TOPICS.find(x => x.id === 'partner').q[L] : (hi() ? 'अपना प्रश्न यहाँ लिखें…' : 'Type your question here…');
   $('qlist').innerHTML = S.qs.map((q, i) => `<div class="q"><textarea data-i2="${i}" id="q${i}" maxlength="600" placeholder="${esc(i === 0 ? ph : hi() ? 'एक और प्रश्न (वैकल्पिक)' : 'Another question (optional)')}">${esc(q)}</textarea>${i ? `<button class="rm" type="button" data-rm="${i}" aria-label="Remove">✕</button>` : ''}</div>`).join('');
-  $('addQ').classList.toggle('hide', mu || S.qs.length >= 5 || S.topic === 'partner');
+  $('addQ').classList.toggle('hide', mu || S.qs.length >= 5 || S.topic === 'partner' || S.pkg === 'fc');
   renderPrice();
 }
-document.querySelectorAll('#wz .mode').forEach(b => b.onclick = () => { S.topic = S.topic === b.dataset.m ? null : b.dataset.m; S.plan = null; if (S.topic === 'partner') S.qs = S.qs.slice(0, 1); renderTopics(); renderQs(); show('ask', false); window.scrollTo({ top: 0, behavior: 'smooth' }); if (S.topic === 'partner') setTimeout(() => $('q0').focus(), 250); save(); });
-$('mOff').onclick = () => { S.topic = null; S.plan = null; renderTopics(); renderQs(); show('ask', false); save(); };
+document.querySelectorAll('#wz .mode').forEach(b => b.onclick = () => { const pk = { forecast: 'fc', fullk: 'full' }[b.dataset.m]; if (pk) { S.pkg = S.pkg === pk ? null : pk; S.topic = null; } else { S.topic = S.topic === b.dataset.m ? null : b.dataset.m; S.pkg = null; } S.plan = null; if (S.pkg === 'fc') S.qs = S.qs.slice(0, 1); if (S.topic === 'partner') S.qs = S.qs.slice(0, 1); renderTopics(); renderQs(); show('ask', false); window.scrollTo({ top: 0, behavior: 'smooth' }); if (S.topic === 'partner') setTimeout(() => $('q0').focus(), 250); save(); });
+$('mOff').onclick = () => { S.topic = null; S.pkg = null; S.plan = null; renderTopics(); renderQs(); show('ask', false); save(); };
 $('tryQ').onclick = e => { const b = e.target.closest('[data-try]'); if (!b) return; const i = S.qs.findIndex(q => !q.trim()); if (i >= 0) S.qs[i] = b.dataset.try; else if (S.qs.length < 5) S.qs.push(b.dataset.try); renderQs(); save(); };
 $('qlist').oninput = e => { const i = e.target.dataset.i2; if (i != null) { S.qs[+i] = e.target.value; save(); renderPrice(); } };
 $('qlist').onclick = e => { const r = e.target.dataset.rm; if (r) { S.qs.splice(+r, 1); renderQs(); save(); } };
@@ -2099,7 +2147,7 @@ $('goAsk').onclick = () => {
   if (S.topic !== 'muhurat') {
     if (!S.qs[0]) return toast(t('tQ')), $('q0').focus();
     S.qs = S.qs.filter((q, i) => q || i === 0);
-    if (S.topic !== 'partner') { S.topic = detectTopic(S.qs.join(' ')); if (TOPIC_RX[0][1].test(S.qs.join(' '))) { toast(t('tPartner')); $('modeMatch').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('modeMatch').classList.add('pulse'); if (!S.nudged) { S.nudged = true; return; } } }
+    if (S.topic !== 'partner') { S.topic = detectTopic(S.qs.join(' ')); if (!S.pkg && TOPIC_RX[0][1].test(S.qs.join(' '))) { toast(t('tPartner')); $('modeMatch').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('modeMatch').classList.add('pulse'); if (!S.nudged) { S.nudged = true; return; } } }
   }
   track('ask'); next();
 };
@@ -2268,12 +2316,13 @@ $('goPeek').onclick = next;
 const nQ = () => S.qs.filter(q => q.trim()).length;
 const planOf = () => PLANS.find(x => x.id === S.plan);
 const isMuh = () => S.topic === 'muhurat';
-function recPlan() { if (isMuh()) return 'muh'; if (S.topic === 'partner') return 'match'; const b = bestFor(Math.max(1, nQ())); return b ? b.p.id : 'q1'; }
-const noAdd = p => p.id === 'match' || p.id === 'muh';
+function recPlan() { if (isMuh()) return 'muh'; if (S.pkg) return S.pkg; if (S.topic === 'partner') return 'match'; const b = bestFor(Math.max(1, nQ())); return b ? b.p.id : 'q1'; }
+const noAdd = p => p.id === 'match' || p.id === 'muh' || p.id === 'fc';
+const fcOk = p => !noAdd(p) && p.id !== 'full';
 const extraOf = () => { const p = planOf(); return p && !noAdd(p) ? Math.max(0, S.qs.length - p.q) : 0; };
-const totalOf = () => { const p = planOf(); return p ? p.price + extraOf() * ADD.extraQ + (S.forecast && !noAdd(p) ? ADD.forecast : 0) : 0; };
+const totalOf = () => { const p = planOf(); return p ? p.price + extraOf() * ADD.extraQ + (S.forecast && fcOk(p) ? ADD.forecast : 0) : 0; };
 function renderPlans() {
-  const r = recPlan(), list = isMuh() ? PLANS.filter(p => p.id === 'muh') : S.topic === 'partner' ? PLANS.filter(p => p.id === 'match' || p.id === 'q3') : PLANS.filter(p => ['q1', 'q3', 'full'].includes(p.id));
+  const r = recPlan(), list = isMuh() ? PLANS.filter(p => p.id === 'muh') : S.topic === 'partner' ? PLANS.filter(p => p.id === 'match' || p.id === 'q3') : S.pkg ? PLANS.filter(p => p.id === S.pkg) : PLANS.filter(p => ['q1', 'q3'].includes(p.id));
   if (!list.some(p => p.id === S.plan)) S.plan = r;
   $('plans').innerHTML = list.map(p => `<label class="plan${S.plan === p.id ? ' on' : ''}"><input type="radio" name="wzplan" value="${p.id}"${S.plan === p.id ? ' checked' : ''}><span class="p"><s>₹${p.mrp}</s><b>₹${p.price}</b></span><span class="t">${pT(p)}${p.tag ? `<span class="tag">${p.tag[L]}</span>` : ''}</span><div class="d">${p.d[L]}</div></label>`).join('');
   if (!S.lang) S.lang = S.ui || 'en';
@@ -2304,11 +2353,11 @@ function renderAddons() {
   const p = planOf(), ex = extraOf(), na = noAdd(p), H = hi();
   $('addons').innerHTML = na ? `<p style="color:var(--mut);font-size:.88rem;margin-bottom:8px">${H ? 'इस प्लान के साथ अतिरिक्त सेवाएँ नहीं हैं।' : 'No add-ons with this plan.'}</p>`
     : `<div class="xq"><div class="tx"><b>➕ ${H ? 'और प्रश्न पूछें' : 'Ask more questions'}</b><small>₹${ADD.extraQ} ${H ? 'प्रति प्रश्न' : 'each'} (<s>₹${ADD.extraQMrp}</s>) · ${H ? `प्लान से ${ADD.maxExtra} तक अधिक` : `up to ${ADD.maxExtra} more than your plan`}</small></div><div class="stp"><button type="button" id="xMinus" aria-label="−"${ex ? '' : ' disabled'}>−</button><span id="xN">${ex}</span><button type="button" class="plus" id="xPlus" aria-label="+"${ex >= ADD.maxExtra ? ' disabled' : ''}>+</button></div></div>`
-      + `<label class="ao"><span><b>📅 ${H ? '2027 का वार्षिक फल' : '2027 Year Forecast'}</b><small>${H ? 'करियर, धन, रिश्ते और स्वास्थ्य पर तिमाही-वार मार्गदर्शन' : 'Quarter-by-quarter guide for career, money, relationships and health'} · <s>₹${ADD.forecastMrp}</s> ₹${ADD.forecast}</small></span><input type="checkbox" id="fc"${S.forecast ? ' checked' : ''}></label>`;
+      + (p.id === 'full' ? `<p style="color:var(--mut);font-size:.88rem;margin:8px 0 0">📅 ${H ? '2027 का वार्षिक फल इस रिपोर्ट में शामिल है।' : 'Your 2027 forecast is already included in this report.'}</p>` : `<label class="ao"><span><b>📅 ${H ? '2027 का वार्षिक फल' : '2027 Year Forecast'}</b><small>${H ? 'करियर, धन, रिश्ते और स्वास्थ्य पर तिमाही-वार मार्गदर्शन' : 'Quarter-by-quarter guide for career, money, relationships and health'} · <s>₹${ADD.forecastMrp}</s> ₹${ADD.forecast}</small></span><input type="checkbox" id="fc"${S.forecast ? ' checked' : ''}></label>`);
   $('tot').textContent = `₹${totalOf()}`;
-  $('totBrk').textContent = [`${pT(p)} ₹${p.price}`, ex ? (H ? `${ex} अतिरिक्त × ₹${ADD.extraQ}` : `${ex} extra × ₹${ADD.extraQ}`) : '', S.forecast && !na ? (H ? `वार्षिक फल ₹${ADD.forecast}` : `forecast ₹${ADD.forecast}`) : ''].filter(Boolean).join(' + ');
+  $('totBrk').textContent = [`${pT(p)} ₹${p.price}`, ex ? (H ? `${ex} अतिरिक्त × ₹${ADD.extraQ}` : `${ex} extra × ₹${ADD.extraQ}`) : '', S.forecast && fcOk(p) ? (H ? `वार्षिक फल ₹${ADD.forecast}` : `forecast ₹${ADD.forecast}`) : ''].filter(Boolean).join(' + ');
   const n = nQ();
-  $('rec').textContent = isMuh() ? '' : S.topic === 'partner' ? (H ? '✓ आपके लिए सुझाव: आपने किसी व्यक्ति के बारे में पूछा' : '✓ Suggested for you: you asked about a person') : (H ? `✓ आपके ${n} प्रश्नों के अनुसार सुझाया गया। आप बदल सकते हैं।` : `✓ Suggested from your ${n} question${n > 1 ? 's' : ''}. You can change it.`);
+  $('rec').textContent = isMuh() ? '' : S.pkg ? t('recPkg') : S.topic === 'partner' ? (H ? '✓ आपके लिए सुझाव: आपने किसी व्यक्ति के बारे में पूछा' : '✓ Suggested for you: you asked about a person') : (H ? `✓ आपके ${n} प्रश्नों के अनुसार सुझाया गया। आप बदल सकते हैं।` : `✓ Suggested from your ${n} question${n > 1 ? 's' : ''}. You can change it.`);
 }
 $('addons').onclick = e => { if (e.target.closest('#xPlus')) addExtra(); else if (e.target.closest('#xMinus')) removeExtra(); };
 $('addons').onchange = e => { if (e.target.id === 'fc') { S.forecast = e.target.checked; renderAddons(); save(); } };
@@ -2390,7 +2439,7 @@ $('goSubmit').onclick = async () => {
   try {
     const b = me(), id = S.oid, qs = S.qs.filter(q => q.trim()), extraQ = noAdd(p) ? 0 : Math.max(0, qs.length - p.q);
     const shot = shotFile ? await shrinkShot(shotFile) : '';
-    const payload = { id, planId: p.id, price: p.price + extraQ * ADD.extraQ + (S.forecast && !noAdd(p) ? ADD.forecast : 0), extraQ, forecast: !noAdd(p) && S.forecast, email: S.email, lang: S.lang || S.ui || 'en', birth: b, utr, shot, lid: S.lid || undefined,
+    const payload = { id, planId: p.id, price: p.price + extraQ * ADD.extraQ + (S.forecast && !noAdd(p) ? ADD.forecast : 0), extraQ, forecast: fcOk(p) && S.forecast, email: S.email, lang: S.lang || S.ui || 'en', birth: b, utr, shot, lid: S.lid || undefined,
       muh: isMuh() ? { event: S.muh.event, from: S.muh.from, to: S.muh.to, city: S.muh.city } : null, partner: S.topic === 'partner' && S.partner.place ? them() : null };
     if (np && !shot && !utr) { payload.paidNoProof = true; payload.payerName = payer; } else if (payer) payload.payerName = payer;
     if (CONFIG.SEAL_KEY) { try { payload.sealed = await seal(JSON.stringify({ qs }), id); } catch (e) { console.error(e); payload.qs = qs; } } else payload.qs = qs;
@@ -2440,6 +2489,104 @@ if (!S.ui && savedUi) S.ui = savedUi;
 L = S.ui === 'hi' ? 1 : 0; applyLang(); show('ask', false);
 if (!S.ui && !location.hash.match(/^#(admin|report|feedback)/)) $('langPop').classList.remove('hide');
 else if (S.qs[0] && S.name) toast(t('tBack'));
+
+/* ---------------- help sheet + policy pages (payment-gateway compliance) ---------------- */
+const LG = Object.assign({ owner: '', address: '', city: '', phone: '', updated: '16 December 2026', deliveryHrs: 24, refundDays: '5–7' }, CONFIG.LEGAL || {});
+const IGH = CONFIG.INSTAGRAM ? 'https://ig.me/m/' + CONFIG.INSTAGRAM : '';
+const MAILH = CONFIG.SUPPORT_EMAIL ? 'mailto:' + CONFIG.SUPPORT_EMAIL : '';
+
+/* Help sheet: two ways to reach us */
+(function () {
+  const sh = document.createElement('div'); sh.id = 'helpSheet'; sh.className = 'hsheet hide';
+  sh.innerHTML = `<div class="hs-bg" data-x></div><div class="hs-card" role="dialog" aria-modal="true" aria-labelledby="hsT">
+    <h3 id="hsT"></h3><p id="hsS"></p>
+    <a class="hs-opt" id="hsIg" target="_blank" rel="noopener"><span class="hs-i">💬</span><span><b id="hsIgT"></b><small id="hsIgS"></small></span></a>
+    <a class="hs-opt" id="hsMail"><span class="hs-i">✉️</span><span><b id="hsMailT"></b><small>${esc(CONFIG.SUPPORT_EMAIL || '')}</small></span></a>
+    <p class="hs-note" id="hsN"></p><button type="button" class="hs-close" data-x id="hsX"></button></div>`;
+  document.body.appendChild(sh);
+  const H = () => (typeof S !== 'undefined' && S.ui === 'hi');
+  const open = () => {
+    const h = H(), oid = (typeof S !== 'undefined' && S.oid) || '';
+    const tx = h ? ['हम कैसे मदद करें?', 'ग़लत ईमेल, भुगतान, रिपोर्ट या कोई भी सवाल, जैसा आपको आसान लगे वैसे संपर्क करें।', 'Instagram पर मैसेज करें', 'सबसे तेज़ जवाब', 'ईमेल भेजें', oid ? `अपना ऑर्डर ID ${oid} ज़रूर लिखें।` : 'ऑर्डर कर चुके हैं तो ऑर्डर ID ज़रूर लिखें।', 'बंद करें']
+      : ['How can we help?', 'Wrong email, payment, your report or any question. Reach us whichever way suits you.', 'Message us on Instagram', 'Usually the fastest reply', 'Send us an email', oid ? `Please mention your order ID ${oid}.` : 'If you have placed an order, please mention your order ID.', 'Close'];
+    ['hsT', 'hsS', 'hsIgT', 'hsIgS', 'hsMailT', 'hsN', 'hsX'].forEach((id, i) => $(id).textContent = tx[i]);
+    $('hsIg').classList.toggle('hide', !IGH); $('hsIg').href = IGH || '#';
+    $('hsMail').classList.toggle('hide', !MAILH);
+    $('hsMail').href = MAILH + '?subject=' + encodeURIComponent(oid ? `Help with order ${oid}` : 'Help needed') + (oid ? '&body=' + encodeURIComponent(`Order ID: ${oid}\n\n`) : '');
+    sh.classList.remove('hide');
+  };
+  window.openHelp = open;
+  sh.addEventListener('click', e => { if (e.target.closest('[data-x]')) sh.classList.add('hide'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') sh.classList.add('hide'); });
+  document.addEventListener('click', e => { const a = e.target.closest('[data-help]'); if (a) { e.preventDefault(); open(); } });
+  ['igTop'].forEach(id => { const a = $(id); if (a) { a.removeAttribute('target'); a.href = '#'; a.setAttribute('data-help', ''); a.classList.remove('hide'); } });
+  document.querySelectorAll('.iglink').forEach(a => { a.removeAttribute('target'); a.href = '#'; a.setAttribute('data-help', ''); a.classList.remove('hide'); });
+})();
+
+/* Policy pages: #policy/about, /terms, /privacy, /refund, /delivery, /contact */
+const PAGES = ['about', 'terms', 'privacy', 'refund', 'delivery', 'contact'];
+const PTITLE = { about: 'About us', terms: 'Terms of Service', privacy: 'Privacy Policy', refund: 'Refund & Cancellation', delivery: 'Service Delivery', contact: 'Contact us' };
+function legalHTML(k) {
+  const B = esc(CONFIG.BUSINESS_NAME), em = esc(CONFIG.SUPPORT_EMAIL || ''), ig = CONFIG.INSTAGRAM ? '@' + esc(CONFIG.INSTAGRAM) : '';
+  const site = esc(location.host || 'nakshatradarpan.in'), hrs = LG.deliveryHrs;
+  const owner = LG.owner && LG.owner.toLowerCase() !== String(CONFIG.BUSINESS_NAME).toLowerCase() ? `${B} is operated by <b>${esc(LG.owner)}</b>` : `<b>${B}</b>${LG.address ? `, based in ${esc(LG.address)},` : ''}`;
+  const prices = CONFIG.PLANS.map(p => `<li>${esc(p.title)}: <b>₹${p.price}</b></li>`).join('')
+    + `<li>Extra question (where offered): <b>₹${CONFIG.ADDONS.extraQ}</b> each</li><li>2027 Year Forecast add-on (where offered): <b>₹${CONFIG.ADDONS.forecast}</b></li>`;
+  const contact = `<ul class="lg-c"><li>Email: <a href="${MAILH}">${em}</a></li>${IGH ? `<li>Instagram: <a href="${IGH}" target="_blank" rel="noopener">${ig}</a></li>` : ''}${LG.phone ? `<li>Phone: ${esc(LG.phone)}</li>` : ''}${LG.address ? `<li>Address: ${esc(LG.address)}</li>` : ''}</ul>`;
+  const P = {
+    about: `<p>${owner} is an online Vedic astrology (Jyotish) service. We prepare personal written readings from a person's birth details: answers to specific questions, a full Kundli report, a yearly forecast, Kundli Milan (marriage matching) and Muhurat (auspicious timing).</p>
+      <p>Your birth chart is calculated using the Lahiri ayanamsa, whole-sign houses and the Vimshottari Dasha system. Readings are written in English or Hindi and delivered by email as a PDF.</p>
+      <h3>Our services and prices</h3><ul>${prices}</ul><p>All prices are in Indian Rupees (INR) and include everything for that service. There are no subscriptions and no recurring charges.</p>
+      <h3>Get in touch</h3>${contact}`,
+    terms: `<p>These terms apply when you use ${site} or order a reading from ${B}. By placing an order you agree to them.</p>
+      <h3>1. The service</h3><p>We provide personalised astrological readings delivered digitally. Astrology is a traditional system of interpretation. Our readings describe what a birth chart indicates; they are guidance for reflection and decision-making, not a guarantee of any outcome.</p>
+      <h3>2. Not professional advice</h3><p>Readings are not a substitute for medical, psychological, legal or financial advice. For health, legal or money matters, please consult a qualified professional. Do not stop or delay any treatment because of a reading.</p>
+      <h3>3. Eligibility</h3><p>You must be 18 or older to place an order. If you order a reading about another person (for example for Kundli Milan), you confirm you have their permission to share their birth details.</p>
+      <h3>4. Your details</h3><p>Readings depend on the birth date, time and place you provide. Please check them carefully. We are not responsible for a reading based on incorrect details you entered, though we will try to help (see the Refund & Cancellation policy).</p>
+      <h3>5. Orders and payment</h3><p>Prices are shown in INR before you pay and the final amount is shown on the payment step. Payment is made by UPI. An order is confirmed once we verify the payment. We may decline or cancel an order if a payment cannot be verified, in which case any amount received is refunded.</p>
+      <h3>6. Delivery</h3><p>Readings are delivered by email as described in our Service Delivery policy. There is no physical shipping.</p>
+      <h3>7. Use of your reading</h3><p>Your reading is for your personal use. The website, its design and its content belong to ${B} and may not be copied or resold.</p>
+      <h3>8. Acceptable use</h3><p>Please do not submit false payment references, abusive content, or details of people without their consent. We may refuse service in such cases.</p>
+      <h3>9. Liability</h3><p>To the extent permitted by law, our total liability for any order is limited to the amount you paid for it. We are not liable for decisions you make based on a reading.</p>
+      <h3>10. Changes</h3><p>We may update these terms and our prices. The version shown at the time of your order applies to that order.</p>
+      <h3>11. Governing law</h3><p>These terms are governed by the laws of India${LG.city ? `, and the courts of ${esc(LG.city)} have jurisdiction` : ''}.</p>
+      <h3>12. Contact</h3>${contact}`,
+    privacy: `<p>This policy explains what ${B} collects, why, and how long it is kept. We collect only what is needed to prepare and deliver your reading.</p>
+      <h3>What we collect</h3><ul><li>Your name, gender and email address</li><li>Birth date, time and place (and those of a partner, if you order Kundli Milan)</li><li>The questions you ask</li><li>Payment reference (UTR), payer name and, if you upload one, a payment screenshot</li><li>Basic, anonymous visit counts to understand how the site is used</li></ul>
+      <p>We never ask for or store your UPI PIN, card or bank details. Payments go directly through your UPI app.</p>
+      <h3>How we use it</h3><ul><li>To calculate your chart and prepare your reading</li><li>To verify your payment</li><li>To email your reading, order updates and, if you leave an order unfinished, one reminder</li><li>To answer your support requests</li><li>To keep accounting records required by law</li></ul>
+      <h3>Preview in your browser</h3><p>The free chart preview is calculated on your own device.</p>
+      <h3>Service providers</h3><p>We use trusted providers to run the service: secure cloud hosting and storage (Amazon Web Services, India region), email delivery, and an AI writing service that helps draft the reading text from your calculated chart. They process data only to provide the service to us. We do not sell or rent your data, and we do not use it for advertising.</p>
+      <h3>How long we keep it</h3><ul><li>Payment screenshots: deleted as soon as the order is completed or declined</li><li>Birth details, questions and the reading: deleted 7 days after delivery (30 days for unfinished orders)</li><li>Order and payment record (order ID, name, email, plan, amount, payment reference): kept about 13 months for accounting and tax purposes</li></ul>
+      <p>Please save the PDF we email you; after 7 days we cannot resend it.</p>
+      <h3>Your choices</h3><p>You can ask us to correct your email, or to delete your details sooner, by contacting us. We will respond within 7 days.</p>
+      <h3>Contact</h3>${contact}`,
+    refund: `<p>Every reading is prepared personally for your chart, so we have kept this policy simple and fair.</p>
+      <h3>You get a full refund if</h3><ul><li>We cannot deliver your reading within ${hrs * 2} hours of confirming your payment</li><li>We decline your order (for example, if we cannot match it to your payment), and the payment did reach us</li><li>You were charged twice for the same order</li><li>You cancel before we start preparing your reading (see below)</li></ul>
+      <h3>Cancellation</h3><p>You can cancel an order until we begin preparing it, by messaging us with your order ID. Once the reading has been prepared, it cannot be cancelled.</p>
+      <h3>After delivery</h3><p>Because each reading is a personalised digital service, we do not offer refunds once it has been delivered. Instead, we will make it right:</p>
+      <ul><li><b>Wrong email:</b> we update it and resend your reading</li><li><b>Typing mistake in birth details:</b> tell us within 48 hours of delivery and we prepare it again once, free of charge</li><li><b>Report incomplete or did not open:</b> we regenerate and resend it</li></ul>
+      <h3>How refunds are paid</h3><p>Approved refunds are sent to the same UPI account you paid from, within ${LG.refundDays} working days. Please share your order ID and payment reference (UTR) when you write to us.</p>
+      <h3>Contact</h3>${contact}`,
+    delivery: `<p>${B} provides a digital service. Nothing is shipped physically.</p>
+      <h3>How you receive your reading</h3><ul><li>Your reading is emailed to the address you enter, as a PDF attachment</li><li>You can also view it on our <a href="#report">Check my report</a> page using your order ID and email</li></ul>
+      <h3>When</h3><p>Once your payment is verified, readings are usually delivered within a few hours, and within ${hrs} hours at the latest. Full Kundli reports can take a little longer than single answers. Orders can be placed at any time.</p>
+      <h3>If it hasn't arrived</h3><ul><li>Check your Spam or Promotions folder</li><li>Check the status on <a href="#report">Check my report</a></li><li>Message us with your order ID and we will resend it, or correct your email if needed</li></ul>
+      <h3>Contact</h3>${contact}`,
+    contact: `<p>We are happy to help with orders, payments, wrong email addresses, your reading or any other question.</p>${contact}
+      <p>We usually reply within a few hours, and within 24 hours at the latest. Please include your order ID if you have one.</p>
+      <div class="lg-btns">${IGH ? `<a class="btn" href="${IGH}" target="_blank" rel="noopener">💬 Message on Instagram</a>` : ''}${MAILH ? `<a class="btn" href="${MAILH}?subject=${encodeURIComponent('Support request')}">✉️ Email us</a>` : ''}</div>`
+  };
+  return `<p class="lg-up">Last updated: ${esc(LG.updated)}</p>${P[k]}`;
+}
+function showLegal() {
+  const m = /^#policy\/(\w+)/.exec(location.hash), k = m && PAGES.includes(m[1]) ? m[1] : null;
+  document.body.classList.toggle('mode-legal', !!k);
+  if (!k) return;
+  $('lgNav').innerHTML = PAGES.map(p => `<a href="#policy/${p}"${p === k ? ' class="on"' : ''}>${PTITLE[p]}</a>`).join('');
+  $('lgH').textContent = PTITLE[k]; $('lgBody').innerHTML = legalHTML(k); window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showLegal); showLegal();
 
 /* ---------------- which screen: home, #report, #admin ---------------- */
 function route() {
