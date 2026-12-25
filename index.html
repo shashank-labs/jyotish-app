@@ -458,6 +458,8 @@ body.mode-admin #wz,body.mode-track #wz,body.mode-fb #wz{display:none}
 #wz .mode{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;color:var(--txt);font:inherit;cursor:pointer}
 #wz .mode .mi{font-size:1.4rem}#wz .mode .mt{flex:1}#wz .mode .mt b{display:block;font-size:1rem}#wz .mode .mt small{color:var(--mut);font-size:.82rem}
 #wz .mode .mc{color:var(--gold2);font-size:1.4rem}
+#wz .mgh{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:4px 0 8px}
+#wz .ainote{color:var(--mut);font-size:.8rem;margin:8px 0 0;text-align:center}
 #wz .mode.on{border-color:var(--gold);background:linear-gradient(135deg,#3b2a12,#241b52);box-shadow:0 0 0 2px rgba(255,195,90,.25)}
 #wz .mode.on .mc{font-size:1rem}
 #wz .mban{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(135deg,#3b2a12,#241b52);border:1px solid var(--gold);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:.92rem}
@@ -569,6 +571,51 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
 #wz .upsell,#wz .upg,#wz .fnote{margin:12px 0 4px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--gold);background:rgba(255,195,90,.07);font-size:.92rem;line-height:1.45}
 #wz .upsell b,#wz .upg b,#wz .fnote b{color:var(--gold2)}
 #wz .upsell small,#wz .upg small,#wz .fnote small{display:block;color:var(--mut);font-size:.82rem;margin-top:3px}
+.shbtn{display:inline-flex;align-items:center;gap:8px;background:rgba(255,195,90,.1);border:1.5px solid var(--gold);color:var(--gold2);border-radius:99px;padding:8px 16px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;margin:2px 0 12px}
+.shbtn:disabled{opacity:.7}.shbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.shbtns .upbtn{text-decoration:none;display:inline-block;margin:0}.upbtn.ghost{background:none;border:1.5px solid var(--gold);color:var(--gold2)}
+#wz .blurw{position:relative;margin-top:4px}#wz .blurd{filter:blur(7px);opacity:.75;pointer-events:none;user-select:none}
+#wz .lockov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.92rem;color:var(--txt);padding:0 10px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#wz .door{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px;color:var(--txt);font:inherit;cursor:pointer}
+#wz .door.main{border-color:var(--gold);background:linear-gradient(135deg,rgba(255,195,90,.16),rgba(255,195,90,.04))}
+#wz .door .dic{font-size:1.9rem}#wz .door .dt{flex:1}#wz .door .dt b{display:block;font-size:1.12rem}#wz .door .dt small{color:var(--mut);font-size:.85rem;line-height:1.35;display:block;margin-top:2px}
+#wz .door .free{margin:0;align-self:flex-start}
+#wz .dpts{list-style:none;padding:0;margin:6px 0 0;font-size:.88rem;color:var(--mut)}#wz .dpts li{padding:3px 0}#wz .dpts li::before{content:"✓ ";color:#7fd6a4;font-weight:700}
+#wz .pph{font-weight:700;color:var(--gold2);margin:18px 0 8px;font-size:1.02rem}#wz .pph2{color:var(--mut);font-size:.85rem;margin:14px 0 6px}
+#wz .pp{position:relative;display:block;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:9px;cursor:pointer}
+#wz .pp.on{border-color:var(--gold);background:rgba(255,195,90,.08)}#wz .pp b{display:block;padding-right:56px}#wz .pp small{display:block;color:var(--mut);font-size:.84rem;margin-top:3px;line-height:1.4}
+#wz .pp .pr{position:absolute;right:14px;top:12px;font-weight:800;color:var(--gold2);font-size:1.08rem}#wz .pp.sm{padding:10px 14px}
+#wz .pp.best{border-color:rgba(127,214,164,.55)}#wz .pp.best.on{border-color:var(--gold)}
+#wz .pp .bv{display:inline-block;font-size:.7rem;font-weight:700;background:#7fd6a4;color:#10301f;border-radius:99px;padding:2px 8px;margin-bottom:5px}
+#wz .pp .perq{display:inline-block;font-size:.76rem;font-weight:700;color:#7fd6a4;margin-top:2px}
+#wz .cmpt{width:100%;border-collapse:collapse;font-size:.8rem;margin:4px 0 10px}#wz .cmpt th,#wz .cmpt td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.07);text-align:center}
+#wz .cmpt td:first-child{text-align:left;color:var(--mut);width:46%}#wz .cmpt th{color:var(--gold2);font-size:.86rem}#wz .cmpt .on{background:rgba(255,195,90,.08)}
+#wz .cmpt .ty{color:#7fd6a4;font-weight:700}#wz .cmpt .tn{color:rgba(255,255,255,.25)}
+#wz .ovcta{margin:12px 0 4px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--gold);background:rgba(255,195,90,.07);font-size:.92rem;line-height:1.45}#wz .ovcta .upbtn{display:block}
+#wz .pp .smp{background:none;border:0;padding:6px 0 0;color:var(--gold2);text-decoration:underline;font:inherit;font-size:.82rem;cursor:pointer}
+.smpdlg{position:fixed;inset:0;background:rgba(5,3,15,.72);z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.smpbox{background:#1c1538;color:var(--txt);width:100%;max-width:560px;max-height:86vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;border:1px solid var(--line)}
+@media(min-width:700px){.smpdlg{align-items:center}.smpbox{border-radius:20px}}
+.smph{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.smph b{color:var(--gold2)}
+.smph button{background:none;border:0;color:var(--txt);font-size:1.2rem;cursor:pointer;padding:4px 8px}
+.smpb{padding:6px 18px 22px;overflow:auto;font-size:.93rem;line-height:1.55}.smpb h3{color:var(--gold2);font-size:1rem;margin:14px 0 4px}.smpb .snote{font-size:.8rem;color:var(--mut);background:rgba(255,255,255,.05);border-radius:10px;padding:8px 10px;margin-top:12px}
+.smpb .smore{color:var(--mut);font-size:.85rem;font-style:italic}.smpb ol{padding-left:20px}
+#wz .kt{width:100%;border-collapse:collapse;font-size:.88rem}#wz .kt td{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:middle}
+#wz .kt td small{display:block;color:var(--mut);font-size:.72rem}#wz .kt td:first-child{width:48%}#wz .kt td:nth-child(2){width:auto;min-width:90px}#wz .kt .ks{text-align:right;font-weight:700;white-space:nowrap;width:44px}
+#wz .kb{display:block;height:7px;border-radius:9px;background:rgba(255,255,255,.08);margin:0 10px;overflow:hidden}#wz .kb i{display:block;height:100%;border-radius:9px}
+#wz .kb i.g{background:#7fd6a4}#wz .kb i.m{background:#e8c77d}#wz .kb i.z{background:#e48b7a}
+#wz .free{font-size:.7rem;background:#7fd6a4;color:#10301f;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+#wz .moffer{margin-top:12px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--gold);background:rgba(255,195,90,.07);font-size:.9rem;line-height:1.45}#wz .moffer ul{margin:6px 0 0 18px;padding:0}
+#wz .mtt{margin:12px 0 4px;padding:13px 14px;border-radius:14px;border:1.5px solid rgba(255,195,90,.45);background:rgba(255,195,90,.06);font-size:.92rem;line-height:1.45}
+#wz .mtt .k{font-weight:700;color:var(--gold2);margin-bottom:6px}
+.mtbar{display:grid;grid-template-columns:repeat(36,1fr);gap:2px;margin:8px 0 3px}
+.mtbar i{height:20px;border-radius:2px;background:rgba(200,190,225,.28)}
+.mtbar i.s{background:#e8c77d}.mtbar i.x{background:#c99a2e}.mtbar i.b{background:#5fbf86}
+.prep .prow{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:6px;font-size:.78rem}.mtrep.prep .prow .mtbar{margin:3px 0;height:auto;align-items:stretch}.mtrep.prep .mtbar i{height:16px;min-height:0;align-self:auto}.mtrep.prep .mtx{margin-top:0;grid-template-columns:repeat(6,1fr)}.mtrep.prep .mtx span{font-size:.64rem}
+.mtends{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mut)}
+.mtlg{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;color:var(--mut);margin-top:4px}.mtlg b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.mtrep{margin:18px 0}.mtrep .mtbar i{height:auto;min-height:3px;align-self:end}.mtrep .mtbar{height:90px;align-items:end}
+.mtrep .mtx{display:grid;grid-template-columns:repeat(6,1fr);white-space:nowrap;font-size:.68rem;color:var(--mut);margin-top:3px}
+@media print{.mtbar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 #wz .upbtn{margin-top:8px;background:var(--gold);color:#1a1033;border:0;border-radius:99px;padding:8px 14px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
 #wz .upbtn.done{background:none;color:var(--ok);padding:8px 0;cursor:default}
 .flinks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
@@ -590,6 +637,10 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
   <section class="screen on" data-s="ask">
     <h1 id="askH"></h1>
     <p class="sub" id="askSub"></p>
+    <button type="button" class="door main" id="doorK"><span class="dic">🪐</span><span class="dt"><b data-i="dK"></b><small data-i="dKs"></small></span><span class="free" data-i="freeTag"></span></button>
+    <button type="button" class="mode door" id="modeMatch" data-m="partner"><span class="dic">❤️</span><span class="dt"><b data-i="dM"></b><small data-i="dMs"></small></span><span class="free" data-i="freeTag"></span></button>
+    <ul class="dpts" id="dpts"></ul>
+    <div class="hide" id="legacyAsk">
     <button type="button" class="link hide" id="mOff" style="margin:-6px 0 10px;padding:0"></button>
     <div id="qArea">
       <div class="qlist" id="qlist"></div>
@@ -599,13 +650,17 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
       <div id="pStripWrap"><div class="pshead" data-i="pickPlan"></div><div class="pstrip" id="pStrip"></div></div>
     </div>
     <div class="or2"><span data-i="orMore"></span></div>
+    <div id="marGrp">
+    <div class="mgh" data-i="marHead"></div>
+    <button type="button" class="mode" id="modeMt" data-m="marry"><span class="mi">💍</span><span class="mt"><b data-i="mMt"></b><small data-i="mMtS"></small></span><span class="mc">›</span></button>
+    
+    </div>
     <button type="button" class="mode" id="modeFc" data-m="forecast"><span class="mi">📅</span><span class="mt"><b data-i="mFc"></b><small data-i="mFcS"></small></span><span class="mc">›</span></button>
     <button type="button" class="mode hide" id="modeFull" data-m="fullk"><span class="mi">📜</span><span class="mt"><b data-i="mFull"></b><small data-i="mFullS"></small></span><span class="mc">›</span></button>
-    <button type="button" class="mode" id="modeMatch" data-m="partner"><span class="mi">❤️</span><span class="mt"><b data-i="mMatch"></b><small data-i="mMatchS"></small></span><span class="mc">›</span></button>
     <button type="button" class="mode hide" id="modeMuh" data-m="muhurat"><span class="mi">🪔</span><span class="mt"><b data-i="mMuh"></b><small data-i="mMuhS"></small></span><span class="mc">›</span></button>
-    <div class="spacer"></div>
     <button class="go" type="button" id="goAsk" data-i="cont"></button>
-    <p class="center" style="margin-top:10px;font-size:.86rem;color:var(--mut)"><span data-i="already"></span> <a href="#report" style="color:var(--gold2)" data-i="checkMy"></a></p>
+    </div>
+    <p class="center" style="margin-top:14px;font-size:.86rem;color:var(--mut)"><span data-i="already"></span> <a href="#report" style="color:var(--gold2)" data-i="checkMy"></a></p>
   </section>
 
   <section class="screen" data-s="name">
@@ -615,9 +670,9 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
     <input id="nm" autocomplete="name" data-tp="nmPh">
     <label data-i="gender"></label>
     <div class="seg" id="gender"><button type="button" data-v="Male" data-i="male"></button><button type="button" data-v="Female" data-i="female"></button><button type="button" data-v="Other" data-i="other"></button></div>
-    <label for="em" data-i="email"></label>
+    <div id="emBox"><label for="em" data-i="email"></label>
     <input id="em" type="email" autocomplete="email" placeholder="you@gmail.com">
-    <p style="color:var(--mut);font-size:.82rem;margin-top:6px" data-i="emailNote"></p>
+    <p style="color:var(--mut);font-size:.82rem;margin-top:6px" data-i="emailNote"></p></div>
     <div class="spacer"></div>
     <button class="go" type="button" id="goName" data-i="cont"></button>
   </section>
@@ -669,10 +724,13 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
   <section class="screen" data-s="peek">
     <h2 id="peekH"></h2>
     <p class="sub" data-i="peekSub"></p>
+    <div id="shareK"></div>
     <div class="facts" id="facts"></div>
     <div class="flags" id="flags"></div>
     <div class="card peek" id="peek"></div>
     <div class="card ov" id="ov"></div>
+    <div id="peekPlans"></div>
+    <div class="mtt hide" id="mtTease"></div>
     <p style="color:var(--mut);font-size:.9rem" data-i="peekMore"></p>
     <div class="spacer"></div>
     <button class="go" type="button" id="goPeek" data-i="goPeek"></button>
@@ -683,7 +741,9 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
     <div class="rec" id="rec"></div>
     <div id="plans"></div>
     <div id="qWrap"><div class="sec" data-i="yourQs"></div>
+    <div class="tryq" id="pTry"></div>
     <div class="qlist" id="pqs"></div></div>
+    <div id="emWrap" class="hide"><div class="sec" data-i="emSec"></div><input id="em2" type="email" autocomplete="email" placeholder="you@gmail.com"><p style="color:var(--mut);font-size:.82rem;margin-top:6px" data-i="emailNote"></p></div>
     <div id="muhF" class="hide">
       <div class="sec" data-i="muhH"></div>
       <label for="mEvent" data-i="mEvent"></label><select id="mEvent"></select>
@@ -696,6 +756,7 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
     <div id="aoWrap"><div class="sec" data-i="addons"></div>
     <div id="addons"></div></div>
     <div class="tot"><span><span data-i="total"></span><small id="totBrk" style="display:block;color:var(--mut);font-size:.78rem;font-weight:400"></small></span><b id="tot">₹0</b></div>
+    <p class="ainote" data-i="aiNote"></p>
     <label data-i="ansLang"></label>
     <div class="seg" id="lang" style="grid-template-columns:1fr 1fr"><button type="button" data-v="en">English</button><button type="button" data-v="hi">हिंदी</button></div>
     <div class="spacer"></div>
@@ -819,10 +880,11 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
     </div>
   </div>
 </section>
+<div class="smpdlg hide" id="smpDlg" role="dialog" aria-modal="true" aria-labelledby="smpT"><div class="smpbox"><div class="smph"><b id="smpT"></b><button type="button" id="smpX" aria-label="Close">✕</button></div><div class="smpb" id="smpB"></div></div></div>
 </main>
 
 <footer><div class="wrap">
-  <p>Charts are computed in your browser with the Lahiri ayanamsa, whole-sign houses and mean Rahu. Jyotish guidance is for reflection and spiritual insight. It is not a substitute for medical, legal or financial advice.</p>
+  <p>Charts are computed in your browser with the Lahiri ayanamsa, whole-sign houses and mean Rahu. Readings are written with AI assistance from your computed chart. Jyotish guidance is for reflection and spiritual insight. It is not a substitute for medical, legal or financial advice.</p>
   <p class="igfoot">Questions, wrong email or any concern? <a href="#" data-help>Contact us</a> on Instagram or by email.</p>
   <p class="flinks"><a href="#policy/about">About</a><a href="#policy/contact">Contact</a><a href="#policy/terms">Terms</a><a href="#policy/privacy">Privacy</a><a href="#policy/refund">Refund &amp; Cancellation</a><a href="#policy/delivery">Service Delivery</a></p>
   <p><span id="bizFoot"></span></p>
@@ -852,7 +914,8 @@ const CONFIG = {
     { id: 'q3', title: 'Chart analysis + 3 questions', questions: 3, price: 101, mrp: 251, scope: 'questions', tag: 'Most popular', note: 'Your full chart analysis (planets, houses, Dasha, overview) + 3 detailed answers' },
     { id: 'fc', title: '2027 Year Forecast + 1 question', questions: 1, price: 101, mrp: 351, scope: 'questions', tag: 'New', note: 'Your chart analysis, a quarter-by-quarter 2027 forecast for career, money, relationships and health, plus 1 detailed answer' },
     { id: 'full', title: 'Full Kundli Report + 3 questions', questions: 3, price: 151, mrp: 501, scope: 'full', tag: 'Best value', note: 'Everything: all 12 areas of life, lifetime outlook, current Dasha & transits, Sade Sati, Mangal dosha, remedies, the 2027 forecast, plus 3 answers' },
-    { id: 'match', title: 'Compatibility (Kundli Milan)', questions: 1, price: 51, mrp: 251, scope: 'match', tag: 'New', note: 'Two birth charts matched: 36-point Guna Milan, Mangal dosha for both, marriage timing, and your question answered (for example, will it work with this person?)' },
+    { id: 'mt', title: 'When will I marry? report + 1 question', questions: 1, price: 101, mrp: 101, scope: 'questions', tag: 'New', note: 'A 36-month marriage timeline, your best 3 windows with reasons, partner profile from your 7th house, Venus, Navamsa and Darakaraka, Mangal dosha, plus 1 question on any topic (optional)' },
+    { id: 'match', title: 'Compatibility (Kundli Milan)', questions: 1, price: 51, mrp: 251, scope: 'match', tag: 'New', note: 'Both charts read in detail: what each koota means for you two, dosha exceptions and remedies, when both charts favour marriage, plus 1 optional question' },
   ]
 };
 </script>
@@ -1004,6 +1067,155 @@ const AS = (() => {
   }
   return { cast, SIGNS, SHORT, NAK, LORD, signOf, degStr, sidereal, lagna, tzOffset, YEAR };
 })();
+/* ---------------- marriage timing (identical to the server engine) ---------------- */
+// Marriage-timing points model (phase 1).
+// Parashari core (dasha + transits incl. double transit), Jaimini confirmation (chara dasha on Darakaraka / Upapada).
+// KP sub-lords and Varshaphal are left for phase 2. Ashtakavarga is not used yet.
+// Input: a chart from AS.cast() and the birth record. Output: scored months and merged windows.
+function makeMT(AS) {
+  const LORD = AS.LORD, sOf = AS.signOf, YEAR = AS.YEAR;
+  const ASP = { Mars: [4, 7, 8], Jupiter: [5, 7, 9], Saturn: [3, 7, 10] };
+  const SEVEN = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
+  const SAVYA = [0, 1, 2, 6, 7, 8];                       // Aries, Taurus, Gemini, Libra, Scorpio, Sagittarius
+  const aspects = (pl, from, to) => (ASP[pl] || [7]).some((n) => (from + n - 1) % 12 === to);
+  const touches = (pl, from, targets) => targets.some((t) => from === t || aspects(pl, from, t));
+  const nav = (lon) => Math.floor(lon * 9 / 30) % 12;    // navamsa (D9) sign
+  const jLord = (s) => (s === 7 ? 'Mars' : s === 10 ? 'Saturn' : LORD[s]);   // Scorpio/Aquarius: classical lord
+  // Jaimini rashi drishti: movable -> fixed (not the next sign), fixed -> movable (not the previous), dual -> dual
+  function rashiAspect(a, b) {
+    if (a === b) return false;
+    const ta = a % 3, tb = b % 3;
+    if (ta === 0 && tb === 1) return b !== (a + 1) % 12;
+    if (ta === 1 && tb === 0) return b !== (a + 11) % 12;
+    return ta === 2 && tb === 2;
+  }
+  // Chara dasha (K.N. Rao style): start from the lagna; direction by the 9th sign; years = count to the lord - 1 (own sign = 12).
+  // Second cycle: 12 minus the first cycle's years (own sign 12 again).
+  function charaDasha(c) {
+    const lag = c.asc.sign, fwd = SAVYA.includes((lag + 8) % 12), first = {}, list = [];
+    let t = c.utcMs;
+    for (let k = 0; k < 24 && t < c.utcMs + 110 * YEAR; k++) {
+      const s = ((lag + (fwd ? k : -k)) % 12 + 12) % 12, ls = c.P[jLord(s)].sign;
+      let y = SAVYA.includes(s) ? (ls - s + 12) % 12 : (s - ls + 12) % 12;
+      if (y === 0) y = 12;
+      if (k < 12) first[s] = y; else y = first[s] === 12 ? 12 : 12 - first[s] || 12;
+      list.push({ sign: s, start: t, end: t + y * YEAR }); t += y * YEAR;
+    }
+    return list;
+  }
+  function upapada(c) {
+    const s12 = (c.asc.sign + 11) % 12, ls = c.P[jLord(s12)].sign, d = (ls - s12 + 12) % 12;
+    let ar = (ls + d) % 12;
+    if (ar === s12 || ar === (s12 + 6) % 12) ar = (ar + 9) % 12;
+    return ar;
+  }
+
+  function natal(c, b) {
+    const known = !(b && b.tobUnknown), base = known ? c.asc.sign : c.P.Moon.sign;
+    const s7 = (base + 6) % 12, lord7 = LORD[s7], lord2 = LORD[(base + 1) % 12], lord11 = LORD[(base + 10) % 12];
+    const inSeventh = c.planets.filter((p) => p.sign === s7).map((p) => p.name);
+    const asp7 = c.planets.filter((p) => p.name !== 'Rahu' && p.name !== 'Ketu' && aspects(p.name, p.sign, s7)).map((p) => p.name);
+    const d9 = known ? { lag: nav(c.asc.lon) } : null;
+    if (d9) { d9.s7 = (d9.lag + 6) % 12; d9.lagLord = LORD[d9.lag]; d9.lord7 = LORD[d9.s7]; }
+    const moonS7 = (c.P.Moon.sign + 6) % 12;
+    const dk = SEVEN.reduce((a, p) => ((c.P[p].lon % 30) < (c.P[a].lon % 30) ? p : a), 'Sun');
+    return { known, base, s7, lord7, lord2, lord11, inSeventh, asp7, d9, moonS7, moonLord7: LORD[moonS7], dk, dkSign: c.P[dk].sign,
+      ul: known ? upapada(c) : null, chara: known ? charaDasha(c) : null };
+  }
+
+  function dashaPts(n, pl) {
+    const r = [];
+    if (pl === n.lord7) r.push([3, `${pl} rules the 7th house`]);
+    if (n.inSeventh.includes(pl)) r.push([2.5, `${pl} sits in the 7th house`]);
+    if (pl === 'Venus') r.push([2.5, 'Venus, the natural significator of marriage']);
+    if (n.d9 && (pl === n.d9.lagLord || pl === n.d9.lord7)) r.push([2, `${pl} rules the ${pl === n.d9.lord7 ? '7th house' : 'lagna'} of the Navamsa (D9)`]);
+    if (pl === 'Rahu') r.push([1.5, 'Rahu period, traditionally linked with marriage']);
+    if (n.asp7.includes(pl)) r.push([1.5, `${pl} aspects the 7th house`]);
+    if (pl === n.lord2 || pl === n.lord11) r.push([1, `${pl} rules the ${pl === n.lord2 ? '2nd (family)' : '11th (fulfilment)'} house`]);
+    r.sort((a, b) => b[0] - a[0]);
+    return r;
+  }
+
+  function scoreMonth(c, n, t) {
+    const why = [];
+    // dasha layer
+    const md = c.vim.list.find((x) => x.start <= t && t < x.end), ad = md && md.subs.find((x) => x.start <= t && t < x.end);
+    let dasha = 0;
+    if (ad) {
+      const a = dashaPts(n, ad.lord), m = dashaPts(n, md.lord);
+      if (a.length) { dasha += a[0][0]; why.push(`${ad.lord} antardasha: ${a[0][1]}`); }
+      if (m.length) { dasha += 1; why.push(`${md.lord} mahadasha is also connected (${m[0][1]})`); }
+      dasha = Math.min(5, dasha);
+    }
+    // transit layer
+    const p = AS.sidereal(t).pos, J = sOf(p.Jupiter.lon), S = sOf(p.Saturn.lon), R = sOf(p.Rahu.lon), K = sOf(p.Ketu.lon);
+    let tr = 0;
+    const tgtL = [n.s7, c.P[n.lord7].sign], tgtM = [n.moonS7, c.P[n.moonLord7].sign];
+    if (n.known && touches('Jupiter', J, tgtL) && touches('Saturn', S, tgtL)) { tr += 3; why.push('double transit: Jupiter and Saturn both influence the 7th house or its lord'); }
+    if (touches('Jupiter', J, tgtM) && touches('Saturn', S, tgtM)) { tr += 2; why.push('double transit counted from the Moon sign'); }
+    if (J === c.P.Venus.sign || J === c.P[n.lord7].sign) { tr += 1.5; why.push(`Jupiter transits over ${J === c.P.Venus.sign ? 'natal Venus' : 'the natal 7th lord'}`); }
+    if ([n.base, n.s7].includes(R) || [n.base, n.s7].includes(K)) { tr += 1; why.push('Rahu-Ketu cross the 1st-7th axis'); }
+    tr = Math.min(4, tr);
+    // Jaimini confirmation
+    let jai = 0;
+    if (n.chara) {
+      const cd = n.chara.find((x) => x.start <= t && t < x.end);
+      if (cd && [n.dkSign, n.ul].some((s) => cd.sign === s || rashiAspect(cd.sign, s))) {
+        jai = 1.5; why.push(`Jaimini chara dasha of ${AS.SIGNS[cd.sign].split(' ')[0]} activates the ${cd.sign === n.dkSign || rashiAspect(cd.sign, n.dkSign) ? 'Darakaraka (spouse significator)' : 'Upapada Lagna'}`);
+      }
+    }
+    const score = Math.round((dasha + tr + jai) * 10) / 10;
+    return { t, score, dasha, tr, jai, why, md: md && md.lord, ad: ad && ad.lord };
+  }
+
+  // Score the 15th of each month for `months` months from now; merge neighbouring good months into windows.
+  function compute(c, b, months = 36, now = Date.now()) {
+    const n = natal(c, b), d = new Date(now), list = [];
+    for (let k = 0; k < months; k++) list.push(scoreMonth(c, n, Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + k, 15, 6)));
+    const tier = (s) => (s >= 7 ? 'strongest' : s >= 5 ? 'supportive' : '');
+    // runs of consecutive months at the SAME level, so a long supportive stretch does not swallow a strong one
+    const windows = [];
+    for (const m of list) {
+      const tt = tier(m.score), last = windows[windows.length - 1];
+      if (!tt) continue;
+      if (last && last.tier === tt && m.t - last.endT < 40 * 864e5) { last.endT = m.t; last.months.push(m); if (m.score > last.peak.score) last.peak = m; }
+      else windows.push({ tier: tt, startT: m.t, endT: m.t, months: [m], peak: m });
+    }
+    for (const w of windows) {   // the peak months: the run around the peak within half a point of it
+      const i = w.months.indexOf(w.peak); let a = i, b2 = i;
+      while (a > 0 && w.months[a - 1].score >= w.peak.score - 0.5) a--;
+      while (b2 < w.months.length - 1 && w.months[b2 + 1].score >= w.peak.score - 0.5) b2++;
+      w.peakFrom = w.months[a].t; w.peakTo = w.months[b2].t;
+    }
+    const rank = (w) => (w.tier === 'strongest' ? 100 : 0) + w.peak.score;
+    const top = [...windows].sort((a, b2) => rank(b2) - rank(a) || a.startT - b2.startT).slice(0, 3).sort((a, b2) => a.startT - b2.startT);
+    const best = top.length ? [] : [...list].sort((a, b2) => b2.score - a.score).slice(0, 2).sort((a, b2) => a.t - b2.t);
+    return { natal: n, months: list, windows: top, best };
+  }
+
+  const my = (ms) => new Date(ms).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', month: 'short', year: 'numeric' });
+  function text(c, b, now) {
+    const r = compute(c, b, 36, now), n = r.natal, SN = (s) => AS.SIGNS[s];
+    const L = [];
+    L.push(`MARRIAGE TIMING DATA (computed by our points model; treat as ground truth, never invent other dates)`);
+    L.push(`Method: Parashari dasha factors (max 5) + transits incl. Jupiter-Saturn double transit (max 4) + Jaimini chara dasha confirmation (max 1.5); months scoring 7+ are "strongest", 5-7 "supportive". Next 36 months from ${my(r.months[0].t)}.`);
+    L.push(`Houses counted from the ${n.known ? 'Lagna' : 'Moon sign (birth time not known)'}: 7th house ${SN(n.s7)}, 7th lord ${n.lord7} in ${SN(c.P[n.lord7].sign)} (house ${(c.P[n.lord7].sign - n.base + 12) % 12 + 1})${c.P[n.lord7].dignity ? ', ' + c.P[n.lord7].dignity : ''}; planets in the 7th: ${n.inSeventh.join(', ') || 'none'}; aspecting the 7th: ${n.asp7.join(', ') || 'none'}.`);
+    L.push(`Venus in ${SN(c.P.Venus.sign)}${c.P.Venus.dignity ? ' (' + c.P.Venus.dignity + ')' : ''}; Jupiter in ${SN(c.P.Jupiter.sign)}${c.P.Jupiter.dignity ? ' (' + c.P.Jupiter.dignity + ')' : ''}.`);
+    if (n.d9) L.push(`Navamsa (D9): lagna ${SN(n.d9.lag)} (lord ${n.d9.lagLord}), 7th ${SN(n.d9.s7)} (lord ${n.d9.lord7}).`);
+    L.push(`Jaimini: Darakaraka (spouse significator) ${n.dk} in ${SN(n.dkSign)}${n.ul != null ? `; Upapada Lagna ${SN(n.ul)}` : '; Upapada not used because the birth time is not known'}.`);
+    if (r.windows.length) {
+      L.push('WINDOWS (best first in time order):');
+      for (const w of r.windows) L.push(`- ${my(w.startT)}${w.endT > w.startT ? ' to ' + my(w.endT) : ''}: ${w.tier.toUpperCase()} (peak ${w.peak.score}/10.5${w.peakTo > w.peakFrom ? `, highest ${my(w.peakFrom)} to ${my(w.peakTo)}` : ` in ${my(w.peak.t)}`}; ${w.peak.md} mahadasha / ${w.peak.ad} antardasha). Reasons at the peak: ${w.peak.why.join('; ')}.`);
+    } else {
+      L.push('WINDOWS: none reaches the supportive level (5+) in the next 36 months. Say this honestly and gently. Relatively better months:');
+      for (const m of r.best) L.push(`- ${my(m.t)}: score ${m.score}/10.5 (${m.md}/${m.ad}). ${m.why.join('; ') || 'few supporting factors'}.`);
+    }
+    if (!n.known) L.push('BIRTH TIME NOT KNOWN: lagna-based factors, the D9 and Jaimini were left out, so timing is less precise. Say so briefly.');
+    return { text: L.join('\n'), result: r };
+  }
+  return { compute, text, charaDasha, upapada, natal };
+}
+const MT = makeMT(AS);
 if (typeof module !== 'undefined') module.exports = AS;
 
 </script>
@@ -1488,7 +1700,9 @@ const OVX = {
   needTime: ['Your Lagna changes about every two hours, so it needs your birth time. Add it to see this part.', 'आपका लग्न लगभग हर दो घंटे में बदलता है, इसलिए इसके लिए जन्म समय चाहिए। यह भाग देखने के लिए जन्म समय जोड़ें।'],
   fromMoon: ['Your birth time is not known, so these are read from your Moon sign.', 'आपका जन्म समय ज्ञात नहीं है, इसलिए ये आपकी चंद्र राशि से पढ़े गए हैं।'],
   till: ['till', 'तक'],
-  western: ['In Western astrology your Sun sign would be {w}. Vedic signs follow the actual star positions, so they often differ by one.', 'पश्चिमी ज्योतिष में आपकी सूर्य राशि {w} होती। वैदिक राशियाँ तारों की वास्तविक स्थिति पर आधारित हैं, इसलिए अक्सर एक राशि का अंतर होता है।'],
+  cta: ['Your {m}–{a} period runs until {d}. Want to know what it means for your career, money or marriage?', 'आपकी {m}–{a} दशा {d} तक चलेगी। जानना चाहते हैं कि इसका आपके करियर, धन या विवाह पर क्या असर होगा?'],
+  ctaBtn: ['Ask 1 question · ₹{p}', '1 प्रश्न पूछें · ₹{p}'],
+  western: ['Your Vedic Sun sign is {v}. If you follow Western horoscopes, you may know yourself as {w}. The difference is normal: Vedic astrology uses the actual star positions, so the Sun sign is often one sign earlier. In Vedic astrology your Moon sign, {m}, matters more.', 'आपकी वैदिक सूर्य राशि {v} है। पश्चिमी राशिफल में आप स्वयं को {w} मानते होंगे। यह अंतर सामान्य है: वैदिक ज्योतिष तारों की वास्तविक स्थिति लेता है, इसलिए सूर्य राशि अक्सर एक राशि पहले होती है। वैदिक ज्योतिष में आपकी चंद्र राशि, {m}, अधिक महत्वपूर्ण है।'],
 };
 function pickStrengths(c, fromMoon) {
   const HS = { 1: 3, 2: 1, 3: 1.5, 4: 2, 5: 3, 6: 1.5, 7: 2, 8: 0, 9: 3, 10: 4, 11: 3, 12: 0 }, M = c.P.Moon.sign;
@@ -1514,8 +1728,9 @@ function chartOverview(c) {
   out.push(`<h3>${U('strengths')}</h3>${noTime ? `<p class="note">${X('fromMoon')}</p>` : ''}<ul>` + pickStrengths(c, noTime).map(({ p, h }) =>
     `<li><span class="gch" style="background:${GCOL[p.name]}">${esc(pl(p.name))}</span> <b>${esc(hi ? `${HI_ORD[h - 1]} भाव में` : `in your ${ORD(h)} house`)}</b>: ${T(OV.pih[p.name][h - 1])}</li>`).join('') + `</ul><p class="note">${U('hookStrengths')}</p>`);
   if (c.md && c.ad) out.push(`<h3>${U('period')}</h3>` + periodOV(c, hi, pl));
+  if (c.md && c.ad && ovTarget && ovTarget.id === 'ov' && typeof kFlow === 'function' && kFlow()) { const q1 = PLANS.find(x => x.id === 'q1'), mm = tm => new Date(tm).toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { month: hi ? 'long' : 'short', year: 'numeric' }); if (q1) out.push(`<div class="ovcta">${esc(OVX.cta[L].replace('{m}', pl(c.md.lord)).replace('{a}', pl(c.ad.lord)).replace('{d}', mm(c.ad.end)))}<button type="button" class="upbtn" data-ovq>${esc(OVX.ctaBtn[L].replace('{p}', q1.price))}</button></div>`); }
   const w = AS.signOf((P.Sun.lon + c.ayanamsa) % 360);
-  if (w !== P.Sun.sign) out.push(`<p class="note">${esc(OVX.western[L].replace('{w}', sgn(w)))}</p>`);
+  if (w !== P.Sun.sign) out.push(`<p class="note">${esc(OVX.western[L].replace('{w}', sgn(w)).replace('{v}', sgn(P.Sun.sign)).replace('{m}', sgn(P.Moon.sign)))}</p>`);
   out.push(`<p class="note">${U('note')}</p>`);
   return out.join('');
 }
@@ -1578,9 +1793,23 @@ if (CONFIG.API_URL) loadPay().catch(() => {});
 /* ---------------- report view (customer) ---------------- */
 const md2html = md => { const s = String(md).replace(/</g, '&lt;'); return window.marked ? marked.parse(s) : '<p>' + s.replace(/\n/g, '<br>') + '</p>'; };
 function matchTable(c, b, pb) { const S = matchSides(c, b, castBirth(pb), pb), m = match(S.cG, S.bG, S.cB, S.bB); return `<h2>5. Compatibility with ${esc(pb.name)}</h2><p>${esc(pb.name)} · ${esc(pb.dob)} · ${esc(pb.placeLabel)}</p><p><b>Marriage support: ${esc(m.leaning)}</b> · Shared marriage windows: ${m.shared.length ? m.shared.map(x => esc(my(x.start) + ' – ' + my(x.end))).join(', ') : 'none in the next 10 years'}</p><h3>Guna Milan: ${m.total} out of 36 · ${esc(m.verdict)}</h3><div class="scroll"><table><thead><tr><th>Koota</th><th>Area</th><th>Score</th><th>Details</th></tr></thead><tbody>${m.kootas.map(k => `<tr><td>${esc(k.name)}</td><td>${esc(k.area)}</td><td class="n">${k.score} / ${k.max}</td><td>${esc(k.note)}</td></tr>`).join('')}</tbody></table></div>`; }
+function mtPairHTML(P, lang) {
+  if (!P || !P.g) return '';
+  const H = lang === 'hi', tt = k => TX[k][H ? 1 : 0], cl = v => v >= 7 ? 'x' : v >= 5 ? 's' : '';
+  const row = (nm, cells) => `<div class="prow"><span>${esc(String(nm).split(' ')[0])}</span><div class="mtbar">${cells}</div></div>`;
+  const lab = P.g.filter((_, i) => i % 6 === 0).map(([tm]) => { const d = new Date(tm); return `<span>${d.toLocaleDateString(H ? 'hi-IN' : 'en-IN', { month: 'short' })} ${String(d.getFullYear()).slice(2)}</span>`; }).join('');
+  return `<div class="mtrep prep"><h3>${tt('ptRepH')}</h3>${row(P.gn, P.g.map(x => `<i class="${cl(x[1])}"></i>`).join(''))}${row(P.bn, P.b.map(x => `<i class="${cl(x[1])}"></i>`).join(''))}${row(tt('ptBoth'), P.g.map((x, i) => `<i class="${x[1] >= 5 && P.b[i][1] >= 5 ? 'b' : ''}"></i>`).join(''))}<div class="prow"><span></span><div class="mtx">${lab}</div></div><div class="mtlg">${tt('ptLg2')}</div><p style="font-size:.8rem;color:var(--mut);margin-top:6px">${tt('mtRepN')}</p></div>`;
+}
+function mtReportHTML(mt, lang) {
+  if (!mt || !mt.length) return '';
+  const H = lang === 'hi', tt = k => TX[k][H ? 1 : 0];
+  const bars = mt.map(([tm, sc]) => { const d = new Date(tm); return `<i class="${sc >= 7 ? 'x' : sc >= 5 ? 's' : ''}" style="height:${Math.max(4, Math.round(Math.min(sc, 10.5) / 10.5 * 100))}%" title="${d.toLocaleDateString(H ? 'hi-IN' : 'en-IN', { month: 'short', year: 'numeric' })} · ${sc}"></i>`; }).join('');
+  const lab = mt.filter((_, i) => i % 6 === 0).map(([tm]) => { const d = new Date(tm); return `<span>${d.toLocaleDateString(H ? 'hi-IN' : 'en-IN', { month: 'short' })} ${String(d.getFullYear()).slice(2)}</span>`; }).join('');
+  return `<div class="mtrep"><h3>${tt('mtRepH')}</h3><div class="mtbar">${bars}</div><div class="mtx">${lab}</div><div class="mtlg">${tt('mtLg')}</div><p style="font-size:.8rem;color:var(--mut);margin-top:6px">${tt('mtRepN')}</p></div>`;
+}
 function chartDetailsHTML(c, b, scope, pb) {
   if (scope === 'match' && pb) { const S = matchSides(c, b, castBirth(pb), pb), m = match(S.cG, S.bG, S.cB, S.bB), d = x => x.is ? `Present (Mars in house ${x.house}${x.from === 'Lagna' ? '' : ' from Moon sign'})` : `Not present${x.from === 'Lagna' ? '' : ' (checked from Moon sign)'}`, ln = (x, ch) => `${esc(x.name)} · ${esc(x.dob)} · ${esc(x.placeLabel)} · Chandra Rashi ${esc(AS.SIGNS[ch.P.Moon.sign])} · ${esc(ch.P.Moon.nak.name)} pada ${ch.P.Moon.nak.pada}`;
-    return `<h2>Compatibility (Kundli Milan)</h2><p>Groom: ${ln(S.bG, S.cG)}<br>Bride: ${ln(S.bB, S.cB)}</p><p><b>Marriage support: ${esc(m.leaning)}</b> · Shared marriage windows: ${m.shared.length ? m.shared.map(x => esc(my(x.start) + ' – ' + my(x.end))).join(', ') : 'none in the next 10 years'}</p><h3>Guna Milan score: ${m.total} out of 36 · ${esc(m.verdict)}</h3><div class="scroll"><table><thead><tr><th>Koota</th><th>Area</th><th>Score</th><th>Details</th></tr></thead><tbody>${m.kootas.map(k => `<tr><td>${esc(k.name)}</td><td>${esc(k.area)}</td><td class="n">${k.score} / ${k.max}</td><td>${esc(k.note)}</td></tr>`).join('')}</tbody></table></div><p>Mangal dosha: groom ${esc(d(m.mangalG))}; bride ${esc(d(m.mangalB))}.${m.unsure ? ' Birth time was not known for at least one person, so house-based points are approximate.' : ''}</p>`; }
+    return `<h2>Compatibility (Kundli Milan)</h2><p>Groom: ${ln(S.bG, S.cG)}<br>Bride: ${ln(S.bB, S.cB)}</p><p><b>Marriage support: ${esc(m.leaning)}</b></p><h3>Guna Milan score: ${m.total} out of 36 · ${esc(m.verdict)}</h3><div class="scroll"><table><thead><tr><th>Koota</th><th>Area</th><th>Score</th><th>Details</th></tr></thead><tbody>${m.kootas.map(k => `<tr><td>${esc(k.name)}</td><td>${esc(k.area)}</td><td class="n">${k.score} / ${k.max}</td><td>${esc(k.note)}</td></tr>`).join('')}</tbody></table></div><p>Mangal dosha: groom ${esc(d(m.mangalG))}; bride ${esc(d(m.mangalB))}.${m.unsure ? ' Birth time was not known for at least one person, so house-based points are approximate.' : ''}</p>`; }
   if (scope === 'muhurat') return `<h2>Your Muhurat</h2><p>${esc(b.name)} · Janma Nakshatra ${esc(c.P.Moon.nak.name)} pada ${c.P.Moon.nak.pada} · Chandra Rashi ${esc(AS.SIGNS[c.P.Moon.sign])}</p>`;
   const P = c.P, row = a => `<tr>${a.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`;
   const kv = a => `<div class="kv">${a.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
@@ -1614,7 +1843,7 @@ async function checkReport(quiet) {
       st.innerHTML = `<b style="color:var(--gold2)">✅ Your report is ready</b><br>Order ${esc(r.id)} · ${esc(r.plan.title)}. Available until ${fmtDate(r.expiresAt)}.`;
       tracked = r; const c = castBirth(r.report.birth);
       $('rTitle').textContent = `Report · ${r.name}`; $('rExp').textContent = `Available until ${fmtDate(r.expiresAt)}. Download the PDF to keep it.`;
-      $('rBody').innerHTML = chartDetailsHTML(c, r.report.birth, r.report.scope, r.report.partner) + md2html(renumber(r.report.md, r.report.scope, r.report.partner && r.report.scope !== 'match' ? 6 : 5));
+      $('rBody').innerHTML = chartDetailsHTML(c, r.report.birth, r.report.scope, r.report.partner) + mtReportHTML(r.report.mt, r.report.lang) + mtPairHTML(r.report.mtPair, r.report.lang) + md2html(renumber(r.report.md, r.report.scope, r.report.partner && r.report.scope !== 'match' ? 6 : 5)) + `<p style="color:var(--mut);font-size:.82rem;margin-top:18px">${t('aiNote')} ${hi() ? 'यह चिंतन और मार्गदर्शन के लिए है।' : 'It is for guidance and reflection.'}</p>`;
       $('reportCard').classList.remove('hide'); if (!quiet) $('reportCard').scrollIntoView({ behavior: 'smooth' });
     } else if (r.status === 'rejected') {
       $('reportCard').classList.add('hide');
@@ -1638,7 +1867,7 @@ $('rPdf').addEventListener('click', async () => {
 });
 $('rPrint').addEventListener('click', () => {
   if (!tracked) return; const rp = tracked.report;
-  $('printArea').innerHTML = `<h1>${esc(CONFIG.BUSINESS_NAME)} · Jyotish report</h1>${chartDetailsHTML(castBirth(rp.birth), rp.birth, rp.scope, rp.partner)}${md2html(renumber(rp.md, rp.scope, rp.partner && rp.scope !== 'match' ? 6 : 5))}<p style="font-size:10pt;color:#555">Guidance for reflection; not a substitute for professional advice.</p>`;
+  $('printArea').innerHTML = `<h1>${esc(CONFIG.BUSINESS_NAME)} · Jyotish report</h1>${chartDetailsHTML(castBirth(rp.birth), rp.birth, rp.scope, rp.partner)}${mtReportHTML(rp.mt, rp.lang)}${mtPairHTML(rp.mtPair, rp.lang)}${md2html(renumber(rp.md, rp.scope, rp.partner && rp.scope !== 'match' ? 6 : 5))}<p style="font-size:10pt;color:#555">Written with AI assistance from your computed chart. Guidance for reflection; not a substitute for professional advice.</p>`;
   try { window.print(); } catch (e) { toast('Printing is blocked here. Use Download PDF.'); }
 });
 
@@ -1948,7 +2177,7 @@ const TX = {
   pName: ['Their name', 'उनका नाम'], pTobU: ['Time not known', 'समय ज्ञात नहीं'], goPartner: ['See what the charts show', 'देखें कुंडलियाँ क्या कहती हैं'],
   peekSub: ['Calculated just now from the planets at your birth.', 'आपके जन्म के समय के ग्रहों से अभी गणना की गई।'],
   peekMore: ['Your full answer goes much deeper: house lords, aspects, Dasha timing and remedies, written for your exact question.', 'आपका पूरा उत्तर और गहराई में जाता है: भावेश, दृष्टि, दशा का समय और उपाय, आपके प्रश्न के अनुसार।'],
-  peekMoreM: ['Your full match report explains all 8 kootas in plain words, Mangal dosha for both, each chart\'s marriage timing, and answers your question.', 'आपकी पूरी मिलान रिपोर्ट में सभी 8 कूट सरल भाषा में, दोनों का मंगल दोष, दोनों कुंडलियों में विवाह का समय, और आपके प्रश्न का उत्तर होगा।'],
+  peekMoreM: ['This free match uses the 8 kootas of Ashtakoota Guna Milan. The detailed report reads both full charts.', 'यह मुफ़्त मिलान अष्टकूट गुण मिलान के 8 कूटों से है। विस्तृत रिपोर्ट दोनों पूरी कुंडलियाँ पढ़ती है।'],
   goPeek: ['Get my full answer', 'मेरा पूरा उत्तर पाएं'],
   planH: ['Choose your plan', 'अपना प्लान चुनें'], yourQs: ['Your questions', 'आपके प्रश्न'], addons: ['Add-ons', 'अतिरिक्त सेवाएँ'], total: ['Total', 'कुल'],
   ansLang: ['Language of your answers', 'उत्तरों की भाषा'], goPlan: ['Continue to payment', 'भुगतान के लिए आगे बढ़ें'],
@@ -1987,14 +2216,68 @@ const TX = {
   tSaveFail: ['Long-press the QR and choose “Save image” / “Download image”', 'QR को देर तक दबाएँ और “Save image” / “Download image” चुनें'],
   tSaved: ['QR saved. Open your UPI app → Scan → Gallery', 'QR सेव हो गया। UPI ऐप खोलें → स्कैन → गैलरी'],
   tBack: ['Welcome back, your answers are saved', 'फिर से स्वागत है, आपकी जानकारी सुरक्षित है'],
-  addedQ: ['✓ Added to your questions', '✓ आपके प्रश्नों में जुड़ गया'],
+  addedQ: ['✓ Added to your questions', '✓ आपके प्रश्नों में जुड़ गया'], addedQK: ['✓ Added. It will be in your question box when you choose a plan below.', '✓ जुड़ गया। नीचे प्लान चुनने पर यह आपके प्रश्न में होगा।'],
   askHm: ['Marriage match (Kundli Milan)', 'विवाह मिलान (कुंडली मिलान)'], askSubm: ["Write your question about this person. You'll add their birth details right after yours.", 'इस व्यक्ति के बारे में अपना प्रश्न लिखें। उनका जन्म विवरण आप अपने विवरण के ठीक बाद भरेंगे।'],
   askHu: ['Find a shubh muhurat', 'शुभ मुहूर्त निकालें'], askSubu: ['Tell us your birth details first. You will choose the event and dates on the plan step.', 'पहले अपना जन्म विवरण दें। कार्यक्रम और तिथियाँ आप प्लान वाले चरण में चुनेंगे।'],
   mBackQ: ['← Ask a different question instead', '← इसके बजाय कोई और प्रश्न पूछें'], pGender: ['Their gender', 'उनका लिंग'], tPGender: ['Please choose their gender', 'कृपया उनका लिंग चुनें'],
-  mMatch: ['Check marriage match with someone', 'किसी के साथ विवाह मिलान देखें'], mMatchS: ['Kundli Milan: 36 gunas, Mangal dosha and timing · ₹51', 'कुंडली मिलान: 36 गुण, मंगल दोष और समय · ₹51'],
+  mMatch: ['Check marriage match with someone', 'किसी के साथ विवाह मिलान देखें'], mMatchS: ['Free Kundli Milan: 36 gunas and Mangal dosha, no email needed', 'मुफ़्त कुंडली मिलान: 36 गुण और मंगल दोष, ईमेल ज़रूरी नहीं'],
   mFc: ['Get my 2027 forecast', 'मेरा 2027 का वार्षिक फल'], mFcS: ['Career, money, love and health, quarter by quarter, plus 1 answer · ₹101', 'करियर, धन, रिश्ते और स्वास्थ्य, तिमाही-वार, साथ में 1 उत्तर · ₹101'],
   mFull: ['Get my full Kundli report', 'मेरी पूरी कुंडली रिपोर्ट पाएं'], mFullS: ['All 12 life areas, Dasha timeline, 2027 forecast and 3 answers · ₹151', 'जीवन के 12 क्षेत्र, दशा-क्रम, 2027 फल और 3 उत्तर · ₹151'],
   askHf: ['Your 2027 forecast', 'आपका 2027 का वार्षिक फल'], askSubf: ['Write the one question you want answered. We will add your full 2027 forecast, quarter by quarter.', 'वह एक प्रश्न लिखें जिसका उत्तर चाहिए। हम आपका पूरा 2027 का फल तिमाही-वार जोड़ेंगे।'],
+  askHw: ['When will I marry?', 'मेरी शादी कब होगी?'], askSubw: ['Your report: a month-by-month timeline for the next 36 months, your best 3 windows with the reasons, the partner profile from your 7th house, Venus, Navamsa and Darakaraka, and Mangal dosha. You can also ask 1 question on any topic below. It is optional.', 'आपकी रिपोर्ट: अगले 36 महीनों की महीना-दर-महीना समय रेखा, कारणों सहित 3 सबसे अच्छे समय, 7वें भाव, शुक्र, नवांश और दाराकारक से जीवनसाथी का स्वरूप, और मंगल दोष। नीचे किसी भी विषय पर 1 प्रश्न भी पूछ सकते हैं। यह वैकल्पिक है।'],
+  mtPh: ['Any other question? (optional, included)', 'कोई और प्रश्न? (वैकल्पिक, शामिल)'],
+  marHead: ['Marriage & relationships', 'शादी और रिश्ते'], mMt: ['When will I marry?', 'मेरी शादी कब होगी?'], mMtS: ['36-month timeline, best 3 windows, partner profile, plus 1 question · ₹101', '36 महीने की समय रेखा, 3 सबसे अच्छे समय, जीवनसाथी का स्वरूप, साथ में 1 प्रश्न · ₹101'],
+  mtK: ['💍 Your marriage timing, next 3 years', '💍 आपके विवाह का समय, अगले 3 वर्ष'],
+  mtStrong: ['Your chart shows a <b>strong marriage period beginning in {y}</b>.', 'आपकी कुंडली में <b>{y} से विवाह का प्रबल समय</b> शुरू होता दिखता है।'],
+  mtSupp: ['Your chart shows <b>supportive periods for marriage</b>, the first beginning in <b>{y}</b>.', 'आपकी कुंडली में <b>विवाह के अनुकूल समय</b> दिखते हैं, पहला <b>{y}</b> में शुरू होता है।'],
+  mtNow: ['Now', 'अभी'], mtEnd: ['+3 years', '+3 वर्ष'],
+  mtLg: ['<span><b style="background:#c99a2e"></b>strongest</span><span><b style="background:#e8c77d"></b>supportive</span><span><b style="background:rgba(200,190,225,.5)"></b>quieter</span>', '<span><b style="background:#c99a2e"></b>सबसे प्रबल</span><span><b style="background:#e8c77d"></b>अनुकूल</span><span><b style="background:rgba(200,190,225,.5)"></b>शांत</span>'],
+  mtCta: ['See the exact months, reasons and partner profile · ₹101', 'सटीक महीने, कारण और जीवनसाथी का स्वरूप देखें · ₹101'],
+  mtIn: ['✓ Included in your report: the exact months, the reasons and your partner profile.', '✓ आपकी रिपोर्ट में शामिल: सटीक महीने, कारण और जीवनसाथी का स्वरूप।'],
+  mtUndo: ['Change', 'बदलें'], mtCut: ['The marriage report includes 1 question, so your first question is kept.', 'विवाह रिपोर्ट में 1 प्रश्न शामिल है, इसलिए आपका पहला प्रश्न रखा गया है।'],
+  mtRepH: ['Your marriage timeline · next 36 months', 'विवाह-समय रेखा · अगले 36 महीने'],
+  mtRepN: ['Each bar is one month, scored from your dasha, Jupiter-Saturn transits and Jaimini chara dasha. It shows tendencies in your chart, not certainties.', 'हर पट्टी एक महीना है, जिसे आपकी दशा, गुरु-शनि के गोचर और जैमिनी चर दशा से अंक दिए गए हैं। यह कुंडली की प्रवृत्ति दिखाता है, निश्चितता नहीं।'],
+  upgMt: ['<b>Want your exact marriage months? Upgrade for ₹{d}</b><small>Get the When will I marry? report: a 36-month timeline, your best 3 windows with the reasons, and the partner profile from your chart. The ₹{p} you paid counts towards it. Your answer still arrives as usual.</small>', '<b>विवाह के सटीक महीने जानना चाहते हैं? ₹{d} में अपग्रेड करें</b><small>"मेरी शादी कब होगी?" रिपोर्ट पाएँ: 36 महीने की समय रेखा, कारणों सहित 3 सबसे अच्छे समय, और आपकी कुंडली से जीवनसाथी का स्वरूप। आपके चुकाए ₹{p} इसमें गिने जाएंगे। आपका उत्तर हमेशा की तरह आएगा।</small>'],
+  nameSubM: ['Your name and gender are used to match the two charts. No email needed for the free match.', 'आपका नाम और लिंग दोनों कुंडलियों के मिलान में लगते हैं। मुफ़्त मिलान के लिए ईमेल ज़रूरी नहीं।'],
+  emSec: ['Email for your report', 'रिपोर्ट के लिए ईमेल'],
+  mPh: ['Any question about this match? (optional, included)', 'इस मिलान के बारे में कोई प्रश्न? (वैकल्पिक, शामिल)'],
+  freeTag: ['FREE', 'मुफ़्त'], mgYes: ['present', 'है'], mgNo: ['not present', 'नहीं'],
+  mUnsure: ['Birth time is not known for at least one person, so treat this as approximate.', 'कम से कम एक व्यक्ति का जन्म समय ज्ञात नहीं है, इसलिए इसे अनुमानित मानें।'],
+  mOffer: ['<b>Want the full picture? Detailed match report · ₹{p}</b><ul><li>Your shared marriage timeline: the exact months both charts favour marriage</li><li>What each koota means for you and {n}</li><li>Dosha exceptions and remedies, if any</li><li>1 question answered, optional (more at ₹25 each)</li></ul><button type="button" class="smp" data-msample style="background:none;border:0;color:var(--gold2);text-decoration:underline;font:inherit;font-size:.85rem;padding:6px 0 0;cursor:pointer">See sample</button>', '<b>पूरी तस्वीर चाहिए? विस्तृत मिलान रिपोर्ट · ₹{p}</b><ul><li>आपकी साझा विवाह-समय रेखा: वे सटीक महीने जब दोनों कुंडलियाँ विवाह के अनुकूल हैं</li><li>हर कूट का आपके और {n} के लिए अर्थ</li><li>दोष के अपवाद और उपाय, यदि हों</li><li>1 प्रश्न का उत्तर, वैकल्पिक (और प्रश्न ₹25 प्रति)</li></ul><button type="button" class="smp" data-msample style="background:none;border:0;color:var(--gold2);text-decoration:underline;font:inherit;font-size:.85rem;padding:6px 0 0;cursor:pointer">नमूना देखें</button>'],
+  goPeekM: ['Get the detailed report · ₹{p}', 'विस्तृत रिपोर्ट पाएं · ₹{p}'],
+  homeH: ['Your free kundli in 30 seconds', 'आपकी मुफ़्त कुंडली, 30 सेकंड में'],
+  homeSub: ['Made from the exact planet positions at your birth. No email, no payment.', 'आपके जन्म के समय की सटीक ग्रह स्थिति से। कोई ईमेल नहीं, कोई भुगतान नहीं।'],
+  dK: ['Free Kundli', 'मुफ़्त कुंडली'], dKs: ['Your Lagna, Moon sign, nakshatra, current dasha, Sade Sati and Mangal dosha', 'आपका लग्न, चंद्र राशि, नक्षत्र, चल रही दशा, साढ़े साती और मंगल दोष'],
+  dM: ['Free Kundli Milan', 'मुफ़्त कुंडली मिलान'], dMs: ['Match two charts: 36 gunas, Mangal dosha and your shared marriage timeline', 'दो कुंडलियों का मिलान: 36 गुण, मंगल दोष और साझा विवाह-समय'],
+  dPts: ['<li>Just your birth details, nothing else</li><li>Your chart appears instantly</li><li>Ask questions only if you want to, from ₹51</li>', '<li>केवल आपका जन्म विवरण, और कुछ नहीं</li><li>कुंडली तुरंत दिखती है</li><li>प्रश्न तभी पूछें जब चाहें, ₹51 से</li>'],
+  nameSubK: ['Your name and gender are used to read your chart. No email needed.', 'आपका नाम और लिंग कुंडली पढ़ने में लगते हैं। ईमेल ज़रूरी नहीं।'],
+  ppH: ['Want answers from your chart?', 'अपनी कुंडली से उत्तर चाहते हैं?'], bestVal: ['Best value', 'सबसे अच्छा मूल्य'], perQ: ['₹{n} per question', '₹{n} प्रति प्रश्न'], ppMore: ['More reports', 'और रिपोर्ट'],
+  pp_q1: ['Ask 1 question', '1 प्रश्न पूछें'], pps_q1: ['Career, money, marriage, health or anything else. A detailed answer with dates and a simple remedy.', 'करियर, धन, विवाह, स्वास्थ्य या कुछ भी। तिथियों और सरल उपाय के साथ विस्तृत उत्तर।'],
+  pp_q3: ['Ask 3 questions', '3 प्रश्न पूछें'], pps_q3: ['Three questions on any topics, each answered in detail.', 'किसी भी विषय पर तीन प्रश्न, हर एक का विस्तृत उत्तर।'],
+  pp_full: ['Full personalised Kundli report', 'पूरी व्यक्तिगत कुंडली रिपोर्ट'], pps_full: ['Every area of life, your dasha timeline, 2027 forecast and remedies, plus 3 questions, as a detailed PDF.', 'जीवन के हर क्षेत्र, दशा समय रेखा, 2027 फल और उपाय, साथ में 3 प्रश्न, विस्तृत PDF में।'],
+  pp_mt: ['When will I marry? report', '"मेरी शादी कब होगी?" रिपोर्ट'], pp_fc: ['2027 Year Forecast', '2027 वार्षिक फल'], pp_match: ['Detailed match report', 'विस्तृत मिलान रिपोर्ट'],
+  seeSample: ['See sample', 'नमूना देखें'], smpT: ['Sample · {n}', 'नमूना · {n}'],
+  goPeekK: ['Continue · ₹{p}', 'आगे बढ़ें · ₹{p}'], goPeekSee: ['See plans · from ₹{p}', 'प्लान देखें · ₹{p} से'],
+  recK: ['✓ Your plan. You can change it below.', '✓ आपका प्लान। आप नीचे बदल सकते हैं।'],
+  chipL: ['Tap a topic to start:', 'शुरू करने के लिए विषय चुनें:'], chipFull: ['All your question boxes are filled. Add an extra question below.', 'आपके सभी प्रश्न भरे हैं। नीचे अतिरिक्त प्रश्न जोड़ें।'],
+  qPh: ['Type your question in your own words', 'अपना प्रश्न अपने शब्दों में लिखें'], fullPh: ['Your question (optional, included)', 'आपका प्रश्न (वैकल्पिक, शामिल)'],
+  ptK: ['💞 Your shared marriage timeline', '💞 आपकी साझा विवाह-समय रेखा'],
+  ptYes: ['Both your charts favour marriage together, <b>starting in {y}</b>.', 'आप दोनों की कुंडलियाँ <b>{y} से</b> एक साथ विवाह के अनुकूल हैं।'],
+  ptNo: ['Your supportive periods fall at different times in the next 3 years. The report explains each one.', 'अगले 3 वर्षों में आपके अनुकूल समय अलग-अलग हैं। रिपोर्ट में हर एक का अर्थ बताया गया है।'],
+  ptLg: ['<span><b style="background:#5fbf86"></b>both of you</span><span><b style="background:#e8c77d"></b>one of you</span><span><b style="background:rgba(200,190,225,.5)"></b>quieter</span>', '<span><b style="background:#5fbf86"></b>दोनों</span><span><b style="background:#e8c77d"></b>किसी एक का</span><span><b style="background:rgba(200,190,225,.5)"></b>शांत</span>'],
+  ptLg2: ['<span><b style="background:#c99a2e"></b>strongest</span><span><b style="background:#e8c77d"></b>supportive</span><span><b style="background:#5fbf86"></b>both together</span>', '<span><b style="background:#c99a2e"></b>सबसे प्रबल</span><span><b style="background:#e8c77d"></b>अनुकूल</span><span><b style="background:#5fbf86"></b>दोनों साथ</span>'],
+  ptRepH: ['Shared marriage timeline · next 36 months', 'साझा विवाह-समय रेखा · अगले 36 महीने'], ptBoth: ['Both', 'दोनों'],
+  shBtnK: ['📤 Share who you are with your loved ones', '📤 अपनों को बताएँ कि आप कौन हैं'], shBtnM: ['📤 Share our match', '📤 हमारा मिलान शेयर करें'],
+  shMaking: ['Making image…', 'इमेज बन रही है…'], shTitle: ['Your image is ready', 'आपकी इमेज तैयार है'],
+  shSave: ['Save image', 'इमेज सेव करें'], shWa: ['Send link on WhatsApp', 'WhatsApp पर लिंक भेजें'],
+  shNote: ['Save the image, then post it on WhatsApp or Instagram. Your birth date, time and place are not shown on it.', 'इमेज सेव करें, फिर WhatsApp या Instagram पर पोस्ट करें। इसमें आपकी जन्म तिथि, समय और स्थान नहीं दिखते।'],
+  shTextK: ['This is who I am, according to my kundli ✨ Find out who you are, free:', 'मेरी कुंडली बताती है कि मैं कौन हूँ ✨ आप भी मुफ़्त में जानिए कि आप कौन हैं:'],
+  shTextM: ['We checked our Kundli Milan free on Nakshatra Darpan 💞 Check yours:', 'हमने Nakshatra Darpan पर मुफ़्त कुंडली मिलान किया 💞 आप भी करें:'],
+  shFail: ['Could not make the image. Please try again.', 'इमेज नहीं बन पाई। कृपया फिर से कोशिश करें।'],
+  mtBlurTxt: ['Your chart shows a ██████ marriage period beginning in ████.', 'आपकी कुंडली में ████ से विवाह का ██████ समय दिखता है।'],
+  mtLock: ['Your marriage months are worked out from your chart', 'आपके विवाह के महीने आपकी कुंडली से निकाले गए हैं'],
+  mtAsk: ['Find out when · Ask 1 question · ₹{p}', 'जानें कब · 1 प्रश्न पूछें · ₹{p}'],
+  aiNote: ['Your reading is written with AI assistance from your computed chart.', 'आपकी रिपोर्ट आपकी गणना की गई कुंडली से AI की सहायता से लिखी जाती है।'],
   askHk: ['Your full Kundli report', 'आपकी पूरी कुंडली रिपोर्ट'], askSubk: ['Write the first question you want answered. You can add up to 3 on the plan step.', 'पहला प्रश्न लिखें। प्लान वाले चरण में 3 तक जोड़ सकते हैं।'],
   recPkg: ['✓ The option you chose', '✓ आपका चुना हुआ विकल्प'],
   mMuh: ['Find a shubh muhurat', 'शुभ मुहूर्त निकालें'], mMuhS: ['Best date and time for marriage, griha pravesh, vehicle… · ₹51', 'विवाह, गृह प्रवेश, वाहन आदि के लिए शुभ तिथि और समय · ₹51'],
@@ -2080,7 +2363,8 @@ const PTX = {
   q3: [['3 questions answered', '3 प्रश्नों के उत्तर'], ['Up to three questions, each answered in depth.', 'तीन प्रश्न तक, हर एक का विस्तार से उत्तर।'], ['Most popular', 'सबसे लोकप्रिय']],
   fc: [['2027 Year Forecast + 1 question', '2027 का वार्षिक फल + 1 प्रश्न'], ['Quarter-by-quarter 2027 guide for career, money, relationships and health, with your best and careful months, plus 1 detailed answer.', '2027 का तिमाही-वार मार्गदर्शन: करियर, धन, रिश्ते और स्वास्थ्य, आपके शुभ और सावधानी के महीने, साथ में 1 विस्तृत उत्तर।'], ['New', 'नया']],
   full: [['Full Kundli Report + 3 questions', 'पूरी कुंडली रिपोर्ट + 3 प्रश्न'], ['All 12 areas of life, Dasha timeline, Sade Sati, Mangal dosha, remedies and your 2027 forecast, plus 3 answers.', 'जीवन के सभी 12 क्षेत्र, दशा-क्रम, साढ़ेसाती, मंगल दोष, उपाय और 2027 का फल, साथ में 3 उत्तर।'], ['Best value', 'सबसे किफ़ायती']],
-  match: [['Match with a person', 'किसी व्यक्ति से मिलान'], ['36-point Guna Milan, Mangal dosha for both, shared marriage timing, and your question.', '36 गुण मिलान, दोनों का मंगल दोष, विवाह का साझा समय, और आपका प्रश्न।'], ['New', 'नया']],
+  match: [['Detailed match report', 'विस्तृत मिलान रिपोर्ट'], ['Both charts read in detail: what each koota means for you two, dosha exceptions and remedies, when both charts favour marriage, plus 1 optional question.', 'दोनों कुंडलियों का विस्तृत अध्ययन: हर कूट का आप दोनों के लिए अर्थ, दोष के अपवाद और उपाय, कब दोनों कुंडलियाँ विवाह के अनुकूल हैं, साथ में 1 वैकल्पिक प्रश्न।'], ['New', 'नया']],
+  mt: [['When will I marry? report + 1 question', 'मेरी शादी कब होगी? रिपोर्ट + 1 प्रश्न'], ['A 36-month marriage timeline, your best 3 windows with reasons, partner profile from your 7th house, Venus, Navamsa and Darakaraka, Mangal dosha, plus 1 question on any topic (optional).', '36 महीने की विवाह समय रेखा, कारणों सहित 3 सबसे अच्छे समय, 7वें भाव, शुक्र, नवांश और दाराकारक से जीवनसाथी का स्वरूप, मंगल दोष, साथ में किसी भी विषय पर 1 प्रश्न (वैकल्पिक)।'], ['New', 'नया']],
   muh: [['Muhurat (auspicious date & time)', 'मुहूर्त (शुभ तिथि और समय)'], ['Best dates and exact time windows for your event, matched to your own chart.', 'आपकी कुंडली के अनुसार आपके कार्यक्रम के लिए सबसे शुभ तिथियाँ और समय।']],
 };
 const PLANS = CONFIG.PLANS.filter(p => PTX[p.id]).map(p => ({ id: p.id, price: p.price, mrp: p.mrp, q: p.questions, scope: p.scope, t: PTX[p.id][0], d: PTX[p.id][1], tag: PTX[p.id][2] }));
@@ -2110,18 +2394,19 @@ function show(s, push = true) {
   document.querySelectorAll('#wz .screen').forEach(x => x.classList.toggle('on', x.dataset.s === s));
   const f = flow(), i = f.indexOf(s), tot = f.length - 1;
   $('back').classList.toggle('hide', s === 'ask' || s === 'done');
-  $('progWrap').classList.toggle('hide', s === 'done');
+  $('progWrap').classList.toggle('hide', s === 'done' || s === 'ask');
   $('prog').style.width = `${Math.max(6, Math.round((i + 1) / tot * 100))}%`;
   $('stepn').textContent = t('step', { a: i + 1, b: tot });
   const nm = S.name && S.name.split(' ')[0]; $('notYou').classList.toggle('hide', !nm || ['done', 'name', 'ask'].includes(s));
   if (nm) $('notYou').innerHTML = `${esc(t('notYou', { n: nm }))} <a href="#" id="fresh" style="color:var(--gold2)">${t('fresh')}</a>`;
   if (s !== cur) { window.scrollTo(0, 0); $('toast').classList.remove('show'); }
   document.body.classList.toggle('wz-in', s !== 'ask');
-  cur = s;
+  const prevScr = cur; cur = s;
   if (push) history.pushState({ wz: s }, '');
-  if (s === 'peek') { renderPeek(); track('chart'); sendLead('chart'); }
+  if (s === 'peek') { if (['place', 'partner', 'ask', 'name', 'birth'].includes(prevScr)) ppSeen = false; renderPeek(); track('chart'); sendLead('chart'); }
   if (s === 'plan') { renderPlans(); track('plan'); sendLead('plan'); }
   if (s === 'pay') { renderPay(); track('pay'); sendLead('pay'); }
+  if (s === 'name') { const pm = S.topic === 'partner'; $('emBox').classList.add('hide'); document.querySelector('#wz [data-i="nameSub"]').innerHTML = t(pm ? 'nameSubM' : 'nameSubK'); }
   if (s === 'partner') { if (!S.partner.gender) S.partner.gender = S.gender === 'Female' ? 'Male' : S.gender === 'Male' ? 'Female' : ''; paintPG(); }
   if (s === 'birth' || s === 'place' || s === 'partner' || s === 'proof') sendLead(s);
 }
@@ -2157,10 +2442,12 @@ function setUi(l) { S.ui = l; L = l === 'hi' ? 1 : 0; S.lang = S.lang || l; try 
 
 /* ---------------- 1. ask ---------------- */
 function renderTopics() {
+  $('dpts').innerHTML = t('dPts');
   const m = S.topic === 'partner' || S.topic === 'muhurat' ? S.topic : S.pkg || null;
-  const hk = { partner: 'm', muhurat: 'u', fc: 'f', full: 'k' }[m] || '';
-  $('askH').textContent = t('askH' + hk); $('askSub').textContent = t('askSub' + hk);
-  ['modeMatch', 'modeFc'].forEach(id => { $(id).classList.toggle('hide', !!m); $(id).classList.remove('pulse'); });
+  const hk = { partner: 'm', muhurat: 'u', fc: 'f', full: 'k', mt: 'w' }[m] || '';
+  $('askH').textContent = t('homeH'); $('askSub').textContent = t('homeSub');
+  ['modeFc', 'modeMt'].forEach(id => { $(id).classList.toggle('hide', !!m); $(id).classList.remove('pulse'); });
+  $('marGrp').classList.toggle('hide', !!m);
   $('pStripWrap').classList.toggle('hide', !!m && m !== 'full');
   document.querySelector('#wz .or2').classList.toggle('hide', !!m);
   $('mOff').classList.toggle('hide', !m); $('mOff').textContent = t('mBackQ');
@@ -2208,13 +2495,14 @@ function renderPrice() {
 }
 function renderQs() {
   const mu = S.topic === 'muhurat';
-  $('qArea').classList.toggle('hide', mu);
-  const ph = S.topic === 'partner' ? TOPICS.find(x => x.id === 'partner').q[L] : (hi() ? 'अपना प्रश्न यहाँ लिखें…' : 'Type your question here…');
+  $('qArea').classList.toggle('hide', mu || S.topic === 'partner');
+  const ph = S.pkg === 'mt' ? t('mtPh') : S.topic === 'partner' ? TOPICS.find(x => x.id === 'partner').q[L] : (hi() ? 'अपना प्रश्न यहाँ लिखें…' : 'Type your question here…');
   $('qlist').innerHTML = S.qs.map((q, i) => `<div class="q"><textarea data-i2="${i}" id="q${i}" maxlength="600" placeholder="${esc(i === 0 ? ph : hi() ? 'एक और प्रश्न (वैकल्पिक)' : 'Another question (optional)')}">${esc(q)}</textarea>${i ? `<button class="rm" type="button" data-rm="${i}" aria-label="Remove">✕</button>` : ''}</div>`).join('');
-  $('addQ').classList.toggle('hide', mu || S.qs.length >= 5 || S.topic === 'partner' || S.pkg === 'fc');
+  $('addQ').classList.toggle('hide', mu || S.qs.length >= 5 || S.topic === 'partner' || S.pkg === 'fc' || S.pkg === 'mt');
   renderPrice();
 }
-document.querySelectorAll('#wz .mode').forEach(b => b.onclick = () => { const pk = { forecast: 'fc', fullk: 'full' }[b.dataset.m]; if (pk) { S.pkg = S.pkg === pk ? null : pk; S.topic = null; } else { S.topic = S.topic === b.dataset.m ? null : b.dataset.m; S.pkg = null; } S.plan = null; if (S.pkg === 'fc') S.qs = S.qs.slice(0, 1); if (S.topic === 'partner') S.qs = S.qs.slice(0, 1); renderTopics(); renderQs(); show('ask', false); window.scrollTo({ top: 0, behavior: 'smooth' }); if (S.topic === 'partner') setTimeout(() => $('q0').focus(), 250); save(); });
+document.querySelectorAll('#wz .mode').forEach(b => b.onclick = () => { const pk = { forecast: 'fc', fullk: 'full', marry: 'mt' }[b.dataset.m]; if (pk) { S.pkg = S.pkg === pk ? null : pk; S.topic = null; if (S.pkg === 'mt') pickMt(false); } else { S.topic = b.dataset.m === 'partner' || S.topic !== b.dataset.m ? b.dataset.m : null; S.pkg = null; S.upg = null; if (S.topic === 'partner') { S.qs = ['']; S.plan = null; renderTopics(); renderQs(); save(); track('ask'); return next(); } } S.plan = null; if (S.pkg === 'fc') S.qs = S.qs.slice(0, 1); if (S.topic === 'partner') S.qs = S.qs.slice(0, 1); renderTopics(); renderQs(); show('ask', false); window.scrollTo({ top: 0, behavior: 'smooth' }); if (S.topic === 'partner') setTimeout(() => $('q0').focus(), 250); save(); });
+$('doorK').onclick = () => { S.topic = null; S.pkg = null; S.plan = null; S.upg = null; S.qs = ['']; S.forecast = false; save(); track('ask'); next(); };
 $('mOff').onclick = () => { S.topic = null; S.pkg = null; S.plan = null; renderTopics(); renderQs(); show('ask', false); save(); };
 $('tryQ').onclick = e => { const b = e.target.closest('[data-try]'); if (!b) return; const i = S.qs.findIndex(q => !q.trim()); if (i >= 0) S.qs[i] = b.dataset.try; else if (S.qs.length < 5) S.qs.push(b.dataset.try); renderQs(); save(); };
 $('qlist').oninput = e => { const i = e.target.dataset.i2; if (i != null) { S.qs[+i] = e.target.value; save(); renderPrice(); } };
@@ -2222,10 +2510,10 @@ $('qlist').onclick = e => { const r = e.target.dataset.rm; if (r) { S.qs.splice(
 $('addQ').onclick = () => { S.qs.push(''); renderQs(); $('q' + (S.qs.length - 1)).focus(); };
 $('goAsk').onclick = () => {
   S.plan = null; S.qs = S.qs.map(q => q.trim());
-  if (S.topic !== 'muhurat') {
-    if (!S.qs[0]) return toast(t('tQ')), $('q0').focus();
+  if (S.topic !== 'muhurat' && S.topic !== 'partner') {
+    if (!S.qs[0] && S.pkg !== 'mt') return toast(t('tQ')), $('q0').focus();
     S.qs = S.qs.filter((q, i) => q || i === 0);
-    if (S.topic !== 'partner') { S.topic = detectTopic(S.qs.join(' ')); if (!S.pkg && TOPIC_RX[0][1].test(S.qs.join(' '))) { toast(t('tPartner')); $('modeMatch').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('modeMatch').classList.add('pulse'); if (!S.nudged) { S.nudged = true; return; } } }
+    if (S.topic !== 'partner') { S.topic = detectTopic(S.qs.join(' ')); if (S.pkg === 'mt' && S.topic === 'other') S.topic = 'marriage'; if (!S.pkg && TOPIC_RX[0][1].test(S.qs.join(' '))) { toast(t('tPartner')); $('modeMatch').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('modeMatch').classList.add('pulse'); if (!S.nudged) { S.nudged = true; return; } } }
   }
   track('ask'); next();
 };
@@ -2236,7 +2524,7 @@ $('goName').onclick = () => {
   S.name = $('nm').value.trim(); S.email = $('em').value.trim().toLowerCase();
   if (!S.name) return toast(t('tName')), $('nm').focus();
   if (!S.gender) return toast(t('tGender'));
-  if (!emailOk(S.email)) return toast(t('tEmail')), $('em').focus();
+  if (S.email && !emailOk(S.email)) return toast(t('tEmail')), $('em').focus();
   track('details'); sendLead('details'); next();
 };
 
@@ -2340,7 +2628,7 @@ function ovHTML(c, b, target) { birth = b; chart = c; ovTarget = target; ovLang 
 document.addEventListener('click', e => {
   if (!e.target.closest('#wz')) return;
   const o = e.target.closest('[data-ov]'); if (o && ovTarget) { e.stopImmediatePropagation(); ovLang = o.dataset.ov; ovTarget.innerHTML = chartOverview(chart); return; }
-  const a = e.target.closest('[data-addq]'); if (a) { e.preventDefault(); const q = a.dataset.addq; if (!S.qs.includes(q)) { if (!S.qs[0]) S.qs[0] = q; else if (S.qs.length < 5) S.qs.push(q); } S.plan = null; renderQs(); save(); a.textContent = t('addedQ'); return; }
+  const a = e.target.closest('[data-addq]'); if (a) { e.preventDefault(); const q = a.dataset.addq; if (!S.qs.includes(q)) { if (!S.qs[0]) S.qs[0] = q; else if (S.qs.length < 5) S.qs.push(q); } if (!kFlow()) S.plan = null; renderQs(); save(); a.textContent = t(kFlow() ? 'addedQK' : 'addedQ'); return; }
   const pf = e.target.closest('[data-pickfull]'); if (pf) { if (S.pref !== 'full') { S.pref = 'full'; S.plan = null; save(); pf.classList.add('done'); pf.textContent = t('fnoteOn'); } return; }
   const up = e.target.closest('[data-upgrade]'); if (up) { startUpgrade(); return; }
   if (e.target.id === 'fresh') { e.preventDefault(); startFresh(); }
@@ -2371,33 +2659,132 @@ function renderPeek() {
   } else $('peekH').textContent = H ? `${S.name.split(' ')[0]}, आपकी कुंडली यह बताती है` : `${S.name.split(' ')[0]}, here's what your chart shows`;
   $('peek').classList.toggle('hide', ['other', 'muhurat'].includes(T.id) && S.topic !== 'partner');
   $('peek').innerHTML = html;
+  $('shareK').innerHTML = pm || isMuh() ? '' : `<button type="button" class="shbtn" data-share="kundli">${t('shBtnK')}</button>`;
+  renderPeekPlans();
+  renderMtTease(c, b);
 }
+// Plan choice right under the free chart (Kundli flow); Kundli Milan keeps its own offer
+const kFlow = () => !S.topic && !S.upg;
+const PEEK_MAIN = ['q1', 'q3', 'full'], PEEK_MORE = ['mt', 'fc'];
+function renderPeekPlans() {
+  const box = $('peekPlans'), H = hi();
+  if (!kFlow()) { box.innerHTML = ''; const mp = (PLANS.find(x => x.id === 'match') || { price: 51 }).price; $('goPeek').textContent = S.topic === 'partner' ? t('goPeekM', { p: mp }) : t('goPeek'); return; }
+  if (!PLANS.some(p => p.id === S.plan)) S.plan = 'q1';
+  const q1p = (PLANS.find(x => x.id === 'q1') || {}).price;
+  const per = p => p.q > 1 && q1p ? Math.round(p.price / p.q) : 0;
+  const card = p => `<div class="pp${S.plan === p.id ? ' on' : ''}${p.id === 'full' ? ' best' : ''}" data-pp="${p.id}" role="radio" aria-checked="${S.plan === p.id}" tabindex="0">${p.id === 'full' ? `<span class="bv">${t('bestVal')}</span>` : ''}<span class="pr">₹${p.price}</span><b>${esc(t('pp_' + p.id))}</b>${p.id === 'q3' && per(p) && per(p) < q1p ? `<span class="perq">${t('perQ', { n: per(p) })}</span>` : ''}<small>${esc(t('pps_' + p.id))}</small><button type="button" class="smp" data-sample="${p.id}">${t('seeSample')}</button></div>`;
+  const row = p => `<div class="pp sm${S.plan === p.id ? ' on' : ''}" data-pp="${p.id}" role="radio" aria-checked="${S.plan === p.id}" tabindex="0"><span class="pr">₹${p.price}</span><b>${esc(t('pp_' + p.id))}</b><button type="button" class="smp" data-sample="${p.id}">${t('seeSample')}</button></div>`;
+  const main = PEEK_MAIN.map(id => PLANS.find(p => p.id === id)).filter(Boolean), more = PEEK_MORE.map(id => PLANS.find(p => p.id === id)).filter(Boolean);
+  const tick = v => v === true ? '<span class="ty">✓</span>' : v === false ? '<span class="tn">–</span>' : esc(v);
+  const cmp = main.length === 3 ? `<table class="cmpt"><thead><tr><th></th>${main.map(p => `<th class="${S.plan === p.id ? 'on' : ''}">₹${p.price}</th>`).join('')}</tr></thead><tbody>${CMP.map(r => `<tr><td>${r[0][L]}</td>${r[1].map((v, i) => `<td class="${S.plan === main[i].id ? 'on' : ''}">${tick(Array.isArray(v) ? v[L] : v)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+  box.innerHTML = `<div class="pph">${t('ppH')}</div>${main.map(card).join('')}${cmp}${more.length ? `<div class="pph2">${t('ppMore')}</div>${more.map(row).join('')}` : ''}`;
+  stickyPeek(); watchPlans();
+}
+const CMP = [
+  [['Questions answered', 'प्रश्नों के उत्तर'], ['1', '3', '3']],
+  [['Dates and a simple remedy in each answer', 'हर उत्तर में तिथियाँ और सरल उपाय'], [true, true, true]],
+  [['Every area of life read', 'जीवन के हर क्षेत्र का अध्ययन'], [false, false, true]],
+  [['Lifetime dasha timeline', 'जीवन भर की दशा समय रेखा'], [false, false, true]],
+  [['2027 forecast, quarter by quarter', '2027 का तिमाही-वार फल'], [false, false, true]],
+  [['Sade Sati, Mangal dosha and yogas', 'साढ़े साती, मंगल दोष और योग'], [false, false, true]],
+  [['Full remedies section', 'उपायों का पूरा अनुभाग'], [false, false, true]]
+];
+function pickPeekPlan(id) { S.plan = id; S.pkg = PEEK_MORE.includes(id) ? id : null; if (id !== 'mt' && id !== 'fc') S.forecast = false; if (S.pkg) S.qs = S.qs.filter(q => q.trim()).slice(0, 1); renderPeekPlans(); renderMtTease(castMe(), me()); save(); }
+$('peek').addEventListener('click', e => { if (e.target.closest('[data-msample]')) openSample('match'); });
+$('ov').addEventListener('click', e => { if (!e.target.closest('[data-ovq]')) return; pickPeekPlan('q1'); ppSeen = true; track('ovcta'); next(); });
+$('peekPlans').onclick = e => { const sm = e.target.closest('[data-sample]'); if (sm) { e.stopPropagation(); return openSample(sm.dataset.sample); } const c = e.target.closest('[data-pp]'); if (c) pickPeekPlan(c.dataset.pp); };
+$('peekPlans').onkeydown = e => { const c = e.target.closest('[data-pp]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickPeekPlan(c.dataset.pp); } };
+function openSample(id) {
+  const H = hi() ? 1 : 0, sm = SAMPLES[id]; if (!sm) return;
+  $('smpT').textContent = t('smpT', { n: t('pp_' + id) }); $('smpB').innerHTML = `<p class="snote">${SAMPLES.note[H]}</p>` + sm[H];
+  $('smpDlg').classList.remove('hide'); document.body.style.overflow = 'hidden'; track('sample_' + id);
+}
+function closeSample() { $('smpDlg').classList.add('hide'); document.body.style.overflow = ''; }
+// Free marriage teaser: the real 36-month scores, shown as colours only; months, reasons and partner profile are in the ₹101 report
+const yrsOld = b => { const [y, m, d] = b.dob.split('-').map(Number), n = new Date(); return n.getFullYear() - y - ((n.getMonth() + 1) * 100 + n.getDate() < m * 100 + d ? 1 : 0); };
+function mtTimeline(c, b) { try { return MT.compute(c, b, 36, Date.now()); } catch (e) { console.error(e); return null; } }
+function renderMtTease(c, b) {
+  const box = $('mtTease'); box.classList.add('hide');
+  if (S.upg || isMuh() || S.topic === 'partner' || (S.pkg && S.pkg !== 'mt')) return;
+  const age = yrsOld(b); if (age < 18 || age > 45) return;
+  const r = mtTimeline(c, b); if (!r || !r.windows.length) return;
+  const first = tier => r.windows.filter(w => w.tier === tier).sort((a, z) => a.startT - z.startT)[0];
+  const st = first('strongest'), w = st || first('supportive'), y = new Date(w.startT).getFullYear();
+  if (kFlow()) {
+    // free kundli: the timing stays hidden (a made-up pattern under a blur, so nothing real leaks); the answer comes with a ₹51 question
+    const fake = Array.from({ length: 36 }, (_, i) => ['', '', 's', 'x', 's', '', '', 's', 's', '', '', ''][i % 12]).map(k => `<i class="${k}"></i>`).join('');
+    const q1 = PLANS.find(x => x.id === 'q1');
+    box.innerHTML = `<div class="k">${t('mtK')}</div><div class="blurw"><div class="blurd" aria-hidden="true"><p style="margin:0">${t('mtBlurTxt')}</p><div class="mtbar">${fake}</div><div class="mtends"><span>${t('mtNow')}</span><span>${t('mtEnd')}</span></div></div><div class="lockov">🔒 ${t('mtLock')}</div></div>`
+      + (S.plan === 'mt' ? `<p style="margin:8px 0 0">${t('mtIn')}</p>` : q1 ? `<button type="button" class="upbtn" data-mtq>${t('mtAsk', { p: q1.price })}</button>` : '');
+    box.classList.remove('hide'); return;
+  }
+  const bar = r.months.map(m => `<i class="${m.score >= 7 ? 'x' : m.score >= 5 ? 's' : ''}"></i>`).join('');
+  box.innerHTML = `<div class="k">${t('mtK')}</div><p style="margin:0">${t(st ? 'mtStrong' : 'mtSupp', { y })}</p><div class="mtbar">${bar}</div><div class="mtends"><span>${t('mtNow')}</span><span>${t('mtEnd')}</span></div><div class="mtlg">${t('mtLg')}</div>`
+    + (S.pkg === 'mt' ? `<p style="margin:8px 0 0">${t('mtIn')} <button type="button" class="lnk" data-unmt style="background:none;border:0;color:var(--gold2);text-decoration:underline;font:inherit;cursor:pointer">${t('mtUndo')}</button></p>`
+      : `<button type="button" class="upbtn" data-pickmt>${t('mtCta')}</button>`);
+  box.classList.remove('hide');
+}
+function pickMt(fromPeek) {
+  S.pkg = 'mt'; S.plan = 'mt'; S.forecast = false; S.pref = null;
+  if (S.qs.filter(q => q.trim()).length > 1) { S.qs = [S.qs.find(q => q.trim())]; toast(t('mtCut')); }
+  if (fromPeek) { renderPeekPlans(); renderMtTease(castMe(), me()); save(); }
+}
+$('mtTease').addEventListener('click', e => {
+  if (!e.target.closest('[data-mtq]')) return;
+  pickPeekPlan('q1'); const mq = CHIPS[2][1][L]; if (!(S.qs[0] || '').trim()) S.qs[0] = mq; else if (!S.qs.includes(mq) && S.qs.length < 5) S.qs.unshift(mq);
+  ppSeen = true; save(); track('mtq'); next();
+});
+$('mtTease').onclick = e => {
+  if (e.target.closest('[data-pickmt]')) { pickMt(true); track('pickmt'); }
+  else if (e.target.closest('[data-unmt]')) { S.pkg = null; S.plan = 'q1'; renderPeekPlans(); renderMtTease(castMe(), me()); save(); }
+};
 // Line under Sade Sati / Mangal dosha on the chart preview: the full report covers all of this
 function fullNote() {
+  return '';
   if (S.pkg || S.upg || isMuh()) return '';
   const f = PLANS.find(x => x.id === 'full'); if (!f) return '';
   const on = S.pref === 'full';
   return `<div class="fnote">${t('fnote', { p: f.price })}<br><button type="button" class="upbtn${on ? ' done' : ''}" data-pickfull>${t(on ? 'fnoteOn' : 'fnoteBtn')}</button></div>`;
 }
-function matchCard(c, b) {
-  const H = hi();
-  {
-    const p = them(), pc = castBirth(p), sd = matchSides(c, b, pc, p), m = match(sd.cG, sd.bG, sd.cB, sd.bB), pn = esc(S.partner.name);
-    const lean = H ? { Favourable: 'अनुकूल', Mixed: 'मिश्रित', Challenging: 'चुनौतीपूर्ण' }[m.leaning] : m.leaning;
-    const who = (n, ch) => `${esc(n)}: ${signN(ch.P.Moon.sign)} · ${esc(ch.P.Moon.nak.name)}`;
-    return (H
-      ? `<div class="k">❤️ ${pn} के साथ आपका मिलान</div><p style="font-size:1.6rem;font-weight:800;color:var(--gold2);margin-top:6px">${m.total} / 36 <span style="font-size:1rem;color:var(--mut);font-weight:500">गुण मिलान</span></p>
-    <p>विवाह के लिए कुल समर्थन: <b>${lean}</b>${m.bad.length ? ` (${m.bad.join(' और ')} पर ध्यान देना होगा)` : ''}।</p>
-    <p>${m.shared.length ? `आप दोनों की कुंडली लगभग <b>${myL(m.shared[0].start)} – ${myL(m.shared[0].end)}</b> में एक साथ विवाह के अनुकूल है।` : 'अगले 10 वर्षों में आप दोनों के विवाह-काल एक साथ नहीं पड़ते; पूरे उत्तर में इसका अर्थ बताया जाएगा।'}</p>
-    <p>मंगल दोष: आपको ${mangal(c, b).is ? 'है' : 'नहीं है'}, ${pn} को ${mangal(pc, p).is ? 'है' : 'नहीं है'}।</p>`
-      : `<div class="k">❤️ Your match with ${pn}</div><p style="font-size:1.6rem;font-weight:800;color:var(--gold2);margin-top:6px">${m.total} / 36 <span style="font-size:1rem;color:var(--mut);font-weight:500">Guna Milan</span></p>
-    <p>Overall marriage support: <b>${lean}</b>${m.bad.length ? ` (${m.bad.join(' and ')} needs attention)` : ''}.</p>
-    <p>${m.shared.length ? `Both of your charts favour marriage at the same time around <b>${myL(m.shared[0].start)} – ${myL(m.shared[0].end)}</b>.` : "Your marriage periods don't overlap in the next 10 years; your full answer explains what that means."}</p>
-    <p>Mangal dosha: you ${mangal(c, b).is ? 'have it' : "don't"}, ${pn} ${mangal(pc, p).is ? 'has it' : "doesn't"}.</p>`)
-      + `<p class="note" style="margin-top:8px">${H ? 'चंद्र राशि · नक्षत्र' : 'Moon sign · birth star'}<br>${who(S.name, c)}<br>${who(S.partner.name, pc)}</p>`;
-  }
+function pairTease(c, b, pc, p) {
+  let g, w; try { g = MT.compute(c, b, 36, Date.now()).months; w = MT.compute(pc, p, 36, Date.now()).months; } catch (e) { console.error(e); return ''; }
+  const both = g.map((x, i) => x.score >= 5 && w[i].score >= 5), one = g.map((x, i) => x.score >= 5 || w[i].score >= 5);
+  const fi = both.indexOf(true), y = fi >= 0 ? new Date(g[fi].t).getFullYear() : 0;
+  const bar = g.map((x, i) => `<i class="${both[i] ? 'b' : one[i] ? 's' : ''}"></i>`).join('');
+  return `<div class="pairt"><div class="k" style="margin-top:12px">${t('ptK')}</div><p style="margin:2px 0 0">${y ? t('ptYes', { y }) : t('ptNo')}</p><div class="mtbar">${bar}</div><div class="mtends"><span>${t('mtNow')}</span><span>${t('mtEnd')}</span></div><div class="mtlg">${t('ptLg')}</div></div>`;
 }
-$('goPeek').onclick = next;
+function matchCard(c, b, done) {
+  const H = hi(), p = them(), pc = castBirth(p), sd = matchSides(c, b, pc, p), m = match(sd.cG, sd.bG, sd.cB, sd.bB), pn = esc(S.partner.name);
+  const lean = H ? { Favourable: 'अनुकूल', Mixed: 'मिश्रित', Challenging: 'चुनौतीपूर्ण' }[m.leaning] || m.leaning : m.leaning;
+  const KH = { Varna: 'वर्ण', Vashya: 'वश्य', Tara: 'तारा', Yoni: 'योनि', 'Graha Maitri': 'ग्रह मैत्री', Gana: 'गण', Bhakoot: 'भकूट', Nadi: 'नाड़ी' };
+  const KA = { Varna: 'कार्य और अहं', Vashya: 'आपसी आकर्षण और प्रभाव', Tara: 'साथ में स्वास्थ्य और भाग्य', Yoni: 'शारीरिक और स्वाभाविक अनुकूलता', 'Graha Maitri': 'मित्रता और सोच का मेल', Gana: 'स्वभाव', Bhakoot: 'प्रेम, परिवार और समृद्धि', Nadi: 'स्वास्थ्य और संतान' };
+  const who = (n, ch) => `${esc(n)}: ${signN(ch.P.Moon.sign)} · ${esc(ch.P.Moon.nak.name)}`;
+  const rows = m.kootas.map(k => { const r = k.score / k.max, cl = r >= .75 ? 'g' : r > 0 ? 'm' : 'z'; return `<tr><td>${H ? KH[k.name] || k.name : k.name}<small>${H ? KA[k.name] || '' : esc(k.area)}</small></td><td><span class="kb"><i class="${cl}" style="width:${Math.round(r * 100)}%"></i></span></td><td class="ks">${k.score}/${k.max}</td></tr>`; }).join('');
+  const mg = (ch, bb, nm) => `${nm}: <b>${mangal(ch, bb).is ? t('mgYes') : t('mgNo')}</b>`;
+  return `<div class="k">❤️ ${H ? `${pn} के साथ आपका कुंडली मिलान` : `Your Kundli Milan with ${pn}`} <span class="free">${t('freeTag')}</span></div>
+  <p style="font-size:1.7rem;font-weight:800;color:var(--gold2);margin:6px 0 0">${m.total} / 36 <span style="font-size:1rem;color:var(--mut);font-weight:500">${H ? 'गुण' : 'gunas'}</span></p>
+  <p style="margin:2px 0 8px">${H ? 'कुल मिलाकर' : 'Overall'}: <b>${lean}</b>${m.bad.length ? ` · ${H ? 'ध्यान दें' : 'look closer at'}: ${m.bad.map(x => H ? KH[x] || x : x).join(', ')}` : ''}</p>
+  <table class="kt">${rows}</table>
+  <p style="margin-top:10px">${H ? 'मंगल दोष' : 'Mangal dosha'} · ${mg(c, b, esc(S.name.split(' ')[0]))} · ${mg(pc, p, esc(S.partner.name.split(' ')[0]))}</p>
+  ${pairTease(c, b, pc, p)}
+  <button type="button" class="shbtn" data-share="milan" style="margin-top:12px">${t('shBtnM')}</button>
+  ${m.unsure ? `<p class="note">${t('mUnsure')}</p>` : ''}
+  <p class="note" style="margin-top:8px">${H ? 'चंद्र राशि · नक्षत्र' : 'Moon sign · birth star'}<br>${who(S.name, c)}<br>${who(S.partner.name, pc)}</p>
+  ${done ? '' : `<div class="moffer">${t('mOffer', { p: (PLANS.find(x => x.id === 'match') || { price: 51 }).price, n: pn })}</div>`}`;
+}
+let ppSeen = false, ppObs = null;
+function stickyPeek() {
+  if (!kFlow()) return;
+  const sel = PLANS.find(p => p.id === S.plan), lo = Math.min(...PLANS.filter(p => PEEK_MAIN.includes(p.id)).map(p => p.price));
+  $('goPeek').textContent = ppSeen ? t('goPeekK', { p: sel ? sel.price : '' }) : t('goPeekSee', { p: lo });
+}
+function watchPlans() {
+  try {
+    if (!ppObs) ppObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !ppSeen) { ppSeen = true; stickyPeek(); } }, { threshold: .2 });
+    ppObs.unobserve($('peekPlans')); ppObs.observe($('peekPlans'));
+  } catch (e) { ppSeen = true; stickyPeek(); }
+}
+$('goPeek').onclick = () => { if (kFlow() && !ppSeen) { ppSeen = true; stickyPeek(); return $('peekPlans').scrollIntoView({ behavior: 'smooth', block: 'start' }); } if (kFlow() && !PLANS.some(p => p.id === S.plan)) S.plan = 'q1'; next(); };
 
 /* ---------------- 6. plan ---------------- */
 const nQ = () => S.qs.filter(q => q.trim()).length;
@@ -2405,29 +2792,188 @@ const planOf = () => PLANS.find(x => x.id === S.plan);
 const isMuh = () => S.topic === 'muhurat';
 function recPlan() { if (isMuh()) return 'muh'; if (S.pkg) return S.pkg; if (S.topic === 'partner') return 'match'; const n = Math.max(1, nQ()), b = prefOf(n) || bestFor(n); return b ? b.p.id : 'q1'; }
 const MAIN = ['q1', 'q3', 'full'];
-const noAdd = p => p.id === 'match' || p.id === 'muh' || p.id === 'fc';
-const fcOk = p => !noAdd(p) && p.id !== 'full';
+const noAdd = p => p.id === 'muh' || p.id === 'fc' || p.id === 'mt';
+const fcOk = p => !noAdd(p) && p.id !== 'full' && p.id !== 'match';
 const extraOf = () => { const p = planOf(); return p && !noAdd(p) ? Math.max(0, S.qs.length - p.q) : 0; };
-const totalOf = () => { const p = planOf(); return p ? p.price + extraOf() * ADD.extraQ + (S.forecast && fcOk(p) ? ADD.forecast : 0) - (S.upg && p.id === 'full' ? S.upg.credit : 0) : 0; };
+const upgOn = p => !!(S.upg && p && p.id === (S.upg.to || 'full'));
+const totalOf = () => { const p = planOf(); return p ? p.price + extraOf() * ADD.extraQ + (S.forecast && fcOk(p) ? ADD.forecast : 0) - (upgOn(p) ? S.upg.credit : 0) : 0; };
 function renderPlans() {
-  const r = S.upg ? 'full' : recPlan(), list = S.upg ? PLANS.filter(p => p.id === 'full') : isMuh() ? PLANS.filter(p => p.id === 'muh') : S.topic === 'partner' ? PLANS.filter(p => p.id === 'match' || p.id === 'q3') : S.pkg && S.pkg !== 'full' ? PLANS.filter(p => p.id === S.pkg) : PLANS.filter(p => MAIN.includes(p.id));
+  const r = S.upg ? (S.upg.to || 'full') : recPlan(), list = S.upg ? PLANS.filter(p => p.id === (S.upg.to || 'full')) : isMuh() ? PLANS.filter(p => p.id === 'muh') : S.topic === 'partner' ? PLANS.filter(p => p.id === 'match') : S.pkg && S.pkg !== 'full' ? PLANS.filter(p => p.id === S.pkg) : PLANS.filter(p => MAIN.includes(p.id));
   if (!list.some(p => p.id === S.plan)) S.plan = r;
   $('plans').innerHTML = list.map(p => `<label class="plan${S.plan === p.id ? ' on' : ''}"><input type="radio" name="wzplan" value="${p.id}"${S.plan === p.id ? ' checked' : ''}><span class="p"><b>₹${p.price}</b></span><span class="t">${pT(p)}${p.tag ? `<span class="tag">${p.tag[L]}</span>` : ''}</span><div class="d">${p.d[L]}</div></label>`).join('');
   if (!S.lang) S.lang = S.ui || 'en';
   [...$('lang').children].forEach(x => x.classList.toggle('on', x.dataset.v === S.lang));
-  $('qWrap').classList.toggle('hide', isMuh()); $('muhF').classList.toggle('hide', !isMuh()); $('aoWrap').classList.toggle('hide', isMuh());
+  $('qWrap').classList.toggle('hide', isMuh()); $('emWrap').classList.toggle('hide', isMuh() || emailOk(S.email)); $('muhF').classList.toggle('hide', !isMuh()); $('aoWrap').classList.toggle('hide', isMuh());
   if (isMuh()) { const d = new Date(Date.now() + 19800000).toISOString().slice(0, 10), mx = new Date(Date.now() + 19800000 + 400 * 864e5).toISOString().slice(0, 10); ['mFrom', 'mTo'].forEach(id => { $(id).min = d; $(id).max = mx; }); $('mEvent').value = S.muh.event; $('mFrom').value = S.muh.from; $('mTo').value = S.muh.to; $('mCity').value = S.muh.city || (S.place ? S.place.name : ''); $('mNote').value = S.muh.note; }
   else renderPlanQs();
   renderAddons();
 }
 function renderPlanQs(keep) {
   const p = planOf();
+  $('pTry').innerHTML = S.topic === 'partner' ? '' : `<span class="tl0">${t('chipL')}</span>` + CHIPS.map((c, i) => `<button type="button" data-chip="${i}">${c[0][L]}</button>`).join('');
   if (!keep) S.qs = S.qs.filter((q, i) => q.trim() || i === 0);
   while (S.qs.length < p.q) S.qs.push('');
-  $('pqs').innerHTML = S.qs.map((q, i) => `<div class="q"><div class="qtag${i >= p.q ? ' x' : ''}">${i < p.q ? (hi() ? `प्रश्न ${i + 1} · आपके प्लान में शामिल` : `Question ${i + 1} · included in your plan`) : (hi() ? `अतिरिक्त प्रश्न · +₹${ADD.extraQ}` : `Extra question · +₹${ADD.extraQ}`)}</div><textarea data-pi="${i}" maxlength="600" placeholder="${i === 0 ? '' : i < p.q ? (hi() ? 'एक और प्रश्न पूछें (शामिल, वैकल्पिक)' : 'Ask another question (included, optional)') : (hi() ? 'आपका अतिरिक्त प्रश्न' : 'Your extra question')}">${esc(q)}</textarea>${i >= p.q ? `<button class="rm" type="button" data-prm="${i}" style="top:26px" aria-label="Remove">✕</button>` : ''}</div>`).join('');
+  $('pqs').innerHTML = S.qs.map((q, i) => `<div class="q"><div class="qtag${i >= p.q ? ' x' : ''}">${i < p.q ? (hi() ? `प्रश्न ${i + 1} · आपके प्लान में शामिल` : `Question ${i + 1} · included in your plan`) : (hi() ? `अतिरिक्त प्रश्न · +₹${ADD.extraQ}` : `Extra question · +₹${ADD.extraQ}`)}</div><textarea data-pi="${i}" maxlength="600" placeholder="${i === 0 ? (p.id === 'match' ? t('mPh') : p.id === 'mt' ? t('mtPh') : p.id === 'full' ? t('fullPh') : t('qPh')) : i < p.q ? (hi() ? 'एक और प्रश्न पूछें (शामिल, वैकल्पिक)' : 'Ask another question (included, optional)') : (hi() ? 'आपका अतिरिक्त प्रश्न' : 'Your extra question')}">${esc(q)}</textarea>${i >= p.q ? `<button class="rm" type="button" data-prm="${i}" style="top:26px" aria-label="Remove">✕</button>` : ''}</div>`).join('');
 }
 $('pqs').oninput = e => { const i = e.target.dataset.pi; if (i == null) return; S.qs[+i] = e.target.value; renderAddons(); save(); };
 $('pqs').onclick = e => { const r = e.target.dataset.prm; if (r) { S.qs.splice(+r, 1); renderPlanQs(true); renderAddons(); save(); } };
+const SAMPLES = {
+  note: ['Sample for a fictional person: Priya, born 14 Aug 1995, 6:20 AM, Lucknow. Your report is written from your own chart.', 'काल्पनिक व्यक्ति का नमूना: प्रिया, जन्म 14 अगस्त 1995, सुबह 6:20, लखनऊ। आपकी रिपोर्ट आपकी अपनी कुंडली से लिखी जाती है।'],
+  q1: [`<h3>Your question: Will I get a better job in 2027?</h3>
+<p><b>Short answer:</b> yes, your chart gives good support for a job change, most strongly between <b>March and August 2027</b>.</p>
+<p><b>Why:</b> your 10th house of career falls in Taurus, ruled by Venus, which sits in your 1st house. From March 2027 you run Jupiter–Venus, and Venus is your career lord. Jupiter also moves over your 10th house in mid-2027.</p>
+<p><b>What to do:</b> start applying from January, so offers land in the favourable months. Roles in finance, design or client work suit Venus well.</p>
+<p><b>Simple remedy:</b> on Fridays, wear white or light pink and give sweets to a young girl.</p>
+<p class="smore">The full answer runs about 600 words, with the dates of each period and what to expect in each.</p>`,
+`<h3>आपका प्रश्न: क्या 2027 में बेहतर नौकरी मिलेगी?</h3>
+<p><b>संक्षिप्त उत्तर:</b> हाँ, आपकी कुंडली नौकरी बदलने का अच्छा साथ देती है, सबसे अधिक <b>मार्च से अगस्त 2027</b> के बीच।</p>
+<p><b>कारण:</b> आपका 10वाँ भाव (करियर) वृषभ में है, जिसके स्वामी शुक्र आपके लग्न में हैं। मार्च 2027 से गुरु–शुक्र दशा चलेगी, और 2027 के मध्य में गुरु आपके 10वें भाव पर गोचर करेंगे।</p>
+<p><b>क्या करें:</b> जनवरी से आवेदन शुरू करें, ताकि प्रस्ताव अनुकूल महीनों में आएँ।</p>
+<p><b>सरल उपाय:</b> शुक्रवार को सफ़ेद या हल्का गुलाबी पहनें और किसी कन्या को मिठाई दें।</p>
+<p class="smore">पूरा उत्तर लगभग 600 शब्दों का होता है, हर अवधि की तिथियों के साथ।</p>`],
+  q3: [`<p>Three questions, each answered like the one below, in one report.</p>
+<h3>1. Will I get a better job in 2027?</h3><p>Yes, most strongly March–August 2027, when your career lord Venus runs its sub-period…</p>
+<h3>2. How will my finances be in the next 2 years?</h3><p>Savings build steadily from late 2026. Your 11th lord Saturn is well placed, so slow, regular investing suits you more than quick gains…</p>
+<h3>3. When will I get married?</h3><p>Your 7th lord Mars and Venus both activate in 2028, with a strong window from February to October 2028…</p>
+<p class="smore">Each answer gives its reasons, dates and one simple remedy.</p>`,
+`<p>तीन प्रश्न, हर एक का उत्तर नीचे जैसा, एक ही रिपोर्ट में।</p>
+<h3>1. क्या 2027 में बेहतर नौकरी मिलेगी?</h3><p>हाँ, सबसे अधिक मार्च–अगस्त 2027 में, जब करियर के स्वामी शुक्र की अंतर्दशा चलेगी…</p>
+<h3>2. अगले 2 वर्षों में धन कैसा रहेगा?</h3><p>2026 के अंत से बचत धीरे-धीरे बढ़ेगी। 11वें भाव के स्वामी शनि अच्छी स्थिति में हैं…</p>
+<h3>3. मेरी शादी कब होगी?</h3><p>2028 में 7वें भाव के स्वामी मंगल और शुक्र दोनों सक्रिय होते हैं, फ़रवरी से अक्टूबर 2028 प्रबल समय है…</p>
+<p class="smore">हर उत्तर में कारण, तिथियाँ और एक सरल उपाय होता है।</p>`],
+  full: [`<p>A complete reading of your chart, with your 3 questions answered too. The sections:</p>
+<ol><li>Birth chart, graha positions and the 12 houses</li><li>Your nature and strengths</li><li>Career and money</li><li>Marriage and relationships</li><li>Health tendencies</li><li>Your lifetime dasha timeline, with what each period brings</li><li>Sade Sati, Mangal dosha and other yogas</li><li>2027 forecast, quarter by quarter</li><li>Remedies (upayas)</li><li>Answers to your questions</li></ol>
+<h3>Excerpt: Career and money</h3><p>With Venus ruling your 10th house from your Lagna, you do best in work that involves people, beauty or money: banking, design, hospitality. Your Saturn period from 2031 brings a slower, more senior phase…</p>
+<p class="smore">You get the full report on the website and as a PDF to keep.</p>`,
+`<p>आपकी कुंडली का पूरा अध्ययन, साथ में आपके 3 प्रश्नों के उत्तर। अनुभाग:</p>
+<ol><li>जन्म कुंडली, ग्रह स्थिति और 12 भाव</li><li>स्वभाव और शक्तियाँ</li><li>करियर और धन</li><li>विवाह और रिश्ते</li><li>स्वास्थ्य की प्रवृत्ति</li><li>जीवन भर की दशाएँ और हर दशा का फल</li><li>साढ़े साती, मंगल दोष और अन्य योग</li><li>2027 का वार्षिक फल, तिमाही-वार</li><li>उपाय</li><li>आपके प्रश्नों के उत्तर</li></ol>
+<h3>अंश: करियर और धन</h3><p>शुक्र लग्न से आपके 10वें भाव के स्वामी हैं, इसलिए लोगों, सौंदर्य या धन से जुड़े काम आपको सबसे अधिक सफलता देते हैं…</p>
+<p class="smore">पूरी रिपोर्ट वेबसाइट पर और रखने के लिए PDF में मिलती है।</p>`],
+  mt: [`<h3>When will I marry?</h3><p><b>Your strongest window: February – October 2028.</b> Your 7th lord Mars runs its sub-period, and Jupiter and Saturn both influence your 7th house from March 2028.</p>
+<p>Second window: mid-2029, supportive but milder.</p>
+<h3>Your partner profile</h3><p>Your 7th house in Scorpio and Venus in Leo point to a confident, loyal partner, possibly from a different city, with a strong sense of family…</p>
+<p class="smore">Includes the 36-month timeline chart, the reasons for each window, Mangal dosha, and 1 question on any topic.</p>`,
+`<h3>मेरी शादी कब होगी?</h3><p><b>सबसे प्रबल समय: फ़रवरी – अक्टूबर 2028।</b> 7वें भाव के स्वामी मंगल की अंतर्दशा चलेगी, और मार्च 2028 से गुरु और शनि दोनों आपके 7वें भाव को प्रभावित करेंगे।</p>
+<p>दूसरा समय: 2029 का मध्य, अनुकूल पर हल्का।</p>
+<h3>जीवनसाथी का स्वरूप</h3><p>वृश्चिक में 7वाँ भाव और सिंह में शुक्र एक आत्मविश्वासी, वफ़ादार साथी की ओर इशारा करते हैं…</p>
+<p class="smore">इसमें 36 महीने का समय-चार्ट, हर समय के कारण, मंगल दोष और किसी भी विषय पर 1 प्रश्न शामिल है।</p>`],
+  fc: [`<h3>Your 2027 at a glance</h3><p>A year of steady growth, with the second half stronger than the first.</p>
+<h3>January – March</h3><p><b>Career:</b> hold steady, prepare. <b>Money:</b> avoid big purchases in February. <b>Relationships:</b> warm and supportive…</p>
+<h3>April – June</h3><p><b>Career:</b> the best time this year for interviews and new roles…</p>
+<p class="smore">All four quarters, for career, money, relationships and health, plus 1 question.</p>`,
+`<h3>आपका 2027 एक नज़र में</h3><p>स्थिर प्रगति का वर्ष, दूसरा भाग पहले से अधिक मज़बूत।</p>
+<h3>जनवरी – मार्च</h3><p><b>करियर:</b> धैर्य रखें, तैयारी करें। <b>धन:</b> फ़रवरी में बड़ी ख़रीदारी से बचें…</p>
+<h3>अप्रैल – जून</h3><p><b>करियर:</b> इंटरव्यू और नई भूमिका के लिए वर्ष का सबसे अच्छा समय…</p>
+<p class="smore">चारों तिमाहियाँ, करियर, धन, रिश्ते और स्वास्थ्य पर, साथ में 1 प्रश्न।</p>`],
+  match: [`<h3>Compatibility at a glance</h3><p>Priya and Arjun score <b>26 / 36</b>, a good match. Your strengths are friendship and temperament; Bhakoot needs a closer look.</p>
+<h3>Your shared marriage timeline</h3><p><b>Both charts favour marriage together: November 2027 – June 2028.</b> Arjun's window opens earlier (from mid-2027), and Priya's peaks in early 2028, so the overlap is the most supportive time.</p>
+<h3>Guna Milan, point by point</h3><p><b>Bhakoot (0/7):</b> your Moon signs are 6–8 apart. This is cancelled here because both Moon sign lords are friends…</p>
+<p class="smore">Includes all 8 kootas explained, Mangal dosha and exceptions, remedies, each person's timeline, and your question if you ask one.</p>`,
+`<h3>एक नज़र में अनुकूलता</h3><p>प्रिया और अर्जुन के <b>26 / 36</b> गुण मिलते हैं, अच्छा मिलान। मित्रता और स्वभाव आपकी शक्ति हैं; भकूट पर ध्यान देना होगा।</p>
+<h3>आपकी साझा विवाह-समय रेखा</h3><p><b>दोनों कुंडलियाँ एक साथ विवाह के अनुकूल: नवंबर 2027 – जून 2028।</b> अर्जुन का समय पहले (2027 के मध्य से) शुरू होता है और प्रिया का 2028 की शुरुआत में चरम पर है…</p>
+<h3>गुण मिलान, एक-एक बिंदु</h3><p><b>भकूट (0/7):</b> आपकी चंद्र राशियाँ 6–8 पर हैं। यहाँ यह दोष रद्द होता है क्योंकि दोनों राशि स्वामी मित्र हैं…</p>
+<p class="smore">इसमें सभी 8 कूटों की व्याख्या, मंगल दोष और अपवाद, उपाय, दोनों की समय रेखा और आपका प्रश्न (यदि पूछें) शामिल है।</p>`]
+};
+
+$('smpX').onclick = closeSample; $('smpDlg').onclick = e => { if (e.target === $('smpDlg')) closeSample(); }; document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSample(); });
+/* ---------------- share a branded snapshot: "Who I am" (free kundli) and "Our Kundli Milan" ---------------- */
+const SHARE_SITE = 'https://nakshatradarpan.in/';
+function wrapLines(ctx, text, maxW, maxLines) {
+  const words = String(text).split(/\s+/), lines = []; let cur = '';
+  for (const w of words) { const tst = cur ? cur + ' ' + w : w; if (ctx.measureText(tst).width > maxW && cur) { lines.push(cur); cur = w; if (lines.length === maxLines) break; } else cur = tst; }
+  if (lines.length < maxLines && cur) lines.push(cur);
+  if (lines.length === maxLines && words.join(' ').length > lines.join(' ').length) lines[maxLines - 1] = lines[maxLines - 1].replace(/[,;:.\s]*\S*$/, '') + '…';
+  return lines;
+}
+function logoImg() {
+  return new Promise(res => {
+    const svg = document.querySelector('.brand svg.emb'); if (!svg) return res(null);
+    const cl = svg.cloneNode(true); cl.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); cl.setAttribute('width', '240'); cl.setAttribute('height', '240');
+    const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null);
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(cl));
+  });
+}
+async function drawShareCard(kind) {
+  const H = hi(), W = 1080, HT = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = HT;
+  const x = cv.getContext('2d');
+  const SER = H ? '"Noto Serif Devanagari", serif' : '"Cormorant Garamond", Georgia, serif', SANS = H ? '"Noto Sans Devanagari", sans-serif' : '"Plus Jakarta Sans", system-ui, sans-serif';
+  try { await Promise.all([`700 80px ${SER}`, `600 40px ${SANS}`, `400 36px ${SANS}`, '600 48px "Cormorant Garamond"'].map(f => document.fonts.load(f))); } catch (e) {}
+  // background, stars, glow
+  const g = x.createLinearGradient(0, 0, 0, HT); g.addColorStop(0, '#22134a'); g.addColorStop(.55, '#170d36'); g.addColorStop(1, '#0e0824'); x.fillStyle = g; x.fillRect(0, 0, W, HT);
+  const rg = x.createRadialGradient(W / 2, 120, 20, W / 2, 120, 620); rg.addColorStop(0, 'rgba(255,195,90,.22)'); rg.addColorStop(1, 'rgba(255,195,90,0)'); x.fillStyle = rg; x.fillRect(0, 0, W, HT);
+  let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 140; i++) { x.fillStyle = `rgba(255,255,255,${.15 + rnd() * .5})`; x.beginPath(); x.arc(rnd() * W, rnd() * HT, rnd() * 2.2 + .4, 0, 7); x.fill(); }
+  x.strokeStyle = 'rgba(255,195,90,.45)'; x.lineWidth = 3; x.beginPath(); x.roundRect ? x.roundRect(34, 34, W - 68, HT - 68, 36) : x.rect(34, 34, W - 68, HT - 68); x.stroke();
+  // brand
+  const lg = await logoImg(); if (lg) x.drawImage(lg, W / 2 - 62, 74, 124, 124);
+  x.textAlign = 'center'; x.fillStyle = '#ffc35a'; x.font = '600 46px "Cormorant Garamond", Georgia, serif';
+  try { x.letterSpacing = '6px'; } catch (e) {} x.fillText('NAKSHATRA DARPAN', W / 2, 252); try { x.letterSpacing = '0px'; } catch (e) {}
+  const label = (txt, y) => { x.fillStyle = '#ffc35a'; x.font = `600 30px ${SANS}`; try { x.letterSpacing = H ? '0px' : '4px'; } catch (e) {} x.fillText(txt, W / 2, y); try { x.letterSpacing = '0px'; } catch (e) {} };
+  const foot = (txt) => { x.save(); x.beginPath(); x.roundRect ? x.roundRect(34, 34, W - 68, HT - 68, 36) : x.rect(34, 34, W - 68, HT - 68); x.clip(); x.fillStyle = 'rgba(255,195,90,.12)'; x.fillRect(34, HT - 170, W - 68, 136); x.restore(); x.fillStyle = '#ffd98c'; x.font = `600 36px ${SANS}`; x.fillText(txt, W / 2, HT - 112); x.fillStyle = '#ffffff'; x.font = `700 40px ${SANS}`; x.fillText('nakshatradarpan.in', W / 2, HT - 62); };
+  const c = castMe(), b = me(), first = s => esc0(String(s || '').trim().split(/\s+/)[0]);
+  if (kind === 'kundli') {
+    label(H ? 'मेरी कुंडली के अनुसार, मैं' : 'WHO I AM, BY MY KUNDLI', 330);
+    x.fillStyle = '#fff'; x.font = `700 92px ${SER}`; x.fillText(first(S.name), W / 2, 438);
+    const rows = [[H ? 'लग्न' : 'Lagna', b.tobUnknown ? '—' : signN(c.asc.sign)], [H ? 'चंद्र राशि' : 'Moon sign', signN(c.P.Moon.sign)], [H ? 'जन्म नक्षत्र' : 'Birth star', c.P.Moon.nak.name]];
+    rows.forEach(([k, v], i) => {
+      const y = 492 + i * 104; x.fillStyle = 'rgba(255,255,255,.06)'; x.beginPath(); x.roundRect ? x.roundRect(120, y, W - 240, 88, 22) : x.rect(120, y, W - 240, 88); x.fill();
+      x.textAlign = 'left'; x.fillStyle = '#b9b0d6'; x.font = `500 30px ${SANS}`; x.fillText(k, 156, y + 56);
+      x.textAlign = 'right'; x.fillStyle = '#fff'; x.font = `600 38px ${SANS}`; x.fillText(v, W - 156, y + 58); x.textAlign = 'center';
+    });
+    const fem = b.gender === 'Female', src = b.tobUnknown ? OV.moon[c.P.Moon.sign] : OV.lagna[c.asc.sign], L2 = H ? (fem && src[2] ? 2 : 1) : 0;
+    const trait = String(src[L2]).split(/(?<=[.।])\s/)[0];
+    x.fillStyle = '#ffe6b3'; x.font = `italic 500 44px ${SER}`; if (H) x.font = `500 40px ${SER}`;
+    wrapLines(x, `“${trait}”`, W - 200, 4).forEach((ln, i) => x.fillText(ln, W / 2, 890 + i * 64));
+    { const sg = b.tobUnknown ? c.P.Moon.sign : c.asc.sign, el = [['Fire', 'अग्नि'], ['Earth', 'पृथ्वी'], ['Air', 'वायु'], ['Water', 'जल']][sg % 4], lord = AS.LORD[sg];
+      x.fillStyle = '#b9b0d6'; x.font = `500 34px ${SANS}`; x.fillText(H ? `स्वामी ग्रह: ${plN(lord)} · ${el[1]} तत्व` : `Ruled by ${lord} · ${el[0]} sign`, W / 2, 1120); }
+    foot(H ? 'जानिए आप कौन हैं · मुफ़्त' : 'Find out who you are · free');
+  } else {
+    const p = them(), pc = castBirth(p), sd2 = matchSides(c, b, pc, p), m = match(sd2.cG, sd2.bG, sd2.cB, sd2.bB);
+    label(H ? 'हमारा कुंडली मिलान' : 'OUR KUNDLI MILAN', 330);
+    x.fillStyle = '#fff'; x.font = `700 80px ${SER}`; x.fillText(`${first(S.name)} & ${first(S.partner.name)}`, W / 2, 430);
+    const cx = W / 2, cy = 640, r = 150; x.lineWidth = 26; x.lineCap = 'round';
+    x.strokeStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = '#ffc35a'; x.beginPath(); x.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * m.total / 36); x.stroke();
+    x.fillStyle = '#fff'; x.font = `700 120px ${SER}`; x.fillText(String(m.total), cx, cy + 30); x.fillStyle = '#b9b0d6'; x.font = `500 32px ${SANS}`; x.fillText(H ? '36 में से गुण' : 'out of 36 gunas', cx, cy + 80);
+    const lean = H ? { Favourable: 'अनुकूल', Mixed: 'मिश्रित', Challenging: 'चुनौतीपूर्ण' }[m.leaning] || m.leaning : m.leaning;
+    x.fillStyle = '#ffe6b3'; x.font = `600 40px ${SANS}`; x.fillText(H ? `कुल मिलाकर: ${lean}` : `Overall: ${lean}`, W / 2, 878);
+    let gm, wm; try { gm = MT.compute(c, b, 36, Date.now()).months; wm = MT.compute(pc, p, 36, Date.now()).months; } catch (e) {}
+    if (gm && wm) {
+      const both = gm.map((v, i) => v.score >= 5 && wm[i].score >= 5), one = gm.map((v, i) => v.score >= 5 || wm[i].score >= 5), fi = both.indexOf(true);
+      x.fillStyle = '#fff'; x.font = `500 34px ${SANS}`;
+      x.fillText(fi >= 0 ? (H ? `हमारी कुंडलियाँ ${new Date(gm[fi].t).getFullYear()} से साथ में विवाह के अनुकूल` : `Our charts favour marriage together from ${new Date(gm[fi].t).getFullYear()}`) : (H ? 'हमारा विवाह-समय अगले 3 वर्षों में अलग है' : 'Our marriage periods differ in the next 3 years'), W / 2, 962);
+      const bx = 130, bw = (W - 260 - 35 * 6) / 36;
+      both.forEach((v, i) => { x.fillStyle = v ? '#5fbf86' : one[i] ? '#e8c77d' : 'rgba(200,190,225,.25)'; x.fillRect(bx + i * (bw + 6), 1000, bw, 40); });
+      x.fillStyle = '#b9b0d6'; x.font = `400 26px ${SANS}`; x.textAlign = 'left'; x.fillText(H ? 'अभी' : 'Now', bx, 1078); x.textAlign = 'right'; x.fillText(H ? '+3 वर्ष' : '+3 years', W - bx, 1078); x.textAlign = 'center';
+    }
+    foot(H ? 'अपना मुफ़्त कुंडली मिलान करें' : 'Check your match free');
+  }
+  return new Promise(res => cv.toBlob(bl => res(bl), 'image/png'));
+}
+const esc0 = s => String(s).replace(/[<>]/g, '');
+async function shareSnap(kind) {
+  const btn = document.querySelector(`[data-share="${kind}"]`), lbl = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = `<span class="spin"></span> ${t('shMaking')}`; }
+  try {
+    const blob = await drawShareCard(kind); if (!blob) throw new Error('no image');
+    const url = `${SHARE_SITE}?go=${kind === 'kundli' ? 'kundli' : 'milan'}&utm_source=share&utm_medium=${kind}`;
+    const text = t(kind === 'kundli' ? 'shTextK' : 'shTextM') + ' ' + url, name = `Nakshatra-Darpan-${kind === 'kundli' ? 'Kundli' : 'Milan'}.png`;
+    const file = new File([blob], name, { type: 'image/png' });
+    track('share_' + kind);
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], text }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const src = URL.createObjectURL(blob);
+    $('smpT').textContent = t('shTitle');
+    $('smpB').innerHTML = `<img src="${src}" alt="" style="width:100%;border-radius:14px;margin-top:12px"><div class="shbtns"><a class="upbtn" download="${name}" href="${src}">${t('shSave')}</a><a class="upbtn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">${t('shWa')}</a></div><p class="snote">${t('shNote')}</p>`;
+    $('smpDlg').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  } catch (e) { console.error(e); toast(t('shFail')); }
+  finally { if (btn) { btn.disabled = false; btn.innerHTML = lbl; } }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-share]'); if (b) { e.preventDefault(); shareSnap(b.dataset.share); } });
+
+const CHIPS = [[['Career', 'करियर'], ['Will I get a better job or promotion in 2027?', 'क्या 2027 में बेहतर नौकरी या पदोन्नति मिलेगी?']], [['Money', 'धन'], ['How will my finances be over the next 2 years?', 'अगले 2 वर्षों में मेरी आर्थिक स्थिति कैसी रहेगी?']], [['Marriage', 'विवाह'], ['When will I get married, and what will my partner be like?', 'मेरी शादी कब होगी, और जीवनसाथी कैसा होगा?']], [['Health', 'स्वास्थ्य'], ['What should I take care of for my health?', 'मुझे अपने स्वास्थ्य के लिए किस बात का ध्यान रखना चाहिए?']], [['Family', 'परिवार'], ['How will things be at home and with my family?', 'घर और परिवार में स्थिति कैसी रहेगी?']]];
+$('pTry').onclick = e => { const b = e.target.closest('[data-chip]'); if (!b) return; const p = planOf(), q = CHIPS[+b.dataset.chip][1][L]; while (S.qs.length < p.q) S.qs.push(''); const i = S.qs.findIndex(x => !x.trim()); if (i < 0) return toast(t('chipFull')); S.qs[i] = q; renderPlanQs(true); renderAddons(); focusQ(i); save(); };
 function focusQ(i) { const el = $('pqs').querySelector(`[data-pi="${i}"]`); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => el.focus({ preventScroll: true }), 300); } }
 function addExtra() {
   const p = planOf(); while (S.qs.length < p.q) S.qs.push('');
@@ -2443,9 +2989,10 @@ function renderAddons() {
     : `<div class="xq"><div class="tx"><b>➕ ${H ? 'और प्रश्न पूछें' : 'Ask more questions'}</b><small>₹${ADD.extraQ} ${H ? 'प्रति प्रश्न' : 'each'} · ${H ? `प्लान से ${ADD.maxExtra} तक अधिक` : `up to ${ADD.maxExtra} more than your plan`}</small></div><div class="stp"><button type="button" id="xMinus" aria-label="−"${ex ? '' : ' disabled'}>−</button><span id="xN">${ex}</span><button type="button" class="plus" id="xPlus" aria-label="+"${ex >= ADD.maxExtra ? ' disabled' : ''}>+</button></div></div>`
       + (p.id === 'full' ? `<p style="color:var(--mut);font-size:.88rem;margin:8px 0 0">📅 ${H ? '2027 का वार्षिक फल इस रिपोर्ट में शामिल है।' : 'Your 2027 forecast is already included in this report.'}</p>` : `<label class="ao"><span><b>📅 ${H ? '2027 का वार्षिक फल' : '2027 Year Forecast'}</b><small>${H ? 'करियर, धन, रिश्ते और स्वास्थ्य पर तिमाही-वार मार्गदर्शन' : 'Quarter-by-quarter guide for career, money, relationships and health'} · ₹${ADD.forecast}</small></span><input type="checkbox" id="fc"${S.forecast ? ' checked' : ''}></label>`);
   $('tot').textContent = `₹${totalOf()}`;
-  $('totBrk').textContent = [`${pT(p)} ₹${p.price}`, ex ? (H ? `${ex} अतिरिक्त × ₹${ADD.extraQ}` : `${ex} extra × ₹${ADD.extraQ}`) : '', S.forecast && fcOk(p) ? (H ? `वार्षिक फल ₹${ADD.forecast}` : `forecast ₹${ADD.forecast}`) : ''].filter(Boolean).join(' + ') + (S.upg && p.id === 'full' ? (H ? ` − पहले चुकाए ₹${S.upg.credit}` : ` − ₹${S.upg.credit} already paid`) : '');
+  $('totBrk').textContent = [`${pT(p)} ₹${p.price}`, ex ? (H ? `${ex} अतिरिक्त × ₹${ADD.extraQ}` : `${ex} extra × ₹${ADD.extraQ}`) : '', S.forecast && fcOk(p) ? (H ? `वार्षिक फल ₹${ADD.forecast}` : `forecast ₹${ADD.forecast}`) : ''].filter(Boolean).join(' + ') + (upgOn(p) ? (H ? ` − पहले चुकाए ₹${S.upg.credit}` : ` − ₹${S.upg.credit} already paid`) : '');
   const n = nQ();
   $('rec').textContent = isMuh() ? '' : S.pkg ? t('recPkg') : S.topic === 'partner' ? (H ? '✓ आपके लिए सुझाव: आपने किसी व्यक्ति के बारे में पूछा' : '✓ Suggested for you: you asked about a person') : (H ? `✓ आपके ${n} प्रश्नों के अनुसार सुझाया गया। आप बदल सकते हैं।` : `✓ Suggested from your ${n} question${n > 1 ? 's' : ''}. You can change it.`);
+  if (kFlow() && !isMuh()) $('rec').textContent = t('recK');
   if (S.upg) $('rec').textContent = H ? `⬆️ ऑर्डर ${S.upg.id} से अपग्रेड · आपके चुकाए ₹${S.upg.credit} घटा दिए गए` : `⬆️ Upgrade from order ${S.upg.id} · the ₹${S.upg.credit} you paid is taken off`;
   renderUpsell();
 }
@@ -2475,11 +3022,12 @@ $('goPlan').onclick = () => {
     if (m.city.length < 2) return toast(t('tMuhCity')), $('mCity').focus();
     S.qs = [m.note || 'Muhurat for ' + MEV[m.event][0]];
   } else {
-    if (!S.qs[0].trim()) return toast(t('tQ')), focusQ(0);
+    if (!(S.qs[0] || '').trim() && !['mt', 'match', 'full'].includes(p.id)) return toast(t('tQ')), focusQ(0);
     const empty = S.qs.findIndex((q, i) => i >= p.q && !q.trim()); if (empty >= 0) return toast(t('tEmptyX')), focusQ(empty);
     if (extraOf() > ADD.maxExtra) return toast(t('tTooMany'));
     S.qs = S.qs.filter(q => q.trim());
   }
+  if (!isMuh() && !emailOk(S.email)) { const e = $('em2').value.trim().toLowerCase(); if (!emailOk(e)) return toast(t('tEmail')), $('em2').focus(); S.email = e; $('em').value = e; sendLead('plan'); }
   if (!S.oid) S.oid = newOid();
   next();
 };
@@ -2489,18 +3037,24 @@ function newOid() { const d = new Date(); return `ND${String(d.getFullYear()).sl
 /* ---------------- upgrade to the full report after an order ---------------- */
 let upgOffer = null;
 function upgradeOffer(orderId, planId, paid, qs) {
-  const full = PLANS.find(x => x.id === 'full'), box = $('upgCard');
+  const full = PLANS.find(x => x.id === 'full'), mt = PLANS.find(x => x.id === 'mt'), box = $('upgCard');
   upgOffer = null; box.classList.add('hide');
+  if (mt && planId === 'q1' && qs.length === 1 && detectTopic(qs[0]) === 'marriage' && mt.price - paid > 0) {
+    const d = mt.price - paid; upgOffer = { id: orderId, credit: paid, to: 'mt' };
+    box.innerHTML = t('upgMt', { d, p: paid }) + `<br><button type="button" class="upbtn" data-upgrade>${t('upgBtn', { d })}</button>`;
+    box.classList.remove('hide'); return;
+  }
   if (!full || !['q1', 'q3'].includes(planId)) return;
   const fex = Math.max(0, qs.length - full.q); if (fex > ADD.maxExtra) return;
   const d = full.price + fex * ADD.extraQ - paid; if (d <= 0) return;
-  upgOffer = { id: orderId, credit: paid };
+  upgOffer = { id: orderId, credit: paid, to: 'full' };
   box.innerHTML = t('upgDone', { d, p: paid }) + `<br><button type="button" class="upbtn" data-upgrade>${t('upgBtn', { d })}</button>`;
   box.classList.remove('hide');
 }
 function startUpgrade() {
   if (!upgOffer) return;
-  S.upg = { ...upgOffer }; S.pref = 'full'; S.plan = 'full'; S.pkg = null; S.forecast = false; S.oid = ''; S.utr = '';
+  S.upg = { ...upgOffer }; const to = S.upg.to || 'full'; S.pref = to === 'full' ? 'full' : null; S.plan = to; S.pkg = to === 'mt' ? 'mt' : null; S.forecast = false; S.oid = ''; S.utr = '';
+  if (to === 'mt') S.qs = S.qs.filter(q => q.trim()).slice(0, 1);
   placed = false; shotFile = null;
   $('utr').value = ''; $('shot').value = ''; $('noProof').checked = false; $('payer').value = ''; $('payerBox').classList.add('hide');
   $('drop').classList.remove('has'); $('drop').innerHTML = `📷 <b>${t('drop')}</b><br><small>${t('fromGal')}</small>`;
@@ -2510,7 +3064,7 @@ function startUpgrade() {
 
 /* ---------------- 7. pay (QR + save to gallery) ---------------- */
 let qrUrl = '';
-function payFor() { const p = planOf(), ex = extraOf(), H = hi(); return pT(p) + (ex ? (H ? ` + ${ex} अतिरिक्त प्रश्न` : ` + ${ex} extra question${ex > 1 ? 's' : ''}`) : '') + (S.forecast && fcOk(p) ? (H ? ' + 2027 वार्षिक फल' : ' + 2027 forecast') : '') + (S.upg && p.id === 'full' ? t('upgFor', { o: S.upg.id }) : ''); }
+function payFor() { const p = planOf(), ex = extraOf(), H = hi(); return pT(p) + (ex ? (H ? ` + ${ex} अतिरिक्त प्रश्न` : ` + ${ex} extra question${ex > 1 ? 's' : ''}`) : '') + (S.forecast && fcOk(p) ? (H ? ' + 2027 वार्षिक फल' : ' + 2027 forecast') : '') + (upgOn(p) ? t('upgFor', { o: S.upg.id }) : ''); }
 async function renderPay() {
   const amt = totalOf(); $('payAmt').textContent = `₹${amt}`; $('payAmt2').textContent = `₹${amt}`; $('payFor').textContent = payFor();
   $('qrImg').removeAttribute('src');
@@ -2564,7 +3118,7 @@ $('goSubmit').onclick = async () => {
   try {
     const b = me(), id = S.oid, qs = S.qs.filter(q => q.trim()), extraQ = noAdd(p) ? 0 : Math.max(0, qs.length - p.q);
     const shot = shotFile ? await shrinkShot(shotFile) : '';
-    const upg = S.upg && p.id === 'full' ? S.upg : null;
+    const upg = upgOn(p) ? S.upg : null;
     const payload = { id, planId: p.id, price: p.price + extraQ * ADD.extraQ + (S.forecast && fcOk(p) ? ADD.forecast : 0) - (upg ? upg.credit : 0), upgradeOf: upg ? upg.id : undefined, extraQ, forecast: fcOk(p) && S.forecast, email: S.email, lang: S.lang || S.ui || 'en', birth: b, utr, shot, lid: S.lid || undefined,
       muh: isMuh() ? { event: S.muh.event, from: S.muh.from, to: S.muh.to, city: S.muh.city } : null, partner: S.topic === 'partner' && S.partner.place ? them() : null };
     if (np && !shot && !utr) { payload.paidNoProof = true; payload.payerName = payer; } else if (payer) payload.payerName = payer;
@@ -2586,7 +3140,7 @@ $('goSubmit').onclick = async () => {
       $('doneX').classList.add('hide');
     } else if (S.topic === 'partner') {
       gl.innerHTML = hi() ? `आप और ${esc(S.partner.name)}` : `You and ${esc(S.partner.name)}`;
-      $('doneX').innerHTML = matchCard(c, b); $('doneX').classList.remove('hide');
+      $('doneX').innerHTML = matchCard(c, b, true); $('doneX').classList.remove('hide');
     } else {
       gl.innerHTML = hi() ? 'आपका मुहूर्त अनुरोध' : 'Your muhurat request';
       const f = d => new Date(d + 'T00:00:00').toLocaleDateString(hi() ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -2667,7 +3221,7 @@ function legalHTML(k) {
       <h3>Our services and prices</h3><ul>${prices}</ul><p>All prices are in Indian Rupees (INR) and include everything for that service. There are no subscriptions and no recurring charges.</p>
       <h3>Get in touch</h3>${contact}`,
     terms: `<p>These terms apply when you use ${site} or order a reading from ${B}. By placing an order you agree to them.</p>
-      <h3>1. The service</h3><p>We provide personalised astrological readings delivered digitally. Astrology is a traditional system of interpretation. Our readings describe what a birth chart indicates; they are guidance for reflection and decision-making, not a guarantee of any outcome.</p>
+      <h3>1. The service</h3><p>We provide personalised astrological readings delivered digitally. Astrology is a traditional system of interpretation. Our readings describe what a birth chart indicates; they are guidance for reflection and decision-making, not a guarantee of any outcome. Each chart is calculated by our software and the written reading is prepared with the help of AI, following the calculated chart.</p>
       <h3>2. Not professional advice</h3><p>Readings are not a substitute for medical, psychological, legal or financial advice. For health, legal or money matters, please consult a qualified professional. Do not stop or delay any treatment because of a reading.</p>
       <h3>3. Eligibility</h3><p>You must be 18 or older to place an order. If you order a reading about another person (for example for Kundli Milan), you confirm you have their permission to share their birth details.</p>
       <h3>4. Your details</h3><p>Readings depend on the birth date, time and place you provide. Please check them carefully. We are not responsible for a reading based on incorrect details you entered, though we will try to help (see the Refund & Cancellation policy).</p>
@@ -2726,6 +3280,7 @@ function route() {
   if (h === '#admin' || h === '#report') window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route); route(); track('visit');
+try { const go = new URLSearchParams(location.search).get('go'); if (go && !location.hash && cur === 'ask') { if (go === 'milan') $('modeMatch').click(); else if (go === 'kundli') $('doorK').click(); } } catch (e) {}
 
 }
 </script>
