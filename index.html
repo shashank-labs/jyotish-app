@@ -587,6 +587,8 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
 #wz .pp{position:relative;display:block;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:9px;cursor:pointer}
 #wz .pp.on{border-color:var(--gold);background:rgba(255,195,90,.08)}#wz .pp b{display:block;padding-right:56px}#wz .pp small{display:block;color:var(--mut);font-size:.84rem;margin-top:3px;line-height:1.4}
 #wz .pp .pr{position:absolute;right:14px;top:12px;font-weight:800;color:var(--gold2);font-size:1.08rem}#wz .pp.sm{padding:10px 14px}
+#wz .psum{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:rgba(255,195,90,.07);border:1px solid rgba(255,195,90,.35);font-size:.92rem;margin:4px 0 6px}#wz .lnkb{background:none;border:0;color:var(--gold2);text-decoration:underline;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;white-space:nowrap;padding:4px 0}
+#wz .ppchosen{display:flex;gap:12px;align-items:flex-start;margin:16px 0 6px;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(127,214,164,.55);background:rgba(127,214,164,.08)}#wz .ppchosen>span{color:#7fd6a4;font-weight:800;font-size:1.2rem;line-height:1.2}#wz .ppchosen b{display:block}#wz .ppchosen small{display:block;color:var(--mut);font-size:.84rem;margin-top:2px}
 #wz .hpor{display:flex;align-items:center;gap:12px;margin:22px 0 14px;color:var(--mut);font-size:.78rem;font-weight:700;letter-spacing:.14em}
 #wz .hpor::before,#wz .hpor::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,195,90,.45),transparent)}
 #wz .hph{font-weight:700;color:var(--txt);font-size:1.08rem;text-align:center;margin:0}#wz .hps{color:var(--mut);font-size:.84rem;margin:3px 0 12px;text-align:center}
@@ -754,13 +756,13 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
   </section>
 
   <section class="screen" data-s="plan">
-    <h2 data-i="planH"></h2>
+    <h2 id="planHd"></h2>
     <div class="rec" id="rec"></div>
+    <div id="planSum" class="hide"></div>
     <div id="plans"></div>
     <div id="qWrap"><div class="sec" data-i="yourQs"></div>
     <div class="tryq" id="pTry"></div>
     <div class="qlist" id="pqs"></div></div>
-    <div id="emWrap" class="hide"><div class="sec" data-i="emSec"></div><input id="em2" type="email" autocomplete="email" placeholder="you@gmail.com"><p style="color:var(--mut);font-size:.82rem;margin-top:6px" data-i="emailNote"></p></div>
     <div id="muhF" class="hide">
       <div class="sec" data-i="muhH"></div>
       <label for="mEvent" data-i="mEvent"></label><select id="mEvent"></select>
@@ -772,6 +774,7 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
     <div id="upsell" class="hide"></div>
     <div id="aoWrap"><div class="sec" data-i="addons"></div>
     <div id="addons"></div></div>
+    <div id="emWrap" class="hide"><div class="sec" data-i="emSec"></div><input id="em2" type="email" autocomplete="email" placeholder="you@gmail.com"><p style="color:var(--mut);font-size:.82rem;margin-top:6px" data-i="emailNote"></p></div>
     <div class="tot"><span><span data-i="total"></span><small id="totBrk" style="display:block;color:var(--mut);font-size:.78rem;font-weight:400"></small></span><b id="tot">₹0</b></div>
     <p class="ainote" data-i="aiNote"></p>
     <label data-i="ansLang"></label>
@@ -1747,7 +1750,7 @@ function chartOverview(c) {
   out.push(`<h3>${U('strengths')}</h3>${noTime ? `<p class="note">${X('fromMoon')}</p>` : ''}<ul>` + pickStrengths(c, noTime).map(({ p, h }) =>
     `<li><span class="gch" style="background:${GCOL[p.name]}">${esc(pl(p.name))}</span> <b>${esc(hi ? `${HI_ORD[h - 1]} भाव में` : `in your ${ORD(h)} house`)}</b>: ${T(OV.pih[p.name][h - 1])}</li>`).join('') + `</ul><p class="note">${U('hookStrengths')}</p>`);
   if (c.md && c.ad) out.push(`<h3>${U('period')}</h3>` + periodOV(c, hi, pl));
-  if (c.md && c.ad && ovTarget && ovTarget.id === 'ov' && typeof kFlow === 'function' && kFlow()) { const q1 = PLANS.find(x => x.id === 'q1'), mm = tm => new Date(tm).toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { month: hi ? 'long' : 'short', year: 'numeric' }); if (q1) out.push(`<div class="ovcta">${esc(OVX.cta[L].replace('{m}', pl(c.md.lord)).replace('{a}', pl(c.ad.lord)).replace('{d}', mm(c.ad.end)))}<button type="button" class="upbtn" data-ovq>${esc(OVX.ctaBtn[L].replace('{p}', q1.price))}</button></div>`); }
+  if (c.md && c.ad && ovTarget && ovTarget.id === 'ov' && typeof kFlow === 'function' && kFlow() && !S.homePick) { const q1 = PLANS.find(x => x.id === 'q1'), mm = tm => new Date(tm).toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { month: hi ? 'long' : 'short', year: 'numeric' }); if (q1) out.push(`<div class="ovcta">${esc(OVX.cta[L].replace('{m}', pl(c.md.lord)).replace('{a}', pl(c.ad.lord)).replace('{d}', mm(c.ad.end)))}<button type="button" class="upbtn" data-ovq>${esc(OVX.ctaBtn[L].replace('{p}', q1.price))}</button></div>`); }
   const w = AS.signOf((P.Sun.lon + c.ayanamsa) % 360);
   if (w !== P.Sun.sign) out.push(`<p class="note">${esc(OVX.western[L].replace('{w}', sgn(w)).replace('{v}', sgn(P.Sun.sign)).replace('{m}', sgn(P.Moon.sign)))}</p>`);
   out.push(`<p class="note">${U('note')}</p>`);
@@ -2307,7 +2310,9 @@ const TX = {
   mtBlurTxt: ['Your chart shows a ██████ marriage period beginning in ████.', 'आपकी कुंडली में ████ से विवाह का ██████ समय दिखता है।'],
   mtLock: ['Your marriage months are worked out from your chart', 'आपके विवाह के महीने आपकी कुंडली से निकाले गए हैं'],
   mtAsk: ['Find out when · Ask 1 question · ₹{p}', 'जानें कब · 1 प्रश्न पूछें · ₹{p}'],
-  orW: ['OR', 'या'],
+  orW: ['OR', 'या'], mRepH: ['Your detailed match report', 'आपकी विस्तृत मिलान रिपोर्ट'], qsH: ['Type your questions', 'अपने प्रश्न लिखें'], chgPlan: ['Change plan', 'प्लान बदलें'], chgClose: ['Keep this plan', 'यही प्लान रखें'], oneQCut: ['This plan includes 1 question, so your first question is kept.', 'इस प्लान में 1 प्रश्न शामिल है, इसलिए आपका पहला प्रश्न रखा गया है।'],
+  chosenL: ['Your plan', 'आपका प्लान'], chosenS: ['Next you will type your questions. You can still change your plan or add extras there.', 'आगे आप अपने प्रश्न लिखेंगे। वहाँ आप प्लान बदल भी सकते हैं या कुछ और जोड़ सकते हैं।'],
+  goPeekQ: ['Next: add your questions', 'आगे: अपने प्रश्न लिखें'],
   hpH: ['Choose one of our plans', 'हमारा कोई प्लान चुनें'],
   hpS: ['You will still see your free kundli first, then type your questions.', 'पहले आपकी मुफ़्त कुंडली दिखेगी, फिर आप अपने प्रश्न लिखेंगे।'],
   smpShort: ['Sample', 'नमूना'],
@@ -2442,6 +2447,7 @@ function show(s, push = true) {
   document.body.classList.toggle('wz-in', s !== 'ask');
   const prevScr = cur; cur = s;
   if (push) history.pushState({ wz: s }, '');
+  if (s === 'plan' && prevScr !== 'pay') planOpen = false;
   if (s === 'peek') { if (['place', 'partner', 'ask', 'name', 'birth'].includes(prevScr)) ppSeen = !!(S.homePick && kFlow() && S.plan); renderPeek(); track('chart'); sendLead('chart'); }
   if (s === 'plan') { renderPlans(); track('plan'); sendLead('plan'); }
   if (s === 'pay') { renderPay(); track('pay'); sendLead('pay'); }
@@ -2710,6 +2716,7 @@ function renderPeekPlans() {
   const box = $('peekPlans'), H = hi();
   if (!kFlow()) { box.innerHTML = ''; const mp = (PLANS.find(x => x.id === 'match') || { price: 51 }).price; $('goPeek').textContent = S.topic === 'partner' ? t('goPeekM', { p: mp }) : t('goPeek'); return; }
   if (!PLANS.some(p => p.id === S.plan)) S.plan = 'q1';
+  if (S.homePick) { const sp = PLANS.find(p => p.id === S.plan); box.innerHTML = `<div class="ppchosen"><span>✓</span><div><b>${t('chosenL')}: ${esc(t('pp_' + S.plan))} · ₹${sp.price}</b><small>${t('chosenS')}</small></div></div>`; ppSeen = true; stickyPeek(); return; }
   const q1p = (PLANS.find(x => x.id === 'q1') || {}).price;
   const per = p => p.q > 1 && q1p ? Math.round(p.price / p.q) : 0;
   const card = p => `<div class="pp${S.plan === p.id ? ' on' : ''}${p.id === 'full' ? ' best' : ''}" data-pp="${p.id}" role="radio" aria-checked="${S.plan === p.id}" tabindex="0">${p.id === 'full' ? `<span class="bv">${t('bestVal')}</span>` : ''}<span class="pr">₹${p.price}</span><b>${esc(t('pp_' + p.id))}</b>${p.id === 'q3' && per(p) && per(p) < q1p ? `<span class="perq">${t('perQ', { n: per(p) })}</span>` : ''}<small>${esc(t('pps_' + p.id))}</small><button type="button" class="smp" data-sample="${p.id}">${t('seeSample')}</button></div>`;
@@ -2769,6 +2776,7 @@ function renderMtTease(c, b) {
   const r = mtTimeline(c, b); if (!r || !r.windows.length) return;
   const first = tier => r.windows.filter(w => w.tier === tier).sort((a, z) => a.startT - z.startT)[0];
   const st = first('strongest'), w = st || first('supportive'), y = new Date(w.startT).getFullYear();
+  if (kFlow() && S.homePick) return;
   if (kFlow()) {
     // free kundli: the timing stays hidden (a made-up pattern under a blur, so nothing real leaks); the answer comes with a ₹51 question
     const fake = Array.from({ length: 36 }, (_, i) => ['', '', 's', 'x', 's', '', '', 's', 's', '', '', ''][i % 12]).map(k => `<i class="${k}"></i>`).join('');
@@ -2834,6 +2842,7 @@ function matchCard(c, b, done) {
 let ppSeen = false, ppObs = null;
 function stickyPeek() {
   if (!kFlow()) return;
+  if (S.homePick) { $('goPeek').textContent = t('goPeekQ'); return; }
   const sel = PLANS.find(p => p.id === S.plan), lo = Math.min(...PLANS.filter(p => PEEK_MAIN.includes(p.id)).map(p => p.price));
   $('goPeek').textContent = ppSeen ? t('goPeekK', { p: sel ? sel.price : '' }) : t('goPeekSee', { p: lo });
 }
@@ -2857,8 +2866,13 @@ const extraOf = () => { const p = planOf(); return p && !noAdd(p) ? Math.max(0, 
 const upgOn = p => !!(S.upg && p && p.id === (S.upg.to || 'full'));
 const totalOf = () => { const p = planOf(); return p ? p.price + extraOf() * ADD.extraQ + (S.forecast && fcOk(p) ? ADD.forecast : 0) - (upgOn(p) ? S.upg.credit : 0) : 0; };
 function renderPlans() {
-  const r = S.upg ? (S.upg.to || 'full') : recPlan(), list = S.upg ? PLANS.filter(p => p.id === (S.upg.to || 'full')) : isMuh() ? PLANS.filter(p => p.id === 'muh') : S.topic === 'partner' ? PLANS.filter(p => p.id === 'match') : S.pkg && S.pkg !== 'full' ? PLANS.filter(p => p.id === S.pkg) : PLANS.filter(p => MAIN.includes(p.id));
+  const r = S.upg ? (S.upg.to || 'full') : recPlan(), list = S.upg ? PLANS.filter(p => p.id === (S.upg.to || 'full')) : isMuh() ? PLANS.filter(p => p.id === 'muh') : S.topic === 'partner' ? PLANS.filter(p => p.id === 'match') : kFlow() ? PLANS.filter(p => MAIN.includes(p.id) || p.id === 'mt' || p.id === 'fc') : S.pkg && S.pkg !== 'full' ? PLANS.filter(p => p.id === S.pkg) : PLANS.filter(p => MAIN.includes(p.id));
   if (!list.some(p => p.id === S.plan)) S.plan = r;
+  const kc = kFlow() && !isMuh(), sp = PLANS.find(p => p.id === S.plan);
+  $('plans').classList.toggle('hide', kc && !planOpen); $('planSum').classList.toggle('hide', !kc); $('rec').classList.toggle('hide', kc);
+  if (kc && sp) $('planSum').innerHTML = `<div class="psum"><span>${t('chosenL')}: <b>${esc(t('pp_' + sp.id))} · ₹${sp.price}</b></span><button type="button" class="lnkb" data-chg>${planOpen ? t('chgClose') : t('chgPlan')}</button></div>`;
+  document.querySelector('#qWrap > .sec').classList.toggle('hide', kc);
+  $('planHd').textContent = kc ? t('qsH') : S.topic === 'partner' && !S.upg ? t('mRepH') : t('planH');
   $('plans').innerHTML = list.map(p => `<label class="plan${S.plan === p.id ? ' on' : ''}"><input type="radio" name="wzplan" value="${p.id}"${S.plan === p.id ? ' checked' : ''}><span class="p"><b>₹${p.price}</b></span><span class="t">${pT(p)}${p.tag ? `<span class="tag">${p.tag[L]}</span>` : ''}</span><div class="d">${p.d[L]}</div></label>`).join('');
   if (!S.lang) S.lang = S.ui || 'en';
   [...$('lang').children].forEach(x => x.classList.toggle('on', x.dataset.v === S.lang));
@@ -3057,7 +3071,9 @@ function renderAddons() {
 }
 $('addons').onclick = e => { if (e.target.closest('#xPlus')) addExtra(); else if (e.target.closest('#xMinus')) removeExtra(); };
 $('addons').onchange = e => { if (e.target.id === 'fc') { S.forecast = e.target.checked; renderAddons(); save(); } };
-$('plans').onchange = e => { S.plan = e.target.value; if (MAIN.includes(S.plan)) S.pref = S.plan; renderPlans(); save(); };
+let planOpen = false;
+$('planSum').onclick = e => { if (e.target.closest('[data-chg]')) { planOpen = !planOpen; renderPlans(); } };
+$('plans').onchange = e => { planOpen = false; S.plan = e.target.value; if (MAIN.includes(S.plan)) S.pref = S.plan; if (kFlow()) { S.pkg = S.plan === 'mt' || S.plan === 'fc' ? S.plan : null; if (S.pkg) { S.forecast = false; if (S.qs.filter(q => q.trim()).length > 1) { S.qs = [S.qs.find(q => q.trim())]; toast(t('oneQCut')); } } } renderPlans(); save(); };
 // "Full report for ₹X more" line on the plan screen
 function renderUpsell() {
   const box = $('upsell'), p = planOf();
