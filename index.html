@@ -1923,10 +1923,19 @@ async function paintStats() {
   if (!stat) $('aList').innerHTML = '<p class="note">Loading…</p>';
   try { stat = await api('adminStats', {}, true); } catch (e) { if (!stat) { $('aList').innerHTML = `<p class="note">${esc(e.message)}</p>`; return; } }
   if (aTab !== 'stats') return;
-  const L = { visit: 'Opened the site', ask: 'Asked a question', details: 'Gave name & email', chart: 'Saw their chart', plan: 'Reached plans', pay: 'Reached payment', order: 'Submitted order' };
-  const sum = n => { const from = new Date(Date.parse(stat.today) - (n - 1) * 864e5).toISOString().slice(0, 10); const t = {}; stat.steps.forEach(k => t[k] = 0); stat.days.filter(d => d.day >= from).forEach(d => stat.steps.forEach(k => t[k] += d[k])); return t; };
-  const box = (title, t) => { const top = Math.max(t.visit, 1); return `<div class="fbi"><b>${title}</b><table style="width:100%;margin-top:8px;border-collapse:collapse;font-size:14px">${stat.steps.map((k, i) => { const prev = i ? t[stat.steps[i - 1]] : 0, pc = i && prev ? Math.round(t[k] / prev * 100) + '%' : ''; return `<tr><td style="padding:5px 0">${L[k]}</td><td style="text-align:right;font-weight:700">${t[k]}</td><td style="text-align:right;color:var(--mut);width:56px">${pc}</td></tr><tr><td colspan="3"><div style="height:6px;border-radius:4px;background:var(--gold);opacity:.75;width:${Math.round(t[k] / top * 100)}%"></div></td></tr>`; }).join('')}</table></div>`; };
-  $('aList').innerHTML = box('Today', sum(1)) + box('Last 7 days', sum(7)) + box('Last 30 days', sum(30)) + '<p class="note">Anonymous counts, one per step per visit. The % is how many moved on from the step above. Visitors with ad blockers may not be counted.</p>';
+  const FUN = ['visit', 'ask', 'details', 'chart', 'plan', 'email', 'pay', 'order'];
+  const L = { visit: 'Opened the site', ask: 'Started free Kundli or Milan', details: 'Gave name', chart: 'Saw free chart / match', plan: 'Chose a plan', email: 'Gave email', pay: 'Reached payment', order: 'Submitted order' };
+  const XL = [['kundli', 'Chose Free Kundli'], ['milan', 'Chose Free Kundli Milan'], ['share_kundli', 'Shared "who I am"'], ['share_milan', 'Shared their match'], ['sample', 'Opened a sample report'], ['ovcta', 'Tapped the dasha prompt'], ['mtq', 'Tapped blurred marriage timing']];
+  const keys = [...new Set([...FUN, ...XL.map(x => x[0]), ...(stat.steps || [])])];
+  const sum = n => { const from = new Date(Date.parse(stat.today) - (n - 1) * 864e5).toISOString().slice(0, 10); const t = {}; keys.forEach(k => t[k] = 0); stat.days.filter(d => d.day >= from).forEach(d => keys.forEach(k => t[k] += +d[k] || 0)); return t; };
+  const row = (lab, v, pc) => `<tr><td style="padding:5px 0">${lab}</td><td style="text-align:right;font-weight:700;width:50px">${v}</td><td style="text-align:right;color:var(--mut);width:56px">${pc}</td></tr>`;
+  const box = (title, t) => {
+    const top = Math.max(t.visit, 1);
+    const fun = FUN.map((k, i) => { const prev = i ? t[FUN[i - 1]] : 0, pc = i && prev ? Math.round(t[k] / prev * 100) + '%' : ''; return row(L[k], t[k], pc) + `<tr><td colspan="3" style="padding:0 0 4px"><div style="height:6px;border-radius:9px;background:var(--gold);opacity:.75;width:${Math.max(t[k] ? 2 : 0, Math.round(t[k] / top * 100))}%"></div></td></tr>`; }).join('');
+    const tool = t.kundli + t.milan, xs = XL.map(([k, lab]) => row(lab, t[k], (k === 'kundli' || k === 'milan') && tool ? Math.round(t[k] / tool * 100) + '%' : '')).join('');
+    return `<div class="fbi"><b>${title}</b><table style="width:100%;margin-top:8px;border-collapse:collapse;font-size:14px">${fun}</table><div class="note" style="margin:10px 0 2px;font-weight:700">Which free tool, shares and taps</div><table style="width:100%;border-collapse:collapse;font-size:14px">${xs}</table></div>`;
+  };
+  $('aList').innerHTML = box('Today', sum(1)) + box('Last 7 days', sum(7)) + box('Last 30 days', sum(30)) + '<p class="note">Anonymous counts, one per step per visit. The % is how many moved on from the step above. Steps after "Saw free chart" happen in the new order: choose a plan, then give email. Before the free-first update, "Started free Kundli or Milan" counted people who asked a question, and "Gave email" and the tool counts were not recorded, so 7- and 30-day totals mix both flows for a while. Visitors with ad blockers may not be counted.</p>';
 }
 function paintOrders() {
   const n = orders.filter(TABS.review).length; $('nReview').textContent = n ? `(${n})` : '';
@@ -2002,7 +2011,7 @@ $('aList').addEventListener('click', async e => {
 });
 /* ---------------- admin: people who started but did not order ---------------- */
 let leadsList = null;
-const LSTEP = { details: 'Gave name & email', birth: 'Birth date', place: 'Birth place', partner: 'Partner details', chart: 'Saw their chart', plan: 'Plans screen', pay: 'Payment screen', proof: 'Proof screen' };
+const LSTEP = { details: 'Gave name', birth: 'Birth date', place: 'Birth place', partner: 'Partner details', chart: 'Saw their chart', plan: 'Plans screen', pay: 'Payment screen', proof: 'Proof screen' };
 const TOPN = { career: 'Job & career', marriage: 'Marriage', partner: 'Match with a person', money: 'Money & business', health: 'Health', study: 'Education', family: 'Family & home', muhurat: 'Muhurat', other: 'Something else' };
 async function paintLeads() {
   if (!leadsList) $('aList').innerHTML = '<p class="note">Loading…</p>';
@@ -2501,8 +2510,8 @@ function renderQs() {
   $('addQ').classList.toggle('hide', mu || S.qs.length >= 5 || S.topic === 'partner' || S.pkg === 'fc' || S.pkg === 'mt');
   renderPrice();
 }
-document.querySelectorAll('#wz .mode').forEach(b => b.onclick = () => { const pk = { forecast: 'fc', fullk: 'full', marry: 'mt' }[b.dataset.m]; if (pk) { S.pkg = S.pkg === pk ? null : pk; S.topic = null; if (S.pkg === 'mt') pickMt(false); } else { S.topic = b.dataset.m === 'partner' || S.topic !== b.dataset.m ? b.dataset.m : null; S.pkg = null; S.upg = null; if (S.topic === 'partner') { S.qs = ['']; S.plan = null; renderTopics(); renderQs(); save(); track('ask'); return next(); } } S.plan = null; if (S.pkg === 'fc') S.qs = S.qs.slice(0, 1); if (S.topic === 'partner') S.qs = S.qs.slice(0, 1); renderTopics(); renderQs(); show('ask', false); window.scrollTo({ top: 0, behavior: 'smooth' }); if (S.topic === 'partner') setTimeout(() => $('q0').focus(), 250); save(); });
-$('doorK').onclick = () => { S.topic = null; S.pkg = null; S.plan = null; S.upg = null; S.qs = ['']; S.forecast = false; save(); track('ask'); next(); };
+document.querySelectorAll('#wz .mode').forEach(b => b.onclick = () => { const pk = { forecast: 'fc', fullk: 'full', marry: 'mt' }[b.dataset.m]; if (pk) { S.pkg = S.pkg === pk ? null : pk; S.topic = null; if (S.pkg === 'mt') pickMt(false); } else { S.topic = b.dataset.m === 'partner' || S.topic !== b.dataset.m ? b.dataset.m : null; S.pkg = null; S.upg = null; if (S.topic === 'partner') { S.qs = ['']; S.plan = null; renderTopics(); renderQs(); save(); track('ask'); track('milan'); return next(); } } S.plan = null; if (S.pkg === 'fc') S.qs = S.qs.slice(0, 1); if (S.topic === 'partner') S.qs = S.qs.slice(0, 1); renderTopics(); renderQs(); show('ask', false); window.scrollTo({ top: 0, behavior: 'smooth' }); if (S.topic === 'partner') setTimeout(() => $('q0').focus(), 250); save(); });
+$('doorK').onclick = () => { S.topic = null; S.pkg = null; S.plan = null; S.upg = null; S.qs = ['']; S.forecast = false; save(); track('ask'); track('kundli'); next(); };
 $('mOff').onclick = () => { S.topic = null; S.pkg = null; S.plan = null; renderTopics(); renderQs(); show('ask', false); save(); };
 $('tryQ').onclick = e => { const b = e.target.closest('[data-try]'); if (!b) return; const i = S.qs.findIndex(q => !q.trim()); if (i >= 0) S.qs[i] = b.dataset.try; else if (S.qs.length < 5) S.qs.push(b.dataset.try); renderQs(); save(); };
 $('qlist').oninput = e => { const i = e.target.dataset.i2; if (i != null) { S.qs[+i] = e.target.value; save(); renderPrice(); } };
@@ -2697,7 +2706,7 @@ $('peekPlans').onkeydown = e => { const c = e.target.closest('[data-pp]'); if (c
 function openSample(id) {
   const H = hi() ? 1 : 0, sm = SAMPLES[id]; if (!sm) return;
   $('smpT').textContent = t('smpT', { n: t('pp_' + id) }); $('smpB').innerHTML = `<p class="snote">${SAMPLES.note[H]}</p>` + sm[H];
-  $('smpDlg').classList.remove('hide'); document.body.style.overflow = 'hidden'; track('sample_' + id);
+  $('smpDlg').classList.remove('hide'); document.body.style.overflow = 'hidden'; track('sample');
 }
 function closeSample() { $('smpDlg').classList.add('hide'); document.body.style.overflow = ''; }
 // Free marriage teaser: the real 36-month scores, shown as colours only; months, reasons and partner profile are in the ₹101 report
@@ -3028,6 +3037,7 @@ $('goPlan').onclick = () => {
     S.qs = S.qs.filter(q => q.trim());
   }
   if (!isMuh() && !emailOk(S.email)) { const e = $('em2').value.trim().toLowerCase(); if (!emailOk(e)) return toast(t('tEmail')), $('em2').focus(); S.email = e; $('em').value = e; sendLead('plan'); }
+  if (!isMuh() && emailOk(S.email)) track('email');
   if (!S.oid) S.oid = newOid();
   next();
 };
