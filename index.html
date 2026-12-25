@@ -587,6 +587,7 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
 #wz .pp{position:relative;display:block;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:9px;cursor:pointer}
 #wz .pp.on{border-color:var(--gold);background:rgba(255,195,90,.08)}#wz .pp b{display:block;padding-right:56px}#wz .pp small{display:block;color:var(--mut);font-size:.84rem;margin-top:3px;line-height:1.4}
 #wz .pp .pr{position:absolute;right:14px;top:12px;font-weight:800;color:var(--gold2);font-size:1.08rem}#wz .pp.sm{padding:10px 14px}
+.plink{margin:0 0 12px;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(255,195,90,.5);background:rgba(255,195,90,.07)}.plink h4{margin:0 0 4px;color:var(--gold2)}.plink p{margin:0 0 8px;font-size:.86rem;color:var(--mut)}.plurl{font-family:ui-monospace,monospace;font-size:.78rem;word-break:break-all;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 10px}.plb{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.plb .upbtn{margin:0;text-decoration:none;display:inline-block}
 #wz .psum{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:rgba(255,195,90,.07);border:1px solid rgba(255,195,90,.35);font-size:.92rem;margin:4px 0 6px}#wz .lnkb{background:none;border:0;color:var(--gold2);text-decoration:underline;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;white-space:nowrap;padding:4px 0}
 #wz .ppchosen{display:flex;gap:12px;align-items:flex-start;margin:16px 0 6px;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(127,214,164,.55);background:rgba(127,214,164,.08)}#wz .ppchosen>span{color:#7fd6a4;font-weight:800;font-size:1.2rem;line-height:1.2}#wz .ppchosen b{display:block}#wz .ppchosen small{display:block;color:var(--mut);font-size:.84rem;margin-top:2px}
 #wz .hpor{display:flex;align-items:center;gap:12px;margin:22px 0 14px;color:var(--mut);font-size:.78rem;font-weight:700;letter-spacing:.14em}
@@ -774,7 +775,7 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
     <div id="upsell" class="hide"></div>
     <div id="aoWrap"><div class="sec" data-i="addons"></div>
     <div id="addons"></div></div>
-    <div id="emWrap" class="hide"><div class="sec" data-i="emSec"></div><input id="em2" type="email" autocomplete="email" placeholder="you@gmail.com"><p style="color:var(--mut);font-size:.82rem;margin-top:6px" data-i="emailNote"></p></div>
+    <div id="emWrap" class="hide"><div class="sec" data-i="emSec"></div><input id="em2" type="email" autocomplete="email" placeholder="you@gmail.com"><p style="color:var(--mut);font-size:.82rem;margin-top:6px" data-i="em2Note"></p></div>
     <div class="tot"><span><span data-i="total"></span><small id="totBrk" style="display:block;color:var(--mut);font-size:.78rem;font-weight:400"></small></span><b id="tot">₹0</b></div>
     <p class="ainote" data-i="aiNote"></p>
     <label data-i="ansLang"></label>
@@ -826,6 +827,7 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
         <li>③<span><span data-i="n3"></span> <span id="doneEm"></span></span></li>
       </ul>
     </div>
+    <div class="plink" id="doneLink"></div>
     <div class="flag spam" style="margin-bottom:12px"><h4 data-i="spamH"></h4><p id="spamTx"></p></div>
     <div class="upg hide" id="upgCard"></div>
     <p class="igline"><span data-i="igWrong"></span> <a class="iglink" target="_blank" rel="noopener" href="#" data-i="igCta"></a></p>
@@ -872,9 +874,10 @@ body.mode-legal #wz,body.mode-legal .hero,body.mode-legal .grid,body.mode-legal 
 <section class="view wrap" id="viewTrack">
   <div class="card">
     <div class="step">Your report</div><h2>Check my report</h2>
-    <p class="sub">Enter the email you ordered with and your order ID (it is in your confirmation email). Reports stay available for 7 days.</p>
+    <p class="sub" id="tSub">Enter the email you ordered with and your order ID (it is in your confirmation email). Reports stay available for 7 days.</p>
     <form id="trackForm"><div class="row r2">
-      <div class="f"><label for="tEmail">Email</label><input id="tEmail" type="email" autocomplete="email" placeholder="you@email.com"></div>
+      <div class="f" id="tEmailF"><label for="tEmail">Email</label><input id="tEmail" type="email" autocomplete="email" placeholder="you@email.com"></div>
+      <div class="f hide" id="tDobF"><label for="tDob" id="tDobL">Your date of birth</label><input id="tDob" type="date" autocomplete="bday" max="2026-12-31"></div>
       <div class="f"><label for="tId">Order ID</label><input id="tId" autocapitalize="characters" autocomplete="off" placeholder="ND261127-AB12"></div>
     </div><div class="btns"><button class="btn pri" id="tGo">Check</button><a class="btn sm" href="#">Back to home</a></div></form>
     <div class="status hide" id="tStatus"></div>
@@ -1645,7 +1648,7 @@ const CITIES = IN.split(';').map(s => { const [n, r, la, lo] = s.split('|'); ret
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-let tt; const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 3200); };
+let tt; const toast = (m, ms) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), ms || 3200); };
 async function copyText(t) { try { await navigator.clipboard.writeText(t); toast('Copied'); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); toast('Copied'); } catch (_) { toast('Copy not allowed here'); } a.remove(); } }
 const digits = s => String(s || '').replace(/\D/g, '');
 const forget = (...ks) => ks.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
@@ -1853,13 +1856,22 @@ const SAY = {
   generating: ['✍️ Writing your report', 'Your personal report is being written now. This page refreshes by itself.'],
   failed: ['⏳ Taking longer than usual', 'Your payment is confirmed and we are finishing your report. You will receive it by email shortly.'],
 };
+let repLinkKey = null;
+const LK = (en, hn) => (S.ui === 'hi' || (!S.ui && (navigator.language || '').startsWith('hi'))) ? hn : en;
+function linkMode(on) {
+  $('tEmailF').classList.toggle('hide', on); $('tDobF').classList.toggle('hide', !on);
+  $('tSub').textContent = on ? LK('To keep your report private, please confirm your date of birth. You can then read it here and download the PDF.', 'आपकी रिपोर्ट निजी रहे, इसलिए कृपया अपनी जन्म तिथि की पुष्टि करें। फिर आप इसे यहाँ पढ़ सकते हैं और PDF डाउनलोड कर सकते हैं।') : 'Enter the email you ordered with and your order ID (it is in your confirmation email). Reports stay available for 7 days.';
+  $('tDobL').textContent = LK('Your date of birth', 'आपकी जन्म तिथि'); $('tGo').textContent = on ? LK('Open my report', 'मेरी रिपोर्ट खोलें') : 'Check';
+  if (!on) { repLinkKey = null; $('tDob').value = ''; }
+}
 async function checkReport(quiet) {
-  const email = $('tEmail').value.trim(), id = $('tId').value.trim().toUpperCase();
-  if (!emailOk(email) || !id) return toast('Enter your email and order ID');
+  const email = $('tEmail').value.trim(), id = $('tId').value.trim().toUpperCase(), key = repLinkKey && repLinkKey.id === id ? repLinkKey.key : '', dob = $('tDob').value;
+  if (key && !dob) { if (!quiet) toast(LK('Enter your date of birth', 'अपनी जन्म तिथि डालें')); $('tDob').focus(); return; }
+  if (!id || (!key && !emailOk(email))) return toast('Enter your email and order ID');
   const st = $('tStatus'), btn = $('tGo'); if (!quiet) { btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Checking…'; }
   clearTimeout(trackTimer);
   try {
-    const r = await api('status', { email, id });
+    const r = await api('status', key ? { id, key, dob } : { email, id });
     st.classList.remove('hide', 'err');
     if (r.status === 'ready' && r.report) {
       st.innerHTML = `<b style="color:var(--gold2)">✅ Your report is ready</b><br>Order ${esc(r.id)} · ${esc(r.plan.title)}. Available until ${fmtDate(r.expiresAt)}.`;
@@ -1873,7 +1885,7 @@ async function checkReport(quiet) {
     } else {
       $('reportCard').classList.add('hide');
       const [h, m] = SAY[r.status] || SAY.pending; st.innerHTML = `<b style="color:var(--gold2)">${h}</b><br>Order ${esc(r.id)} · ${esc(r.plan.title)}<br>${esc(m)}`;
-      trackTimer = setTimeout(() => location.hash === '#report' && checkReport(true), 20000);
+      trackTimer = setTimeout(() => location.hash.startsWith('#report') && checkReport(true), 20000);
     }
   } catch (e) { st.classList.remove('hide'); st.classList.add('err'); st.textContent = e.message; $('reportCard').classList.add('hide'); }
   finally { btn.disabled = false; btn.textContent = 'Check'; }
@@ -1882,7 +1894,7 @@ $('trackForm').addEventListener('submit', e => { e.preventDefault(); checkReport
 $('rPdf').addEventListener('click', async () => {
   if (!tracked) return; const b = $('rPdf'), l = b.textContent; b.disabled = true; b.innerHTML = '<span class="spin"></span> Preparing…';
   try {
-    const r = await api('pdf', { email: $('tEmail').value.trim(), id: tracked.id });
+    const r = await api('pdf', repLinkKey && repLinkKey.id === tracked.id ? { id: tracked.id, key: repLinkKey.key, dob: $('tDob').value } : { email: $('tEmail').value.trim(), id: tracked.id });
     const bin = Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0)), url = URL.createObjectURL(new Blob([bin], { type: 'application/pdf' })), a = document.createElement('a');
     a.href = url; a.download = r.filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
   } catch (e) { toast(e.message); } finally { b.disabled = false; b.textContent = l; }
@@ -1935,9 +1947,9 @@ function ordHTML(o) {
   const [lab, cls] = SLAB[o.status] || [o.status, ''];
   const acts = o.status === 'pending' ? `<div class="btns" style="margin-top:12px"><button class="btn pri sm" data-act="ap1">Approve</button><button class="btn sm" data-act="rj1">Reject</button>${o.hasShot ? '<button class="btn sm" data-act="shot">View screenshot</button>' : ''}</div><div class="confirm hide" data-box="ap"><b>Is ₹${o.plan.price} credited${o.utr ? ` with UTR ${esc(o.utr)}` : ' (check the screenshot)'}?</b><div class="btns" style="margin-top:8px"><button class="btn pri sm" data-act="ap2">Yes, approve and generate</button></div></div><div class="confirm hide" data-box="rj"><div class="f"><label>Reason (emailed to the customer)</label><select class="rjr"><option>Payment not received</option><option>Amount does not match the plan</option><option>UTR is incorrect</option><option>Screenshot unclear</option></select></div><button class="btn sm" data-act="rj2" style="border-color:rgba(224,87,58,.6)">Reject order</button></div><img class="shot hide" alt="Payment screenshot">`
     : o.status === 'failed' ? `<div class="btns" style="margin-top:12px"><button class="btn pri sm" data-act="retry">Retry report</button></div>`
-    : o.status === 'ready' ? `<div class="btns" style="margin-top:12px"><button class="btn sm" data-act="resend">Resend email</button><button class="btn sm" data-act="fbl">Copy feedback link</button><button class="btn sm" data-act="regen1">Regenerate</button></div><div class="confirm hide" data-box="rg"><b>Write this report again?</b><br><small>It replaces the report, uses one more generation, and emails the customer the new version. Questions are only kept for 7 days after delivery.</small><div class="btns" style="margin-top:8px"><button class="btn pri sm" data-act="regen2">Yes, regenerate</button></div></div>` : '';
+    : o.status === 'ready' ? `<div class="btns" style="margin-top:12px"><button class="btn sm" data-act="resend">Resend email</button><button class="btn sm" data-act="rpl">Copy report link</button><button class="btn sm" data-act="fbl">Copy feedback link</button><button class="btn sm" data-act="regen1">Regenerate</button></div><div class="confirm hide" data-box="rg"><b>Write this report again?</b><br><small>It replaces the report, uses one more generation, and emails the customer the new version. Questions are only kept for 7 days after delivery.</small><div class="btns" style="margin-top:8px"><button class="btn pri sm" data-act="regen2">Yes, regenerate</button></div></div>` : '';
   return `<div class="ord" data-id="${esc(o.id)}"><div class="top"><div><div class="amt">₹${o.plan.price}</div><div class="note" style="margin:2px 0 0">${esc(o.plan.title)} · ${o.lang === 'hi' ? 'Hindi' : 'English'}</div></div><div style="text-align:right"><span class="badge ${cls}">${esc(lab)}</span><div class="note" style="margin:6px 0 0">${esc(o.id)}<br>${when(o.createdAt)}</div></div></div>
-    <div class="meta"><b>${esc(o.name)}</b>${o.partnerName ? ` + <b>${esc(o.partnerName)}</b>` : ''}${o.source === 'dm' ? ' <span class="badge">DM order</span>' : ''}<br><span class="em">${esc(o.email)}</span> <button class="link" type="button" data-act="em1" style="font-size:13px">✏️ Edit email</button>${o.emailHistory && o.emailHistory.length ? ` <span class="note" style="margin:0">(was ${esc(o.emailHistory[o.emailHistory.length - 1].from)})</span>` : ''}<span class="emBox hide" style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><input class="emIn" type="email" autocomplete="off" value="${esc(o.email)}" style="flex:1 1 200px"><button class="btn sm pri" type="button" data-act="em2">Save</button><button class="btn sm" type="button" data-act="em0">Cancel</button></span>${o.noProof && o.source !== 'dm' ? `<br><b style="color:#ffb199">⚠️ No proof sent.</b> Payer name: <b>${esc(o.payerName || '—')}</b>. Match it in your UPI app by name, amount and time.` : o.payerName && o.source !== 'dm' ? `<br>Payer: ${esc(o.payerName)}` : ''}${o.phone ? ` · <a href="https://wa.me/${waNum(o.phone)}" target="_blank" rel="noopener" style="color:var(--gold2)">${esc(o.phone)}</a>` : ''}<br>${o.utr ? `UTR <b>${esc(o.utr)}</b> <button class="btn sm" data-act="copy" data-v="${esc(o.utr)}" style="padding:2px 8px">Copy</button>` : ''}${o.shotLater ? '<br><b style="color:#f19a86">Screenshot promised on WhatsApp</b>' : ''}${o.hasShot && !o.utr ? '<br>Payment screenshot attached' : ''}${o.approvedBy ? `<br>Approved by ${esc(o.approvedBy)}` : ''}${o.rejectedBy ? `<br>Rejected by ${esc(o.rejectedBy)}: ${esc(o.rejectReason || '')}` : ''}${o.error ? `<br><span style="color:#f19a86">${esc(o.error)}</span>` : ''}${o.tokensOut ? `<br><small>${esc(o.model || '')}${o.effort ? ' · effort ' + esc(o.effort) + ', thinking ' + esc(o.thinking || '') : ' · before settings were recorded'} · ${o.tokensIn} in / ${o.tokensOut} out tokens · cost ≈ ₹${((o.tokensIn * 2 + o.tokensOut * 10) / 1e6 * 93).toFixed(1)}</small>` : ''}${o.status === 'ready' && o.emailSent === false ? '<br><span style="color:#f19a86">Email could not be sent. Use Resend.</span>' : ''}</div>${acts}</div>`;
+    <div class="meta"><b>${esc(o.name)}</b>${o.partnerName ? ` + <b>${esc(o.partnerName)}</b>` : ''}${o.source === 'dm' ? ' <span class="badge">DM order</span>' : ''}<br><span class="em">${o.email ? esc(o.email) : '<i style="opacity:.7">no email · share with Copy report link</i>'}</span> <button class="link" type="button" data-act="em1" style="font-size:13px">✏️ Edit email</button>${o.emailHistory && o.emailHistory.length ? ` <span class="note" style="margin:0">(was ${esc(o.emailHistory[o.emailHistory.length - 1].from)})</span>` : ''}<span class="emBox hide" style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><input class="emIn" type="email" autocomplete="off" value="${esc(o.email)}" style="flex:1 1 200px"><button class="btn sm pri" type="button" data-act="em2">Save</button><button class="btn sm" type="button" data-act="em0">Cancel</button></span>${o.noProof && o.source !== 'dm' ? `<br><b style="color:#ffb199">⚠️ No proof sent.</b> Payer name: <b>${esc(o.payerName || '—')}</b>. Match it in your UPI app by name, amount and time.` : o.payerName && o.source !== 'dm' ? `<br>Payer: ${esc(o.payerName)}` : ''}${o.phone ? ` · <a href="https://wa.me/${waNum(o.phone)}" target="_blank" rel="noopener" style="color:var(--gold2)">${esc(o.phone)}</a>` : ''}<br>${o.utr ? `UTR <b>${esc(o.utr)}</b> <button class="btn sm" data-act="copy" data-v="${esc(o.utr)}" style="padding:2px 8px">Copy</button>` : ''}${o.shotLater ? '<br><b style="color:#f19a86">Screenshot promised on WhatsApp</b>' : ''}${o.hasShot && !o.utr ? '<br>Payment screenshot attached' : ''}${o.approvedBy ? `<br>Approved by ${esc(o.approvedBy)}` : ''}${o.rejectedBy ? `<br>Rejected by ${esc(o.rejectedBy)}: ${esc(o.rejectReason || '')}` : ''}${o.error ? `<br><span style="color:#f19a86">${esc(o.error)}</span>` : ''}${o.tokensOut ? `<br><small>${esc(o.model || '')}${o.effort ? ' · effort ' + esc(o.effort) + ', thinking ' + esc(o.thinking || '') : ' · before settings were recorded'} · ${o.tokensIn} in / ${o.tokensOut} out tokens · cost ≈ ₹${((o.tokensIn * 2 + o.tokensOut * 10) / 1e6 * 93).toFixed(1)}</small>` : ''}${o.status === 'ready' && o.emailSent === false ? '<br><span style="color:#f19a86">Email could not be sent. Use Resend.</span>' : ''}</div>${acts}</div>`;
 }
 
 let stat = null;
@@ -1946,7 +1958,7 @@ async function paintStats() {
   try { stat = await api('adminStats', {}, true); } catch (e) { if (!stat) { $('aList').innerHTML = `<p class="note">${esc(e.message)}</p>`; return; } }
   if (aTab !== 'stats') return;
   const FUN = ['visit', 'ask', 'details', 'chart', 'plan', 'email', 'pay', 'order'];
-  const L = { visit: 'Opened the site', ask: 'Started free Kundli or Milan', details: 'Gave name', chart: 'Saw free chart / match', plan: 'Chose a plan', email: 'Gave email', pay: 'Reached payment', order: 'Submitted order' };
+  const L = { visit: 'Opened the site', ask: 'Started free Kundli or Milan', details: 'Gave name', chart: 'Saw free chart / match', plan: 'Reached questions screen', email: 'Gave email', pay: 'Reached payment', order: 'Submitted order' };
   const XL = [['kundli', 'Chose Free Kundli'], ['milan', 'Chose Free Kundli Milan'], ['share_kundli', 'Shared "who I am"'], ['share_milan', 'Shared their match'], ['sample', 'Opened a sample report'], ['ovcta', 'Tapped the dasha prompt'], ['mtq', 'Tapped blurred marriage timing'], ['homeplan', 'Picked a plan on the home screen']];
   const keys = [...new Set([...FUN, ...XL.map(x => x[0]), ...(stat.steps || [])])];
   const sum = n => { const from = new Date(Date.parse(stat.today) - (n - 1) * 864e5).toISOString().slice(0, 10); const t = {}; keys.forEach(k => t[k] = 0); stat.days.filter(d => d.day >= from).forEach(d => keys.forEach(k => t[k] += +d[k] || 0)); return t; };
@@ -1978,6 +1990,8 @@ $('aList').addEventListener('click', async e => {
   if (act === 'regen1') { card.querySelectorAll('[data-box]').forEach(x => x.classList.toggle('hide', x.dataset.box !== 'rg')); return; }
   if (act === 'regen2') return busy(async () => { await api('adminRegenerate', { id }, true); toast('Regenerating. The new report will be emailed when ready'); await loadOrders(); });
   if (act === 'retry') return busy(async () => { await api('adminRetry', { id }, true); toast('Retrying'); await loadOrders(); });
+  if (act === 'rpl') { const o = orders.find(x => x.id === id) || {}, link = `https://nakshatradarpan.in/#report/${id}${o.rk ? '.' + o.rk : ''}`, first = String(o.name || '').split(' ')[0];
+    return copyText(o.lang === 'hi' ? `नमस्ते ${first} जी 🙏 आपकी रिपोर्ट तैयार है। यहाँ पढ़ें:\n${link}\n\nलिंक खोलने पर अपनी जन्म तिथि डालें, फिर रिपोर्ट खुल जाएगी। इस लिंक को सेव कर लें।` : `Namaste ${first} 🙏 Your report is ready. Read it here:\n${link}\n\nWhen it opens, enter your date of birth to view it. Please save this link.`); }
   if (act === 'fbl') return busy(async () => { const r = await api('adminFeedbackLink', { id }, true); copyText(r.link); });
   if (act === 'resend') return busy(async () => { await api('adminResend', { id }, true); toast('Email sent again'); });
 });
@@ -2087,7 +2101,7 @@ function paintNew() {
   <p class="note" style="margin-top:0">For customers who send details by DM or phone. The order is created as paid${''} and the report is prepared and emailed to them, just like a website order.</p>
   <div class="f"><label>Plan</label><select id="nPlan">${CONFIG.PLANS.map(p => opt(p.id, `${p.title} · ₹${p.price}`)).join('')}</select></div>
   <div class="row"><div class="f"><label>Full name</label><input id="nNm"></div><div class="f"><label>Gender</label><select id="nGd">${opt('Male', 'Male')}${opt('Female', 'Female')}${opt('Other', 'Other')}</select></div></div>
-  <div class="row"><div class="f"><label>Email</label><input id="nEm" type="email"></div><div class="f"><label>Report language</label><select id="nLang">${opt('en', 'English')}${opt('hi', 'Hindi')}</select></div></div>
+  <div class="row"><div class="f"><label>Email (optional)</label><input id="nEm" type="email" placeholder="Leave blank to share a link"></div><div class="f"><label>Report language</label><select id="nLang">${opt('en', 'English')}${opt('hi', 'Hindi')}</select></div></div>
   <div class="row"><div class="f"><label>Date of birth</label><input id="nDob" type="date"></div><div class="f"><label>Time of birth</label><input id="nTob" type="time"></div></div>
   <label class="chk"><input type="checkbox" id="nTobU"> Time not known</label>
   ${placeBlock('n', 'Birth place')}
@@ -2136,7 +2150,7 @@ async function createDm() {
   const btn = $('nGo'); btn.disabled = true;
   try {
     const id = $('nPlan').value, p = CONFIG.PLANS.find(x => x.id === id), email = $('nEm').value.trim();
-    if (!emailOk(email)) throw new Error('Enter a valid email');
+    if (email && !emailOk(email)) throw new Error('Enter a valid email, or leave it blank');
     const birthX = nBirth('n', $('nNm').value.trim(), $('nGd').value, $('nDob').value, $('nTob').value, $('nTobU').checked);
     const pt = id === 'match' || (['q1', 'q3', 'full'].includes(id) && $('nAddPt').checked);
     const partner = pt ? nBirth('np', $('npNm').value.trim(), $('npGd').value, $('npDob').value, $('npTob').value, $('npTobU').checked) : null;
@@ -2149,7 +2163,7 @@ async function createDm() {
     const payload = { id: oid, planId: id, extraQ, forecast: $('nFc').checked && !['match', 'muh'].includes(id), email, lang: $('nLang').value, birth: birthX, partner, muh, payerName: $('nPayer').value.trim() || 'DM order', approve: $('nAppr').checked };
     if (CONFIG.SEAL_KEY) payload.sealed = await seal(JSON.stringify({ qs }), oid); else payload.qs = qs;
     await api('adminCreate', payload, true);
-    toast(payload.approve ? `Order ${oid} created and approved. The report is being prepared.` : `Order ${oid} created. Approve it in Needs review.`);
+    toast((payload.approve ? `Order ${oid} created and approved. The report is being prepared.` : `Order ${oid} created. Approve it in Needs review.`) + (email ? '' : ' No email: when it is ready, use Copy report link to send it.'), 7000);
     nPlace.me = nPlace.pt = null; aTab = payload.approve ? 'work' : 'review'; document.querySelectorAll('#aTabs button').forEach(x => x.classList.toggle('on', x.dataset.t === aTab)); await loadOrders();
   } catch (e) { toast(e.message); }
   finally { btn.disabled = false; }
@@ -2271,6 +2285,12 @@ const TX = {
   upgMt: ['<b>Want your exact marriage months? Upgrade for ₹{d}</b><small>Get the When will I marry? report: a 36-month timeline, your best 3 windows with the reasons, and the partner profile from your chart. The ₹{p} you paid counts towards it. Your answer still arrives as usual.</small>', '<b>विवाह के सटीक महीने जानना चाहते हैं? ₹{d} में अपग्रेड करें</b><small>"मेरी शादी कब होगी?" रिपोर्ट पाएँ: 36 महीने की समय रेखा, कारणों सहित 3 सबसे अच्छे समय, और आपकी कुंडली से जीवनसाथी का स्वरूप। आपके चुकाए ₹{p} इसमें गिने जाएंगे। आपका उत्तर हमेशा की तरह आएगा।</small>'],
   nameSubM: ['Your name and gender are used to match the two charts. No email needed for the free match.', 'आपका नाम और लिंग दोनों कुंडलियों के मिलान में लगते हैं। मुफ़्त मिलान के लिए ईमेल ज़रूरी नहीं।'],
   emSec: ['Email for your report', 'रिपोर्ट के लिए ईमेल'],
+  em2Note: ['Your report is sent here as a PDF. We only email you about this order.', 'आपकी रिपोर्ट PDF में यहीं भेजी जाएगी। हम केवल इसी ऑर्डर के बारे में ईमेल करते हैं।'],
+  n3k: ['<b>Read it with your private link</b> (below)', '<b>अपने निजी लिंक से पढ़ें</b> (नीचे)'],
+  plH: ['🔒 Your private report link', '🔒 आपकी रिपोर्ट का निजी लिंक'],
+  plP: ['Save this link. It opens your report on this site, no email needed. Anyone with the link can open it, so share it only with people you trust.', 'यह लिंक सेव कर लें। इससे आपकी रिपोर्ट वेबसाइट पर खुलेगी, ईमेल की ज़रूरत नहीं। जिसके पास यह लिंक होगा वह रिपोर्ट खोल सकता है, इसलिए केवल भरोसेमंद लोगों से ही शेयर करें।'],
+  plCopy: ['Copy link', 'लिंक कॉपी करें'], plWa: ['Save to my WhatsApp', 'अपने WhatsApp में सेव करें'],
+  plWaTx: ['My Nakshatra Darpan report (order {id}):', 'मेरी Nakshatra Darpan रिपोर्ट (ऑर्डर {id}):'],
   mPh: ['Any question about this match? (optional, included)', 'इस मिलान के बारे में कोई प्रश्न? (वैकल्पिक, शामिल)'],
   freeTag: ['FREE', 'मुफ़्त'], mgYes: ['present', 'है'], mgNo: ['not present', 'नहीं'],
   mUnsure: ['Birth time is not known for at least one person, so treat this as approximate.', 'कम से कम एक व्यक्ति का जन्म समय ज्ञात नहीं है, इसलिए इसे अनुमानित मानें।'],
@@ -3043,6 +3063,7 @@ async function shareSnap(kind) {
   } catch (e) { console.error(e); toast(t('shFail')); }
   finally { if (btn) { btn.disabled = false; btn.innerHTML = lbl; } }
 }
+document.addEventListener('click', e => { const pc = e.target.closest('[data-plcopy]'); if (pc) { copyText(pc.dataset.plcopy); return; } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-share]'); if (b) { e.preventDefault(); shareSnap(b.dataset.share); } });
 
 const CHIPS = [[['Career', 'करियर'], ['Will I get a better job or promotion in 2027?', 'क्या 2027 में बेहतर नौकरी या पदोन्नति मिलेगी?']], [['Money', 'धन'], ['How will my finances be over the next 2 years?', 'अगले 2 वर्षों में मेरी आर्थिक स्थिति कैसी रहेगी?']], [['Marriage', 'विवाह'], ['When will I get married, and what will my partner be like?', 'मेरी शादी कब होगी, और जीवनसाथी कैसा होगा?']], [['Health', 'स्वास्थ्य'], ['What should I take care of for my health?', 'मुझे अपने स्वास्थ्य के लिए किस बात का ध्यान रखना चाहिए?']], [['Family', 'परिवार'], ['How will things be at home and with my family?', 'घर और परिवार में स्थिति कैसी रहेगी?']]];
@@ -3195,16 +3216,20 @@ $('goSubmit').onclick = async () => {
     const b = me(), id = S.oid, qs = S.qs.filter(q => q.trim()), extraQ = noAdd(p) ? 0 : Math.max(0, qs.length - p.q);
     const shot = shotFile ? await shrinkShot(shotFile) : '';
     const upg = upgOn(p) ? S.upg : null;
-    const payload = { id, planId: p.id, price: p.price + extraQ * ADD.extraQ + (S.forecast && fcOk(p) ? ADD.forecast : 0) - (upg ? upg.credit : 0), upgradeOf: upg ? upg.id : undefined, extraQ, forecast: fcOk(p) && S.forecast, email: S.email, lang: S.lang || S.ui || 'en', birth: b, utr, shot, lid: S.lid || undefined,
+    const payload = { id, planId: p.id, price: p.price + extraQ * ADD.extraQ + (S.forecast && fcOk(p) ? ADD.forecast : 0) - (upg ? upg.credit : 0), upgradeOf: upg ? upg.id : undefined, upgradeKey: upg && upg.key ? upg.key : undefined, extraQ, forecast: fcOk(p) && S.forecast, email: S.email, lang: S.lang || S.ui || 'en', birth: b, utr, shot, lid: S.lid || undefined,
       muh: isMuh() ? { event: S.muh.event, from: S.muh.from, to: S.muh.to, city: S.muh.city } : null, partner: S.topic === 'partner' && S.partner.place ? them() : null };
     if (np && !shot && !utr) { payload.paidNoProof = true; payload.payerName = payer; } else if (payer) payload.payerName = payer;
     if (CONFIG.SEAL_KEY) { try { payload.sealed = await seal(JSON.stringify({ qs }), id); } catch (e) { console.error(e); payload.qs = qs; } } else payload.qs = qs;
-    await api('create', payload); track('order');
-    try { sessionStorage.setItem('nd_ord', JSON.stringify({ id, email: S.email })); } catch (e) {}
+    const cr = await api('create', payload); track('order');
+    const rk = cr && cr.key ? cr.key : '', rlink = rk ? `https://nakshatradarpan.in/#report/${id}.${rk}` : '';
+    try { sessionStorage.setItem('nd_ord', JSON.stringify({ id, email: S.email, key: rk })); const keep = JSON.parse(localStorage.getItem('nd_reps') || '[]').filter(x => x.id !== id); keep.unshift({ id, key: rk, name: b.name, at: Date.now() }); localStorage.setItem('nd_reps', JSON.stringify(keep.slice(0, 10))); } catch (e) {}
+    $('doneLink').innerHTML = rlink ? `<h4>${t('plH')}</h4><p>${t('plP')}</p><div class="plurl">${esc(rlink)}</div><div class="plb"><button type="button" class="upbtn" data-plcopy="${esc(rlink)}">${t('plCopy')}</button><a class="upbtn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t('plWaTx', { id }) + ' ' + rlink)}">${t('plWa')}</a></div>` : '';
+    $('doneLink').classList.add('hide');
     const c = castBirth(b);
     $('doneSub').innerHTML = `${hi() ? 'ऑर्डर' : 'Order'} <b>${esc(id)}</b> · ${esc(payFor())} · ₹${payload.price}`;
-    $('doneEm').textContent = hi() ? `${S.email} पर` : `to ${S.email}`;
-    $('spamTx').innerHTML = t('spam', { e: esc(S.email) });
+    const hasEm = emailOk(S.email); document.querySelector('#wz [data-i="n3"]').innerHTML = t(hasEm ? 'n3' : 'n3k');
+    $('doneEm').textContent = hasEm ? (hi() ? `${S.email} पर` : `to ${S.email}`) : '';
+    $('spamTx').innerHTML = t('spam', { e: esc(S.email) }); document.querySelector('#wz .flag.spam').classList.toggle('hide', !hasEm);
     const own = !['partner', 'muhurat'].includes(S.topic);
     ['doneFacts', 'doneFlags', 'doneOv'].forEach(id => $(id).classList.toggle('hide', !own)); document.querySelector('#wz details.fullk').classList.toggle('hide', !own);
     const gl = document.querySelector('#wz [data-i="glance"]');
@@ -3225,12 +3250,12 @@ $('goSubmit').onclick = async () => {
     }
     placed = true; try { localStorage.removeItem('nd_flow'); } catch (e) {}
     if (upg) { S.upg = null; upgOffer = null; $('upgCard').classList.add('hide'); }
-    else upgradeOffer(id, p.id, payload.price, qs);
+    else { upgradeOffer(id, p.id, payload.price, qs); if (upgOffer) upgOffer.key = rk; }
     next();
   } catch (e) { toast(e.message || t('tSubmitFail')); }
   finally { btn.disabled = false; btn.innerHTML = label; }
 };
-$('toReport').onclick = () => { try { const o = JSON.parse(sessionStorage.getItem('nd_ord') || 'null'); if (o) { $('tId').value = o.id; $('tEmail').value = o.email; } } catch (e) {} };
+$('toReport').onclick = () => { try { const o = JSON.parse(sessionStorage.getItem('nd_ord') || 'null'); if (o) { $('tId').value = o.id; $('tEmail').value = o.email || ''; } } catch (err) {} };
 function startFresh() { placed = true; try { localStorage.removeItem('nd_flow'); } catch (e) {} location.hash = ''; location.reload(); }
 $('restart').onclick = startFresh;
 
@@ -3349,11 +3374,14 @@ window.addEventListener('hashchange', showLegal); showLegal();
 /* ---------------- which screen: home, #report, #admin ---------------- */
 function route() {
   const h = location.hash;
-  document.body.classList.toggle('mode-admin', h === '#admin'); document.body.classList.toggle('mode-track', h === '#report'); document.body.classList.toggle('mode-fb', h.startsWith('#feedback/'));
+  document.body.classList.toggle('mode-admin', h === '#admin'); document.body.classList.toggle('mode-track', h === '#report' || h.startsWith('#report/')); document.body.classList.toggle('mode-fb', h.startsWith('#feedback/'));
   if (h.startsWith('#feedback/')) { initFeedback(); window.scrollTo(0, 0); }
   if (h === '#admin') initAdmin();
   if (h === '#report') { try { const o = JSON.parse(sessionStorage.getItem('nd_ord') || 'null'); if (o && !$('tId').value) { $('tId').value = o.id; $('tEmail').value = o.email; } } catch (e) {} }
-  if (h === '#admin' || h === '#report') window.scrollTo(0, 0);
+  if (h.startsWith('#report/')) { const raw = decodeURIComponent(h.slice(8)).trim(), [rid, rkey] = raw.split('.'), id = String(rid || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24), key = String(rkey || '').replace(/[^a-f0-9]/gi, '').slice(0, 40);
+    if (id) { $('tId').value = id; repLinkKey = key ? { id, key } : null; linkMode(!!key); if (key) setTimeout(() => $('tDob').focus(), 300); else { try { const o = JSON.parse(sessionStorage.getItem('nd_ord') || 'null'); if (o && o.id === id && o.email) $('tEmail').value = o.email; } catch (e) {} if ($('tEmail').value) checkReport(); else setTimeout(() => $('tEmail').focus(), 300); } } }
+  else if (h === '#report') linkMode(false);
+  if (h === '#admin' || h.startsWith('#report')) window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route); route(); track('visit');
 try { const go = new URLSearchParams(location.search).get('go'); if (go && !location.hash && cur === 'ask') { if (go === 'milan') $('modeMatch').click(); else if (go === 'kundli') $('doorK').click(); } } catch (e) {}
